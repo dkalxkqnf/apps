@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#FAF6F0">
 <meta name="description" content="지목투 — 지(도)·목(표)·투(두리스트). 내 삶의 지도를 그리고, 월별 목표로 점수를 매기며, 오늘의 1·2·3순위를 실행하는 플래너">
 <meta property="og:type" content="website">
@@ -23,6 +24,7 @@
   [hidden] { display: none !important; }
   :root {
     color-scheme: light;
+    color-scheme: only light;
     --ground: #FAF6F0;
     --card: #FFFFFF;
     --fill: #F5EFE6;
@@ -158,7 +160,7 @@
     background: currentColor;
     opacity: 0.9;
   }
-  /* 배경 스타일 칩: 화이트 / 크림 / 파스텔 / 다크 */
+  /* 배경 스타일 칩: 화이트 / 크림 / 파스텔 (밝은 배경만) */
   .bgrow {
     display: flex;
     flex-wrap: wrap;
@@ -1388,7 +1390,7 @@
 
 <script>
 /* =========================================================
-   1. 색(포인트) + 배경 스타일 — 비비드 8 · 파스텔 5 · 배경 4
+   1. 색(포인트) + 배경 스타일 — 비비드 7 · 파스텔 5 · 배경 3 (밝은 배경만)
    ========================================================= */
 const ACCENTS = [
   { id: 'coral', name: '코랄', key: '#FF7A59', deep: '#B03A18', onKey: '#FFFFFF',
@@ -1397,8 +1399,6 @@ const ACCENTS = [
     hero: ['#F2607C', '#E11D48', '#BE123C'] },
   { id: 'navy', name: '네이비', key: '#1E3A8A', deep: '#172554', onKey: '#FFFFFF',
     hero: ['#3B5BB5', '#1E3A8A', '#172554'] },
-  { id: 'charcoal', name: '차콜블랙', key: '#1F2937', deep: '#111827', onKey: '#FFFFFF',
-    hero: ['#4B5563', '#1F2937', '#0F172A'] },
   { id: 'sage', name: '세이지그린', key: '#2E9E72', deep: '#166B4B', onKey: '#FFFFFF',
     hero: ['#5CC49A', '#2E9E72', '#1F7D59'] },
   { id: 'sky', name: '스카이블루', key: '#2563EB', deep: '#1D4ED8', onKey: '#FFFFFF',
@@ -1425,9 +1425,7 @@ const BACKGROUNDS = [
   { id: 'cream', name: '크림', ground: '#FAF6F0', text: '#2B2420', quiet: '#7A6E65',
     faint: '#B0A49B', border: 'rgba(120, 90, 60, 0.10)', shadow: '0 4px 14px rgba(120, 90, 60, 0.07)' },
   { id: 'pastel', name: '파스텔', ground: '#FFFFFF', text: '#23262B', quiet: '#66707C',
-    faint: '#A6AFBA', border: 'rgba(0, 0, 0, 0.05)', shadow: '0 6px 18px rgba(0, 0, 0, 0.05)' },
-  { id: 'dark', name: '다크', ground: '#16181D', text: '#F2F3F5', quiet: '#B4BAC4',
-    faint: '#7C838F', border: 'rgba(255, 255, 255, 0.08)', shadow: 'none', dark: true }
+    faint: '#A6AFBA', border: 'rgba(0, 0, 0, 0.05)', shadow: '0 6px 18px rgba(0, 0, 0, 0.05)' }
 ];
 
 const ACCENT_KEY = 'theme_id';
@@ -1441,15 +1439,24 @@ function bgById(id) {
   return BACKGROUNDS.find(b => b.id === id) || BACKGROUNDS[1];
 }
 
+// 예전에 저장된 '다크' 배경·'차콜블랙' 포인트·'다크' 테마는 로드할 때 밝은 기본값으로 바꿔 둡니다.
+function fixSavedTheme() {
+  const accent = localStorage.getItem(ACCENT_KEY);
+  if (accent && (accent === 'dark' || accent === 'charcoal' || !ACCENTS.some(a => a.id === accent))) {
+    localStorage.setItem(ACCENT_KEY, 'coral');
+  }
+  const savedBg = localStorage.getItem(BG_KEY);
+  if (savedBg && (savedBg === 'dark' || !BACKGROUNDS.some(b => b.id === savedBg))) {
+    localStorage.setItem(BG_KEY, 'cream');
+  }
+}
+
 function currentAccent() {
   return accentById(localStorage.getItem(ACCENT_KEY) || 'coral');
 }
 
-// 예전에는 '다크'가 테마 하나였어서, 그 값이 남아 있으면 배경 '다크'로 옮겨 줍니다.
 function currentBg() {
-  const saved = localStorage.getItem(BG_KEY);
-  if (saved) return bgById(saved);
-  return localStorage.getItem(ACCENT_KEY) === 'dark' ? BACKGROUNDS[3] : BACKGROUNDS[1];
+  return bgById(localStorage.getItem(BG_KEY) || 'cream');
 }
 
 function hexToRgb(hex) {
@@ -1480,11 +1487,10 @@ function mix(from, to, t) {
 function applyTheme() {
   const a = currentAccent();
   const bg = currentBg();
-  const dark = !!bg.dark;
-  const card = dark ? '#1F232A' : '#FFFFFF';
+  const card = '#FFFFFF';
   const ground = bg.id === 'pastel' ? mix(a.key, '#FFFFFF', 0.90) : bg.ground;
-  const fill = dark ? '#2A2F37' : mix(a.key, card, 0.91);
-  const soft = dark ? mix(a.key, card, 0.80) : mix(a.key, ground, 0.86);
+  const fill = mix(a.key, card, 0.91);
+  const soft = mix(a.key, ground, 0.86);
   const heroText = a.pastel ? a.heroText : '#FFFFFF';
   const st = document.documentElement.style;
 
@@ -1501,8 +1507,8 @@ function applyTheme() {
   st.setProperty('--card-border', bg.border);
   st.setProperty('--card-shadow', bg.shadow);
   // 밝은 배경 위의 글자·막대는 파스텔 색을 그대로 쓰면 흐려지므로 한 단계 진한 톤을 씁니다.
-  st.setProperty('--key-ink', dark ? a.key : (a.pastel ? a.deep : a.key));
-  st.setProperty('--bar', dark ? a.key : (a.pastel ? mix(a.key, a.deep, 0.45) : a.key));
+  st.setProperty('--key-ink', a.pastel ? a.deep : a.key);
+  st.setProperty('--bar', a.pastel ? mix(a.key, a.deep, 0.45) : a.key);
 
   st.setProperty('--hero-1', a.hero[0]);
   st.setProperty('--hero-2', a.hero[1]);
@@ -1518,13 +1524,13 @@ function applyTheme() {
     ? '0 8px 20px rgba(0, 0, 0, 0.07)'
     : '0 10px 24px rgba(0, 0, 0, 0.10)');
 
-  st.setProperty('--red', dark ? '#FF8585' : '#E85D5D');
-  st.setProperty('--red-bg', dark ? 'rgba(255, 133, 133, 0.16)' : '#FFEAEA');
-  st.setProperty('--amber', dark ? '#FFC069' : '#D9822B');
-  st.setProperty('--amber-bg', dark ? 'rgba(255, 192, 105, 0.16)' : '#FFF3E0');
-  st.setProperty('--green', dark ? '#5CD6A8' : '#2F9E77');
-  st.setProperty('--green-bg', dark ? 'rgba(92, 214, 168, 0.16)' : '#E6F7F0');
-  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  st.setProperty('--red', '#E85D5D');
+  st.setProperty('--red-bg', '#FFEAEA');
+  st.setProperty('--amber', '#D9822B');
+  st.setProperty('--amber-bg', '#FFF3E0');
+  st.setProperty('--green', '#2F9E77');
+  st.setProperty('--green-bg', '#E6F7F0');
+  document.documentElement.style.colorScheme = 'only light';
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', ground);
@@ -1576,7 +1582,6 @@ function renderBgRow() {
     const dot = document.createElement('span');
     dot.className = 'bgdot';
     dot.style.background = g.id === 'pastel' ? mix(accent.key, '#FFFFFF', 0.90) : g.ground;
-    if (g.dark) dot.style.borderColor = 'rgba(255, 255, 255, 0.5)';
     const label = document.createElement('span');
     label.textContent = g.name;
     b.appendChild(dot);
@@ -2569,6 +2574,7 @@ document.getElementById('shareBtn').addEventListener('click', shareApp);
 /* =========================================================
    8. 시작
    ========================================================= */
+fixSavedTheme();
 applyTheme();
 render();
 renderGoal();
