@@ -1,0 +1,38 @@
+{
+  "id": "./index.html",
+  "name": "절 한 스푼 기도달력",
+  "short_name": "기도달력",
+  "description": "2027년 불자 기도 재일 달력 · 108배 목탁 카운터 · 오늘의 발원과 확언",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF4E6",
+  "theme_color": "#FBF4E6",
+  "categories": [
+    "lifestyle",
+    "books",
+    "health"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

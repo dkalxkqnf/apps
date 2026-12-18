@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>직장인 · 사업자 투두리스트</title>
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="직장인·사업자 할 일을 1·2·3순위로 정리하는 우선순위 투두리스트">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="투두리스트">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --red: #E53935;
+    --red-bg: rgba(229, 57, 53, 0.11);
+    --amber: #D97706;
+    --amber-bg: rgba(217, 119, 6, 0.12);
+    --green: #059669;
+    --green-bg: rgba(5, 150, 105, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #FF6B6B;
+      --red-bg: rgba(255, 107, 107, 0.16);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.16);
+      --green: #34D399;
+      --green-bg: rgba(52, 211, 153, 0.16);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero {
+    background:
+      radial-gradient(circle at 88% 12%, rgba(96, 165, 250, 0.45) 0%, rgba(96, 165, 250, 0) 55%),
+      radial-gradient(circle at 8% 100%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 50%),
+      linear-gradient(135deg, #0B1220 0%, #172554 48%, #1D4ED8 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    margin: 4px 0 0;
+  }
+  .hero-stat {
+    margin-top: 16px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-num {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .hero-num span {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    margin-left: 4px;
+  }
+  .bar-track {
+    margin-top: 10px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 999px;
+    transition: transform 180ms ease-out;
+    transform-origin: left;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tab {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--card);
+    color: var(--quiet);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .tab:active { transform: scale(0.97); }
+  .tab.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .add-row {
+    display: flex;
+    gap: 8px;
+  }
+  .input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    padding: 0 14px;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  .input:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .input::placeholder { color: var(--faint); }
+  .btn-add {
+    appearance: none;
+    border: 0;
+    border-radius: 12px;
+    min-height: 46px;
+    padding: 0 18px;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out;
+  }
+  .btn-add:active { transform: scale(0.97); }
+  .chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chip-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    min-height: 36px;
+    padding: 0 12px;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.sel {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .count-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .row:active { transform: scale(0.99); }
+  .chk {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--on-key);
+  }
+  .row.done .chk {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .row-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .row-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .row.done .row-text {
+    text-decoration: line-through;
+    color: var(--quiet);
+  }
+  .row-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .prio-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 0;
+    font-family: inherit;
+    min-height: 28px;
+  }
+  .prio-1 { background: var(--red-bg); color: var(--red); }
+  .prio-2 { background: var(--amber-bg); color: var(--amber); }
+  .prio-3 { background: var(--green-bg); color: var(--green); }
+  .cat-tag {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .del-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--faint);
+    width: 36px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .del-btn:active { background: var(--fill); color: var(--red); }
+  .glyph { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .empty {
+    padding: 16px 0 8px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--quiet);
+  }
+  @media (min-width: 680px) {
+    .grid-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">우선순위 투두리스트</h1>
+        <p class="hero-sub">직장인 · 사업자 할 일을 1·2·3순위별로 정리하세요</p>
+      </div>
+      <svg class="hero-icon" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+        <rect x="11" y="8" width="26" height="34" rx="5" fill="rgba(255,255,255,0.14)" stroke="#FFFFFF" stroke-width="2.4"/>
+        <rect x="18" y="4.5" width="12" height="7" rx="3" fill="#FFFFFF"/>
+        <path d="M17 20.5l3.2 3.2 5.8-6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="29" y1="20" x2="33" y2="20" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M17 30.5l3.2 3.2 5.8-6" fill="none" stroke="#BFDBFE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="29" y1="30" x2="33" y2="30" stroke="#BFDBFE" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-num" id="statNum">0<span>남음</span></div>
+      <div class="hero-sub" id="statSub">완료 0 / 전체 0</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="barFill" style="transform:scaleX(0)"></div></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="all" type="button">전체</button>
+    <button class="tab" data-tab="work" type="button">직장인</button>
+    <button class="tab" data-tab="biz" type="button">사업자</button>
+  </div>
+
+  <div class="card">
+    <form class="add-form" id="addForm">
+      <div class="add-row">
+        <input class="input" id="newText" type="text" placeholder="할 일을 적고 추가하세요" autocomplete="off">
+        <button class="btn-add" type="submit">추가</button>
+      </div>
+      <div class="chips-row">
+        <div class="chip-group" id="catChips">
+          <button class="chip sel" type="button" data-cat="biz">사업자</button>
+          <button class="chip" type="button" data-cat="work">직장인</button>
+        </div>
+        <div class="chip-group" id="prioChips">
+          <button class="chip sel" type="button" data-prio="1">1순위</button>
+          <button class="chip" type="button" data-prio="2">2순위</button>
+          <button class="chip" type="button" data-prio="3">3순위</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" id="activeCard">
+    <div class="section-head">
+      <h2 class="section-title">지금 할 일 (순위순)</h2>
+      <span class="count-pill" id="activeCount">0건</span>
+    </div>
+    <div class="list" id="activeList"></div>
+  </div>
+
+  <div class="card" id="doneCard" style="display:none">
+    <div class="section-head">
+      <h2 class="section-title">완료한 일</h2>
+      <span class="count-pill" id="doneCount">0건</span>
+    </div>
+    <div class="list" id="doneList"></div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_ITEMS = [
+  { id: 'd_work_1', cat: 'work', prio: 1, text: '오늘 퇴근 전 반드시 끝낼 핵심 업무 1가지' },
+  { id: 'd_work_2', cat: 'work', prio: 2, text: '밀린 메일·메신저 회신 및 일정 확인' },
+  { id: 'd_work_3', cat: 'work', prio: 3, text: '내일 업무 준비 및 자료 정리' },
+  { id: 'd_biz_1', cat: 'biz', prio: 1, text: '오늘 매출·고객 문의 최우선 처리' },
+  { id: 'd_biz_2', cat: 'biz', prio: 2, text: '콘텐츠·마케팅 1건 업로드 및 반응 점검' },
+  { id: 'd_biz_3', cat: 'biz', prio: 3, text: '미뤄 둔 정산·서류 및 다음 달 계획 점검' }
+];
+
+let currentTab = sessionStorage.getItem('todo_tab') || 'all';
+let formCat = 'biz';
+let formPrio = 1;
+
+function getState(id) {
+  try {
+    const raw = localStorage.getItem('t_' + id);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function setState(id, patch) {
+  const prev = getState(id) || {};
+  localStorage.setItem('t_' + id, JSON.stringify({ ...prev, ...patch }));
+}
+
+function getUserItems() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('u_')) {
+      try {
+        const obj = JSON.parse(localStorage.getItem(k));
+        if (obj && obj.text && !obj.deleted) out.push(obj);
+      } catch (e) {}
+    }
+  }
+  return out;
+}
+
+function loadAllItems() {
+  const items = [];
+  for (const d of DEFAULT_ITEMS) {
+    const st = getState(d.id);
+    if (st && st.deleted) continue;
+    items.push({
+      id: d.id,
+      cat: (st && st.cat) || d.cat,
+      prio: (st && st.prio) || d.prio,
+      text: d.text,
+      done: !!(st && st.done),
+      isUser: false
+    });
+  }
+  for (const u of getUserItems()) {
+    items.push({ ...u, isUser: true });
+  }
+  items.sort((a, b) => (a.prio - b.prio) || (a.id > b.id ? 1 : -1));
+  return items;
+}
+
+function toggleDone(item) {
+  if (item.isUser) {
+    item.done = !item.done;
+    localStorage.setItem('u_' + item.id, JSON.stringify({ id: item.id, cat: item.cat, prio: item.prio, text: item.text, done: item.done }));
+  } else {
+    setState(item.id, { done: !item.done });
+  }
+  render();
+}
+
+function cyclePrio(item, ev) {
+  ev.stopPropagation();
+  const next = item.prio === 1 ? 2 : (item.prio === 2 ? 3 : 1);
+  if (item.isUser) {
+    item.prio = next;
+    localStorage.setItem('u_' + item.id, JSON.stringify({ id: item.id, cat: item.cat, prio: item.prio, text: item.text, done: item.done }));
+  } else {
+    setState(item.id, { prio: next });
+  }
+  render();
+}
+
+function deleteItem(item, ev) {
+  ev.stopPropagation();
+  if (item.isUser) {
+    localStorage.removeItem('u_' + item.id);
+  } else {
+    setState(item.id, { deleted: true });
+  }
+  render();
+}
+
+function makeRow(item) {
+  const row = document.createElement('div');
+  row.className = 'row' + (item.done ? ' done' : '');
+  row.addEventListener('click', () => toggleDone(item));
+
+  const chk = document.createElement('div');
+  chk.className = 'chk';
+  if (item.done) {
+    chk.innerHTML = '<svg class="glyph" viewBox="0 0 24 24" style="width:14px;height:14px"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  }
+
+  const body = document.createElement('div');
+  body.className = 'row-body';
+
+  const txt = document.createElement('div');
+  txt.className = 'row-text';
+  txt.textContent = item.text;
+
+  const meta = document.createElement('div');
+  meta.className = 'row-meta';
+
+  const prioBtn = document.createElement('button');
+  prioBtn.type = 'button';
+  prioBtn.className = 'prio-badge prio-' + item.prio;
+  prioBtn.textContent = item.prio + '순위';
+  prioBtn.title = '눌러서 순위 변경';
+  prioBtn.addEventListener('click', (e) => cyclePrio(item, e));
+
+  const catTag = document.createElement('span');
+  catTag.className = 'cat-tag';
+  catTag.textContent = item.cat === 'work' ? '직장인' : '사업자';
+
+  meta.appendChild(prioBtn);
+  meta.appendChild(catTag);
+  body.appendChild(txt);
+  body.appendChild(meta);
+
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'del-btn';
+  del.ariaLabel = '삭제';
+  del.innerHTML = '<svg class="glyph" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+  del.addEventListener('click', (e) => deleteItem(item, e));
+
+  row.appendChild(chk);
+  row.appendChild(body);
+  row.appendChild(del);
+  return row;
+}
+
+function render() {
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === currentTab);
+  });
+
+  const all = loadAllItems();
+  const filtered = currentTab === 'all' ? all : all.filter(i => i.cat === currentTab);
+  const active = filtered.filter(i => !i.done);
+  const done = filtered.filter(i => i.done);
+
+  const totalCount = filtered.length;
+  const doneCnt = done.length;
+  const remainCnt = active.length;
+  document.getElementById('statNum').innerHTML = remainCnt + '<span>남음</span>';
+  document.getElementById('statSub').textContent = '완료 ' + doneCnt + ' / 전체 ' + totalCount;
+  const ratio = totalCount > 0 ? (doneCnt / totalCount) : 0;
+  document.getElementById('barFill').style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+
+  const activeList = document.getElementById('activeList');
+  activeList.innerHTML = '';
+  document.getElementById('activeCount').textContent = active.length + '건';
+  if (active.length === 0) {
+    const emp = document.createElement('div');
+    emp.className = 'empty';
+    emp.textContent = '남은 할 일이 없어요!';
+    activeList.appendChild(emp);
+  } else {
+    active.forEach(item => activeList.appendChild(makeRow(item)));
+  }
+
+  const doneCard = document.getElementById('doneCard');
+  const doneList = document.getElementById('doneList');
+  doneList.innerHTML = '';
+  document.getElementById('doneCount').textContent = done.length + '건';
+  if (done.length > 0) {
+    doneCard.style.display = 'block';
+    done.forEach(item => doneList.appendChild(makeRow(item)));
+  } else {
+    doneCard.style.display = 'none';
+  }
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentTab = btn.dataset.tab;
+    sessionStorage.setItem('todo_tab', currentTab);
+    if (currentTab === 'work' || currentTab === 'biz') {
+      formCat = currentTab;
+      document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('sel', c.dataset.cat === formCat));
+    }
+    render();
+  });
+});
+
+document.querySelectorAll('#catChips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    formCat = c.dataset.cat;
+    document.querySelectorAll('#catChips .chip').forEach(x => x.classList.toggle('sel', x.dataset.cat === formCat));
+  });
+});
+
+document.querySelectorAll('#prioChips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    formPrio = Number(c.dataset.prio);
+    document.querySelectorAll('#prioChips .chip').forEach(x => x.classList.toggle('sel', Number(x.dataset.prio) === formPrio));
+  });
+});
+
+document.getElementById('addForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('newText');
+  const text = inp.value.trim();
+  if (!text) return;
+  const id = String(Date.now());
+  localStorage.setItem('u_' + id, JSON.stringify({ id, cat: formCat, prio: formPrio, text, done: false }));
+  inp.value = '';
+  render();
+});
+
+render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
