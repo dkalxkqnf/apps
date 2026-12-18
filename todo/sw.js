@@ -1,5 +1,5 @@
-/* 직장인 · 사업자 투두리스트 - 오프라인 서비스 워커 */
-var CACHE = 'priority-todo-v1-20261218';
+/* 오늘의 우선순위 플래너 - 오프라인 서비스 워커 */
+var CACHE = 'priority-todo-v4-20261218';
 var ASSETS = [
   './',
   './index.html',

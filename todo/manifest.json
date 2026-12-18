@@ -1,16 +1,16 @@
 {
   "id": "./index.html",
-  "name": "직장인 · 사업자 투두리스트",
-  "short_name": "투두리스트",
-  "description": "직장인·사업자 할 일을 1·2·3순위로 정리하는 우선순위 투두리스트",
+  "name": "지목투 — 내 삶의 지도 · 목표 설정 투두리스트",
+  "short_name": "지목투",
+  "description": "내 삶의 지도. 할 일을 1·2·3순위로 정리하고, 최종 목표의 달별 점수를 막대 그래프로 보는 목표 설정 투두리스트",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0F172A",
-  "theme_color": "#0F172A",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
   "categories": [
     "productivity",
     "utilities"
