@@ -1,5 +1,5 @@
-/* 오늘의 우선순위 플래너 - 오프라인 서비스 워커 */
-var CACHE = 'priority-todo-v4-20261218';
+/* 지목투 — 오프라인 서비스 워커 */
+var CACHE = 'priority-todo-v5-20261218';
 var ASSETS = [
   './',
   './index.html',
