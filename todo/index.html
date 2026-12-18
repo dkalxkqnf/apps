@@ -2546,11 +2546,7 @@ function copyShareLink() {
   } catch (e) { copied = false; }
   if (copied) { done(); return; }
 
-  // 2) Clipboard API
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(payload).then(done, manual);
-    return;
-  }
+  // 2) 그래도 안 되면 보이는 주소를 길게 눌러 복사
   manual();
 }
 
