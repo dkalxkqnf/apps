@@ -1111,6 +1111,30 @@
     font-weight: 600;
     color: var(--quiet);
   }
+  /* 자동 복사가 안 되는 화면(피클 미니앱 등)에서는 주소를 그대로 보여 줍니다 — 길게 눌러 복사 */
+  .share-linkbox {
+    margin-top: 10px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+  .share-linktext {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-all;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .share-linktip {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
 
   /* ---------- PC·태블릿 넓은 화면: 2단 ---------- */
   .views { display: contents; }
@@ -1353,6 +1377,10 @@
   <div class="share-foot">
     <button class="share-btn" id="shareBtn" type="button">📤 카톡·친구에게 공유하기</button>
     <p class="share-hint">친구가 이 링크로 바로 시작할 수 있어요 · 무료</p>
+    <div class="share-linkbox" id="shareLinkBox" hidden>
+      <p class="share-linktext" id="shareLinkText">https://dkalxkqnf.github.io/apps/todo/</p>
+      <p class="share-linktip">위 주소를 길게 눌러 복사한 뒤 카톡에 붙여넣으세요</p>
+    </div>
   </div>
 </div>
 
@@ -2484,11 +2512,27 @@ const SHARE_URL = 'https://dkalxkqnf.github.io/apps/todo/';
 const SHARE_TITLE = '지목투 — 지(도)·목(표)·투(두리스트)';
 const SHARE_TEXT = '내 삶의 지도를 그리고 월별 목표 점수를 매기는 무료 투두리스트! 같이 써봐요 🌿';
 
+// 복사가 안 되는 화면에서는 주소를 그대로 보여 주어 길게 눌러 복사하게 합니다.
+function revealShareLink() {
+  const box = document.getElementById('shareLinkBox');
+  if (box) box.hidden = false;
+}
+
 // 공유 시트가 없는 PC 등에서는 링크+문구를 클립보드에 담아 둡니다.
 function copyShareLink() {
   const payload = SHARE_TEXT + '\n' + SHARE_URL;
-  const done = () => showToast('링크가 복사됐어요! 카톡에 붙여넣기 하세요 📋');
+  const done = () => {
+    revealShareLink();
+    showToast('링크가 복사됐어요! 카톡에 붙여넣기 하세요 📋');
+  };
   const manual = () => {
+    revealShareLink();
+    showToast('주소를 길게 눌러 복사해 주세요 📋');
+  };
+
+  // 1) 누른 그 순간에 바로 되는 방식부터 (권한 창 없이 동작)
+  let copied = false;
+  try {
     const ta = document.createElement('textarea');
     ta.value = payload;
     ta.setAttribute('readonly', '');
@@ -2496,17 +2540,18 @@ function copyShareLink() {
     ta.style.top = '-1000px';
     document.body.appendChild(ta);
     ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    try { ta.setSelectionRange(0, payload.length); } catch (e) {}
+    copied = document.execCommand('copy');
     ta.remove();
-    if (ok) done();
-    else showToast('링크: ' + SHARE_URL);
-  };
+  } catch (e) { copied = false; }
+  if (copied) { done(); return; }
+
+  // 2) Clipboard API
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(payload).then(done, manual);
-  } else {
-    manual();
+    return;
   }
+  manual();
 }
 
 function shareApp() {
