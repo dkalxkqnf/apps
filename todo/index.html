@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FAF6F0">
 <meta name="description" content="지목투 — 지(도)·목(표)·투(두리스트). 내 삶의 지도를 그리고, 월별 목표로 점수를 매기며, 오늘의 1·2·3순위를 실행하는 플래너">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="지목투">
+<meta property="og:title" content="지목투 — 지(도)·목(표)·투(두리스트)">
+<meta property="og:description" content="내 삶의 지도를 그리고, 월별 목표로 점수를 매기며, 오늘의 1·2·3순위를 실행하는 무료 플래너">
+<meta property="og:image" content="https://dkalxkqnf.github.io/apps/todo/icon-512.png">
+<meta property="og:url" content="https://dkalxkqnf.github.io/apps/todo/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1076,6 +1083,86 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* ---------- 카톡·친구에게 공유 ---------- */
+  .share-foot {
+    margin-top: 4px;
+    text-align: center;
+  }
+  .share-btn {
+    appearance: none;
+    width: 100%;
+    min-height: 54px;
+    border: 0;
+    border-radius: 18px;
+    padding: 0 18px;
+    background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 60%, var(--hero-3) 100%);
+    color: var(--hero-text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--hero-shadow);
+    transition: transform 140ms ease-out;
+  }
+  .share-btn:active { transform: scale(0.99); }
+  .share-hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+
+  /* ---------- PC·태블릿 넓은 화면: 2단 ---------- */
+  .views { display: contents; }
+  @media (min-width: 900px) {
+    body {
+      padding: 22px 28px calc(40px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 1120px;
+      gap: 16px;
+    }
+    /* 넓은 화면: 색·배경 고르개를 한 줄로, 탭 버튼 바는 숨깁니다(두 화면이 함께 보입니다) */
+    .topbar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    .topbar > .tabs { display: none; }
+
+    /* 히어로는 두 단 위에 전체 폭으로 */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-areas:
+        "htop hstat"
+        "hdesc hbar"
+        "hgoal hgoal";
+      column-gap: 28px;
+      row-gap: 10px;
+      align-items: start;
+      padding: 24px 26px;
+    }
+    .hero-top { grid-area: htop; }
+    .hero-desc { grid-area: hdesc; margin: 0; max-width: 64ch; }
+    .hero-stat { grid-area: hstat; margin: 0; align-self: end; }
+    .bar-track { grid-area: hbar; margin: 0; align-self: end; }
+    .goal-box { grid-area: hgoal; margin-top: 4px; }
+    .goal-value { font-size: 21px; }
+
+    /* 왼쪽: 오늘 할 일 · 오른쪽: 최종 목표 */
+    .views {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .view { min-width: 0; }
+    /* 탭을 숨겼어도 두 화면은 늘 함께 보이게 */
+    #viewToday[hidden], #viewFinal[hidden] { display: flex !important; }
+  }
 </style>
 </head>
 <body>
@@ -1095,59 +1182,60 @@
     </div>
   </div>
 
-  <!-- ===== 탭 1: 오늘 할 일 ===== -->
-  <section class="view" id="viewToday" role="tabpanel" aria-labelledby="tabToday">
-    <div class="hero">
-      <div class="hero-top">
-        <div>
-          <h1 class="hero-title">지목투</h1>
-          <p class="hero-sub hero-mean"><b>지</b><small>(도)</small> · <b>목</b><small>(표)</small> · <b>투</b><small>(두리스트)</small></p>
-        </div>
-        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
-          <rect x="11" y="8" width="26" height="34" rx="5" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.4"/>
-          <rect x="18" y="4.5" width="12" height="7" rx="3" fill="currentColor"/>
-          <path d="M17 20.5l3.2 3.2 5.8-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="29" y1="20" x2="33" y2="20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M17 30.5l3.2 3.2 5.8-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="29" y1="30" x2="33" y2="30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
+  <div class="hero" id="heroCard">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">지목투</h1>
+        <p class="hero-sub hero-mean"><b>지</b><small>(도)</small> · <b>목</b><small>(표)</small> · <b>투</b><small>(두리스트)</small></p>
       </div>
-
-      <p class="hero-desc">내 삶의 지도를 그리고, 월별 목표로 점수를 매기며, 오늘의 1·2·3순위를 실행하는 플래너</p>
-
-      <div class="goal-box">
-        <p class="goal-label">나의 목표</p>
-
-        <div class="goal-saved" id="goalSaved" hidden>
-          <p class="goal-value" id="goalValue"></p>
-          <button class="goal-editbtn" id="goalEditBtn" type="button">✏️ 수정</button>
-        </div>
-
-        <form class="goal-edit" id="goalForm">
-          <input class="goal-input" id="goalInput" type="text" maxlength="60"
-                 placeholder="예: 연봉 1억 달성, 6억 전원주택, 55억 자산, 다이어트 50kg"
-                 aria-label="나의 목표" autocomplete="off" enterkeyhint="done">
-          <div class="goal-actions">
-            <button class="goal-save" id="goalSave" type="submit">저장</button>
-            <button class="goal-cancel" id="goalCancel" type="button" hidden>취소</button>
-          </div>
-          <p class="goal-hint" id="goalHint">여기에 직접 적고 [저장]을 누르면 나의 목표로 남아요. 아래 예시를 눌러도 바로 저장돼요.</p>
-          <div class="goal-presets" id="goalPresets">
-            <button class="goal-chip" type="button" data-goal="연봉 1억 달성">연봉 1억 달성</button>
-            <button class="goal-chip" type="button" data-goal="6억 전원주택">6억 전원주택</button>
-            <button class="goal-chip" type="button" data-goal="55억 자산">55억 자산</button>
-            <button class="goal-chip" type="button" data-goal="다이어트 50kg">다이어트 50kg</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="hero-stat">
-        <div class="hero-num" id="statNum">0<span>남음</span></div>
-        <div class="hero-sub" id="statSub">완료 0 / 전체 0</div>
-      </div>
-      <div class="bar-track"><div class="bar-fill" id="barFill" style="transform:scaleX(0)"></div></div>
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+        <rect x="11" y="8" width="26" height="34" rx="5" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.4"/>
+        <rect x="18" y="4.5" width="12" height="7" rx="3" fill="currentColor"/>
+        <path d="M17 20.5l3.2 3.2 5.8-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="29" y1="20" x2="33" y2="20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M17 30.5l3.2 3.2 5.8-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="29" y1="30" x2="33" y2="30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
     </div>
 
+    <p class="hero-desc">내 삶의 지도를 그리고, 월별 목표로 점수를 매기며, 오늘의 1·2·3순위를 실행하는 플래너</p>
+
+    <div class="goal-box">
+      <p class="goal-label">나의 목표</p>
+
+      <div class="goal-saved" id="goalSaved" hidden>
+        <p class="goal-value" id="goalValue"></p>
+        <button class="goal-editbtn" id="goalEditBtn" type="button">✏️ 수정</button>
+      </div>
+
+      <form class="goal-edit" id="goalForm">
+        <input class="goal-input" id="goalInput" type="text" maxlength="60"
+               placeholder="예: 연봉 1억 달성, 6억 전원주택, 55억 자산, 다이어트 50kg"
+               aria-label="나의 목표" autocomplete="off" enterkeyhint="done">
+        <div class="goal-actions">
+          <button class="goal-save" id="goalSave" type="submit">저장</button>
+          <button class="goal-cancel" id="goalCancel" type="button" hidden>취소</button>
+        </div>
+        <p class="goal-hint" id="goalHint">여기에 직접 적고 [저장]을 누르면 나의 목표로 남아요. 아래 예시를 눌러도 바로 저장돼요.</p>
+        <div class="goal-presets" id="goalPresets">
+          <button class="goal-chip" type="button" data-goal="연봉 1억 달성">연봉 1억 달성</button>
+          <button class="goal-chip" type="button" data-goal="6억 전원주택">6억 전원주택</button>
+          <button class="goal-chip" type="button" data-goal="55억 자산">55억 자산</button>
+          <button class="goal-chip" type="button" data-goal="다이어트 50kg">다이어트 50kg</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="hero-stat">
+      <div class="hero-num" id="statNum">0<span>남음</span></div>
+      <div class="hero-sub" id="statSub">완료 0 / 전체 0</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="barFill" style="transform:scaleX(0)"></div></div>
+  </div>
+
+  <div class="views" id="views">
+  <!-- ===== 탭 1: 오늘 할 일 ===== -->
+  <section class="view" id="viewToday" role="tabpanel" aria-labelledby="tabToday">
     <div class="card" id="scoreCard">
       <div class="score-head">
         <h2 class="section-title">오늘의 목표 달성 점수</h2>
@@ -1260,6 +1348,12 @@
 
     <button class="fg-addbtn" id="fgAddOpen" type="button">＋ 최종 목표 추가</button>
   </section>
+  </div>
+
+  <div class="share-foot">
+    <button class="share-btn" id="shareBtn" type="button">📤 카톡·친구에게 공유하기</button>
+    <p class="share-hint">친구가 이 링크로 바로 시작할 수 있어요 · 무료</p>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">저장됨 ✓</div>
@@ -1486,10 +1580,16 @@ function showToast(msg) {
 /* =========================================================
    3. 탭 전환
    ========================================================= */
+/* 넓은 화면(900px 이상)에서는 두 화면이 함께 보입니다. 탭 버튼 바는 CSS에서 숨깁니다. */
+const WIDE_QUERY = window.matchMedia('(min-width: 900px)');
+function isWide() { return WIDE_QUERY.matches; }
+
 function showTab(name) {
   const isFinal = name === 'final';
   document.getElementById('viewToday').hidden = isFinal;
   document.getElementById('viewFinal').hidden = !isFinal;
+  const heroCard = document.getElementById('heroCard');
+  if (heroCard) heroCard.hidden = isFinal && !isWide();
   const tToday = document.getElementById('tabToday');
   const tFinal = document.getElementById('tabFinal');
   tToday.classList.toggle('sel', !isFinal);
@@ -1501,6 +1601,20 @@ function showTab(name) {
 
 document.getElementById('tabToday').addEventListener('click', () => showTab('today'));
 document.getElementById('tabFinal').addEventListener('click', () => showTab('final'));
+
+/* 좁은 화면 ↔ 넓은 화면으로 바뀌면 히어로와 최종 목표 화면을 다시 맞춥니다. */
+function syncLayout() {
+  const heroCard = document.getElementById('heroCard');
+  const finalView = document.getElementById('viewFinal');
+  if (isWide()) {
+    if (heroCard) heroCard.hidden = false;
+    renderFinal();          // 넓은 화면에서는 오른쪽 열이 늘 보이므로 미리 그려 둡니다
+  } else if (heroCard) {
+    heroCard.hidden = !finalView.hidden;
+  }
+}
+if (WIDE_QUERY.addEventListener) WIDE_QUERY.addEventListener('change', syncLayout);
+else if (WIDE_QUERY.addListener) WIDE_QUERY.addListener(syncLayout);
 
 /* =========================================================
    4. 오늘 할 일 (기존 기능)
@@ -2364,13 +2478,59 @@ document.getElementById('fgAddForm').addEventListener('submit', (e) => {
 });
 
 /* =========================================================
-   7. 시작
+   7. 카톡·친구에게 공유
+   ========================================================= */
+const SHARE_URL = 'https://dkalxkqnf.github.io/apps/todo/';
+const SHARE_TITLE = '지목투 — 지(도)·목(표)·투(두리스트)';
+const SHARE_TEXT = '내 삶의 지도를 그리고 월별 목표 점수를 매기는 무료 투두리스트! 같이 써봐요 🌿';
+
+// 공유 시트가 없는 PC 등에서는 링크+문구를 클립보드에 담아 둡니다.
+function copyShareLink() {
+  const payload = SHARE_TEXT + '\n' + SHARE_URL;
+  const done = () => showToast('링크가 복사됐어요! 카톡에 붙여넣기 하세요 📋');
+  const manual = () => {
+    const ta = document.createElement('textarea');
+    ta.value = payload;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) done();
+    else showToast('링크: ' + SHARE_URL);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(done, manual);
+  } else {
+    manual();
+  }
+}
+
+function shareApp() {
+  if (navigator.share) {
+    navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch((err) => {
+      if (err && err.name === 'AbortError') return;   // 그냥 닫은 경우는 조용히
+      copyShareLink();
+    });
+    return;
+  }
+  copyShareLink();
+}
+
+document.getElementById('shareBtn').addEventListener('click', shareApp);
+
+/* =========================================================
+   8. 시작
    ========================================================= */
 applyTheme();
 render();
 renderGoal();
 renderScore();
 renderRest();
+syncLayout();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
