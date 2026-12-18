@@ -2510,13 +2510,16 @@ function copyShareLink() {
 }
 
 function shareApp() {
-  if (navigator.share) {
+  // 손가락으로 쓰는 기기(폰·태블릿)에서는 카톡·문자 공유 시트를 띄웁니다.
+  const touchFirst = window.matchMedia('(pointer: coarse)').matches;
+  if (navigator.share && touchFirst) {
     navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch((err) => {
       if (err && err.name === 'AbortError') return;   // 그냥 닫은 경우는 조용히
       copyShareLink();
     });
     return;
   }
+  // 컴퓨터처럼 공유 시트가 없는 곳에서는 링크를 복사해 카톡에 붙여넣게 합니다.
   copyShareLink();
 }
 
