@@ -412,6 +412,108 @@
     cursor: pointer;
   }
   .goal-chip:active { transform: scale(0.97); }
+  /* ---------- 나의 다짐(확언) — 맨 위 대문 카드 ---------- */
+  .motto-card {
+    background: linear-gradient(160deg, var(--accent-soft) 0%, #FFFFFF 50%, var(--accent-soft) 100%);
+    border: 2px solid var(--key);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    padding: 18px 18px 16px;
+    text-align: center;
+  }
+  .motto-label {
+    margin: 0 0 4px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--key-deep);
+  }
+  .motto-saved {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .motto-text {
+    margin: 4px 0 0;
+    max-width: 100%;
+    font-size: clamp(20px, 5.8vw, 24px);
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    color: var(--key-deep);
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .motto-editbtn {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--key);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--key-deep);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .motto-editbtn:active { transform: scale(0.97); }
+  .motto-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .motto-input {
+    appearance: none;
+    width: 100%;
+    min-height: 80px;
+    border: 1px solid var(--key);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #2B2420;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    outline: none;
+    resize: none;
+    overflow-y: hidden;
+  }
+  .motto-input::placeholder { color: #9C8B7F; font-weight: 700; font-size: 15.5px; }
+  .motto-input:focus { box-shadow: 0 0 0 2px var(--key); }
+  .motto-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .motto-save, .motto-cancel {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .motto-save { background: var(--key-deep); color: #FFFFFF; }
+  .motto-save[disabled] { opacity: 0.45; cursor: default; }
+  .motto-cancel { background: var(--fill); color: var(--text); }
+  .motto-hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--quiet);
+    word-break: keep-all;
+  }
   .score-head {
     display: flex;
     align-items: center;
@@ -1412,13 +1514,23 @@
     </div>
   </div>
 
-  <div class="backup-top" id="backupFoot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card,#fff);border:1px solid rgba(43,36,32,0.08);border-radius:14px;padding:8px 12px;margin:0 0 10px 0;">
-    <span style="font-size:13px;font-weight:700;color:var(--quiet,#7A6E65);">📱 기기 옮기기</span>
-    <div style="display:flex;gap:8px;">
-      <button class="backup-btn" id="backupCopyBtn" type="button" style="padding:7px 12px;font-size:13px;">📋 백업 복사</button>
-      <button class="backup-btn" id="backupImportBtn" type="button" style="padding:7px 12px;font-size:13px;">📥 불러오기</button>
+  <section class="motto-card" id="mottoCard" aria-label="나의 다짐">
+    <p class="motto-label">✨ 나의 다짐</p>
+    <div class="motto-saved" id="mottoSaved" hidden>
+      <p class="motto-text" id="mottoValue"></p>
+      <button class="motto-editbtn" id="mottoEditBtn" type="button">✏️ 다짐 수정</button>
     </div>
-  </div>
+    <form class="motto-edit" id="mottoForm">
+      <textarea class="motto-input" id="mottoInput" rows="2" maxlength="80"
+                placeholder="예: 나는 원하는 목표를 반드시 이루는 사람이다"
+                aria-label="나의 다짐" autocomplete="off"></textarea>
+      <div class="motto-actions">
+        <button class="motto-save" id="mottoSave" type="submit">저장</button>
+        <button class="motto-cancel" id="mottoCancel" type="button" hidden>취소</button>
+      </div>
+      <p class="motto-hint" id="mottoHint">앱을 열면 맨 먼저 보이는 자리예요. 1~3줄로 나의 다짐을 적어 보세요.</p>
+    </form>
+  </section>
 
   <div class="hero" id="heroCard">
     <div class="hero-top">
@@ -1652,6 +1764,15 @@
 
     <button class="fg-addbtn" id="fgAddOpen" type="button">＋ 최종 목표 추가</button>
   </section>
+  </div>
+
+  <div class="backup-foot" id="backupFoot">
+    <p class="backup-title">📱 기기 옮기기 · 백업</p>
+    <div class="backup-row">
+      <button class="backup-btn" id="backupCopyBtn" type="button">📋 백업 복사</button>
+      <button class="backup-btn" id="backupImportBtn" type="button">📥 불러오기</button>
+    </div>
+    <p class="backup-hint" id="backupHint">폰·태블릿 사이에서 지목투 기록을 그대로 옮길 수 있어요</p>
   </div>
 
   <div class="share-foot">
@@ -1934,6 +2055,8 @@ function showTab(name, opts) {
   });
   const heroCard = document.getElementById('heroCard');
   if (heroCard) heroCard.hidden = name !== 'today';
+  const mottoCard = document.getElementById('mottoCard');
+  if (mottoCard) mottoCard.hidden = name !== 'today';
   if (name === 'final') renderFinal();
   if (name === 'gratitude') renderGratitude();
   if (name === 'notes') renderNotes();
@@ -1990,6 +2113,8 @@ document.addEventListener('keydown', (e) => {
 function syncLayout() {
   const heroCard = document.getElementById('heroCard');
   if (heroCard) heroCard.hidden = activeTab !== 'today';
+  const mottoCard = document.getElementById('mottoCard');
+  if (mottoCard) mottoCard.hidden = activeTab !== 'today';
 }
 if (WIDE_QUERY.addEventListener) WIDE_QUERY.addEventListener('change', syncLayout);
 else if (WIDE_QUERY.addListener) WIDE_QUERY.addListener(syncLayout);
@@ -2340,6 +2465,76 @@ document.querySelectorAll('#goalPresets .goal-chip').forEach(chip => {
     document.getElementById('goalInput').blur();
     renderGoal();
   });
+});
+
+/* 나의 다짐(확언) — 앱을 열면 맨 먼저 보이는 맨 위 대문 카드 */
+const MOTTO_KEY = 'jimoktu_motto';
+const MOTTO_MAX_LEN = 80;
+
+function currentMotto() {
+  return (localStorage.getItem(MOTTO_KEY) || '').trim();
+}
+
+function syncMottoSave() {
+  const input = document.getElementById('mottoInput');
+  document.getElementById('mottoSave').disabled = !input.value.trim();
+}
+
+// 입력한 줄 수에 맞춰 칸 높이를 늘리되, 세 줄을 넘으면 그 안에서 스크롤합니다.
+function fitMottoInput() {
+  const el = document.getElementById('mottoInput');
+  if (!el || el.offsetParent === null) return;
+  el.style.height = 'auto';
+  let lh = parseFloat(window.getComputedStyle(el).lineHeight);
+  if (!(lh > 0)) lh = 26.6;
+  const maxH = Math.round(lh * 3 + 24);
+  el.style.height = Math.min(el.scrollHeight, maxH) + 'px';
+  el.style.overflowY = el.scrollHeight > maxH ? 'auto' : 'hidden';
+}
+
+// 다짐이 없으면 바로 쓸 수 있는 입력칸을, 저장된 다짐이 있으면 크게 보여 주고 [✏️ 다짐 수정] 버튼을 둡니다.
+function renderMotto() {
+  const motto = currentMotto();
+  document.getElementById('mottoValue').textContent = motto;
+  document.getElementById('mottoSaved').hidden = !motto;
+  document.getElementById('mottoForm').hidden = !!motto;
+  document.getElementById('mottoCancel').hidden = !motto;
+  if (!motto) {
+    const input = document.getElementById('mottoInput');
+    if (document.activeElement !== input) input.value = '';
+    fitMottoInput();
+  }
+  syncMottoSave();
+}
+
+function openMottoEditor() {
+  const input = document.getElementById('mottoInput');
+  const motto = currentMotto();
+  document.getElementById('mottoSaved').hidden = true;
+  document.getElementById('mottoForm').hidden = false;
+  document.getElementById('mottoCancel').hidden = !motto;
+  input.value = motto;
+  syncMottoSave();
+  fitMottoInput();
+  input.focus();
+  try { input.setSelectionRange(motto.length, motto.length); } catch (e) {}
+}
+
+document.getElementById('mottoEditBtn').addEventListener('click', openMottoEditor);
+document.getElementById('mottoInput').addEventListener('input', () => { syncMottoSave(); fitMottoInput(); });
+document.getElementById('mottoCancel').addEventListener('click', renderMotto);
+document.getElementById('mottoForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('mottoInput');
+  const next = input.value.replace(/\r/g, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, MOTTO_MAX_LEN).trim();
+  if (!next) {
+    input.focus();
+    return;
+  }
+  localStorage.setItem(MOTTO_KEY, next);
+  input.blur();
+  renderMotto();
+  showToast('저장됨 ✓');
 });
 
 document.querySelectorAll('#scoreGrid .score-btn').forEach(btn => {
@@ -3338,6 +3533,7 @@ const BACKUP_MONTH_RE = /^\d{4}-\d{1,2}$/;
 function backupData() {
   const data = {};
   data.goalText = currentGoal();
+  data.motto = currentMotto();
 
   const dayScores = {};
   const restDays = [];
@@ -3465,8 +3661,9 @@ function backupParse(code) {
 
 /** 백업 내용을 검증하고 쓸 수 있는 값만 골라 다듬습니다. */
 function backupSanitize(data) {
-  const out = { goalText: '', dayScores: {}, restDays: [], finalGoals: [], todos: [], gratitude: [], notes: [], notesTitle: '', theme: null };
+  const out = { goalText: '', motto: '', dayScores: {}, restDays: [], finalGoals: [], todos: [], gratitude: [], notes: [], notesTitle: '', theme: null };
   out.goalText = typeof data.goalText === 'string' ? data.goalText.trim() : '';
+  out.motto = typeof data.motto === 'string' ? data.motto.replace(/\r/g, '').trim().slice(0, 80) : '';
   out.notesTitle = typeof data.notesTitle === 'string' ? data.notesTitle.trim().slice(0, 40) : '';
   if (data.theme && typeof data.theme === 'object') {
     out.theme = {
@@ -3557,7 +3754,8 @@ function backupSanitize(data) {
 
 function backupSummary(s) {
   return '할 일 ' + s.todos.length + '개 · 최종 목표 ' + s.finalGoals.length + '개 · 날짜 점수 ' +
-    Object.keys(s.dayScores).length + '일 · 감사 일기 ' + s.gratitude.length + '개 · 생각 조각 ' + s.notes.length + '개';
+    Object.keys(s.dayScores).length + '일 · 감사 일기 ' + s.gratitude.length + '개 · 생각 조각 ' + s.notes.length + '개' +
+    ' · 나의 다짐 ' + (s.motto ? '있음' : '없음');
 }
 
 /** 이 기기의 지목투 기록을 백업 내용으로 바꾸고 화면을 바로 새로 그립니다. */
@@ -3568,7 +3766,7 @@ function backupApply(s) {
     if (!k) continue;
     if (k.indexOf('u_') === 0 || k.indexOf('fg_') === 0 || k.indexOf('fgs_') === 0 ||
         k.indexOf('gr_') === 0 || k.indexOf('note_') === 0 || k.indexOf('score_') === 0 ||
-        k.indexOf('rest_') === 0 || k === 'goal_text' || k === 'fg_order' ||
+        k.indexOf('rest_') === 0 || k === 'goal_text' || k === 'jimoktu_motto' || k === 'fg_order' ||
         k === 'notes_title' || k === 'theme_id' || k === 'bg_id') {
       removeKeys.push(k);
     }
@@ -3576,6 +3774,7 @@ function backupApply(s) {
   removeKeys.forEach(k => localStorage.removeItem(k));
 
   if (s.goalText) localStorage.setItem('goal_text', s.goalText);
+  if (s.motto) localStorage.setItem('jimoktu_motto', s.motto);
   Object.keys(s.dayScores).forEach(day => {
     localStorage.setItem('score_' + day, JSON.stringify(s.dayScores[day]));
   });
@@ -3602,6 +3801,7 @@ function backupApply(s) {
   applyTheme();
   render();
   renderGoal();
+  renderMotto();
   renderScore();
   renderRest();
   renderGratitude();
@@ -3723,6 +3923,7 @@ fixSavedTheme();
 applyTheme();
 render();
 renderGoal();
+renderMotto();
 renderScore();
 renderRest();
 renderGratitude();
@@ -3749,7 +3950,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v12-20261219') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v15-20261219') caches.delete(k);
     });
   }).catch(function () {});
 }
