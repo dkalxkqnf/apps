@@ -32,6 +32,19 @@
     forced-color-adjust: none;
     -webkit-forced-color-adjust: none;
   }
+  @media (prefers-color-scheme: dark) {
+    :root, html, body {
+      color-scheme: only light !important;
+      background-color: var(--ground, #FAF6F0) !important;
+      color: var(--text, #2B2420) !important;
+    }
+    .card, .tab-bar, .tabs, .sheet, .modal, input, textarea, select, button {
+      color-scheme: only light !important;
+    }
+  }
+  body {
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.01) 100%);
+  }
   html, body {
     background-color: var(--ground, #FAF6F0) !important;
     color: var(--text, #2B2420) !important;
