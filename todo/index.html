@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
 <meta name="theme-color" content="#FAF6F0">
 <meta name="description" content="지목투 — 지(도)·목(표)·투(두리스트). 내 삶의 지도를 그리고, 월별 목표로 점수를 매기며, 오늘의 1·2·3순위를 실행하는 플래너">
 <meta property="og:type" content="website">
@@ -22,6 +24,18 @@
 <title>지목투 — 지(도)·목(표)·투(두리스트)</title>
 <style>
   [hidden] { display: none !important; }
+  /* 어떤 브라우저·강제 다크 모드에서도 밝은 배경으로만 보이게 고정합니다. */
+  html {
+    color-scheme: only light;
+    background-color: #FAF6F0 !important;
+    color: #2B2420 !important;
+    forced-color-adjust: none;
+    -webkit-forced-color-adjust: none;
+  }
+  html, body {
+    background-color: var(--ground, #FAF6F0) !important;
+    color: var(--text, #2B2420) !important;
+  }
   :root {
     color-scheme: light;
     color-scheme: only light;
@@ -60,8 +74,8 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--ground);
-    color: var(--text);
+    background-color: var(--ground, #FAF6F0) !important;
+    color: var(--text, #2B2420) !important;
     font-family: Pretendard, system-ui, -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
     word-break: keep-all;
@@ -2583,9 +2597,27 @@ renderRest();
 syncLayout();
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloadedForSw = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    // 예전 캐시 화면을 보고 있던 경우에만, 새 서비스 워커로 바뀔 때 한 번 새로고침합니다.
+    if (!hadController || reloadedForSw) return;
+    reloadedForSw = true;
+    window.location.reload();
   });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      try { reg.update(); } catch (e) {}
+    }).catch(function () {});
+  });
+}
+// 예전 버전 캐시가 남아 있으면 지웁니다.
+if ('caches' in window) {
+  caches.keys().then(function (keys) {
+    keys.forEach(function (k) {
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v10-20261219') caches.delete(k);
+    });
+  }).catch(function () {});
 }
 </script>
 </body>
