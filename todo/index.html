@@ -112,13 +112,16 @@
     border: 0;
     border-radius: 999px;
     min-height: 46px;
-    padding: 0 10px;
+    padding: 0 6px;
     background: transparent;
     color: var(--quiet);
     font: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: background 140ms ease-out, color 140ms ease-out;
   }
   .tab.sel {
@@ -1152,17 +1155,82 @@
     color: var(--quiet);
   }
 
-  /* ---------- PC·태블릿 넓은 화면: 2단 ---------- */
-  .views { display: contents; }
+  /* ---------- 감사 일기 · 생각 조각 ---------- */
+  .entry-form { display: flex; flex-direction: column; gap: 10px; }
+  .entry-textarea {
+    appearance: none;
+    width: 100%;
+    min-height: 96px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--fill);
+    color: var(--text);
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    outline: none;
+    resize: vertical;
+  }
+  .entry-textarea:focus { box-shadow: 0 0 0 2px var(--key); }
+  .entry-textarea::placeholder { color: var(--faint); }
+  .fg-save[disabled] { opacity: 0.5; cursor: default; }
+  .gratitude-day { display: flex; flex-direction: column; gap: 8px; }
+  .gratitude-day-title {
+    margin: 6px 2px 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--quiet);
+  }
+  .entry-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 20px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .entry-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .entry-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .entry-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+  .entry-actions { display: flex; gap: 6px; justify-content: flex-end; }
+  .entry-editrow { display: flex; flex-direction: column; gap: 8px; }
+  .entry-editrow .fg-addactions { justify-content: flex-end; }
+  .view { animation: viewIn 180ms ease-out; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- PC·태블릿 넓은 화면 ---------- */
+  .views { min-width: 0; }
   @media (min-width: 900px) {
     body {
       padding: 22px 28px calc(40px + env(safe-area-inset-bottom));
     }
     .wrap {
-      max-width: 1120px;
+      max-width: 860px;
       gap: 16px;
     }
-    /* 넓은 화면: 색·배경 고르개를 한 줄로, 탭 버튼 바는 숨깁니다(두 화면이 함께 보입니다) */
+    /* 넓은 화면: 색·배경 고르개를 탭 바 옆에 한 줄로 */
     .topbar {
       flex-direction: row;
       align-items: center;
@@ -1170,9 +1238,9 @@
       flex-wrap: wrap;
       gap: 8px 20px;
     }
-    .topbar > .tabs { display: none; }
+    .tabs { flex: 1 1 480px; max-width: 520px; }
 
-    /* 히어로는 두 단 위에 전체 폭으로 */
+    /* 히어로(오늘 탭)는 두 단 위에 전체 폭으로 */
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -1191,17 +1259,6 @@
     .bar-track { grid-area: hbar; margin: 0; align-self: end; }
     .goal-box { grid-area: hgoal; margin-top: 4px; }
     .goal-value { font-size: 21px; }
-
-    /* 왼쪽: 오늘 할 일 · 오른쪽: 최종 목표 */
-    .views {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 16px;
-      align-items: start;
-    }
-    .view { min-width: 0; }
-    /* 탭을 숨겼어도 두 화면은 늘 함께 보이게 */
-    #viewToday[hidden], #viewFinal[hidden] { display: flex !important; }
   }
 </style>
 </head>
@@ -1209,7 +1266,9 @@
 <div class="wrap">
   <div class="topbar">
     <div class="tabs" role="tablist" aria-label="화면 선택">
-      <button class="tab sel" type="button" id="tabToday" role="tab" aria-selected="true" aria-controls="viewToday">오늘 할 일</button>
+      <button class="tab sel" type="button" id="tabToday" role="tab" aria-selected="true" aria-controls="viewToday">오늘</button>
+      <button class="tab" type="button" id="tabGratitude" role="tab" aria-selected="false" aria-controls="viewGratitude">감사 일기</button>
+      <button class="tab" type="button" id="tabNotes" role="tab" aria-selected="false" aria-controls="viewNotes">생각 조각</button>
       <button class="tab" type="button" id="tabFinal" role="tab" aria-selected="false" aria-controls="viewFinal">최종 목표</button>
     </div>
     <div class="palette-row">
@@ -1338,7 +1397,73 @@
     </div>
   </section>
 
-  <!-- ===== 탭 2: 최종 목표 ===== -->
+  <!-- ===== 탭 2: 감사 일기 ===== -->
+  <section class="view" id="viewGratitude" role="tabpanel" aria-labelledby="tabGratitude" hidden>
+    <div class="final-head">
+      <h2 class="section-title">감사 일기</h2>
+      <span class="count-pill" id="gratitudeCount">0개</span>
+    </div>
+    <p class="final-sub">오늘 감사한 일을 한 줄씩 적어 두세요. 날짜별로 차곡차곡 쌓이고, 언제든 고치거나 지울 수 있어요.</p>
+
+    <div class="card">
+      <form class="entry-form" id="gratitudeForm">
+        <label class="fg-label" for="gratitudeInput">오늘의 감사 · <span id="gratitudeDateLabel">2026년 12월 19일</span></label>
+        <textarea class="entry-textarea" id="gratitudeInput" rows="3" maxlength="300"
+                  placeholder="예: 오늘 따뜻한 커피 한 잔에 감사하다, 가족이 건강함에 감사하다" autocomplete="off"></textarea>
+        <div class="goal-presets">
+          <button class="preset" type="button" data-text="오늘 따뜻한 커피 한 잔에 감사하다">오늘 따뜻한 커피 한 잔에 감사하다</button>
+          <button class="preset" type="button" data-text="가족이 건강함에 감사하다">가족이 건강함에 감사하다</button>
+          <button class="preset" type="button" data-text="오늘도 무사히 하루를 보냄에 감사하다">오늘도 무사히 하루를 보냄에 감사하다</button>
+        </div>
+        <div class="fg-addactions">
+          <button class="fg-save" id="gratitudeSave" type="submit">저장</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="final-list" id="gratitudeList"></div>
+    <div class="final-empty" id="gratitudeEmpty" hidden>아직 감사 일기가 없어요.<br>오늘 감사한 일 한 가지부터 가볍게 적어 보세요.</div>
+  </section>
+
+  <!-- ===== 탭 3: 생각 조각 ===== -->
+  <section class="view" id="viewNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
+    <div class="final-head">
+      <h2 class="section-title"><span id="notesTitleText">생각 조각</span></h2>
+      <button class="fg-btn" id="notesTitleEditBtn" type="button">✏️ 제목 수정</button>
+    </div>
+    <p class="final-sub" id="notesSub">떠오르는 생각, 아이디어, 기억해 둘 말을 자유롭게 끄적여 두세요.</p>
+
+    <form class="fg-addform" id="notesTitleForm" hidden>
+      <label class="fg-label" for="notesTitleInput">페이지 제목</label>
+      <input class="fg-input" id="notesTitleInput" type="text" maxlength="20"
+             placeholder="예: 생각 조각, 나의 생각 공간" autocomplete="off" enterkeyhint="done">
+      <div class="goal-presets">
+        <button class="preset" type="button" data-title="생각 조각">생각 조각</button>
+        <button class="preset" type="button" data-title="나의 생각 공간">나의 생각 공간</button>
+        <button class="preset" type="button" data-title="마음의 여백">마음의 여백</button>
+      </div>
+      <div class="fg-addactions">
+        <button class="fg-save" type="submit">저장</button>
+        <button class="fg-btn" type="button" id="notesTitleCancel">취소</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <form class="entry-form" id="noteForm">
+        <label class="fg-label" for="noteInput">새 메모</label>
+        <textarea class="entry-textarea" id="noteInput" rows="4" maxlength="3000"
+                  placeholder="여기에 생각이나 아이디어를 자유롭게 적어 보세요 (예: 오늘 읽은 좋은 문장, 하고 싶은 일, 떠오른 생각)" autocomplete="off"></textarea>
+        <div class="fg-addactions">
+          <button class="fg-save" id="noteSave" type="submit">저장</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="final-list" id="notesList"></div>
+    <div class="final-empty" id="notesEmpty" hidden>아직 생각 조각이 없어요.<br>떠오르는 생각을 가볍게 한 줄 적어 보세요.</div>
+  </section>
+
+  <!-- ===== 탭 4: 최종 목표 ===== -->
   <section class="view" id="viewFinal" role="tabpanel" aria-labelledby="tabFinal" hidden>
     <div class="final-head">
       <h2 class="section-title">나의 최종 목표</h2>
@@ -1631,34 +1756,87 @@ function showToast(msg) {
 const WIDE_QUERY = window.matchMedia('(min-width: 900px)');
 function isWide() { return WIDE_QUERY.matches; }
 
-function showTab(name) {
-  const isFinal = name === 'final';
-  document.getElementById('viewToday').hidden = isFinal;
-  document.getElementById('viewFinal').hidden = !isFinal;
+const TAB_ORDER = ['today', 'gratitude', 'notes', 'final'];
+const TAB_META = {
+  today: { tab: 'tabToday', view: 'viewToday' },
+  gratitude: { tab: 'tabGratitude', view: 'viewGratitude' },
+  notes: { tab: 'tabNotes', view: 'viewNotes' },
+  final: { tab: 'tabFinal', view: 'viewFinal' }
+};
+let activeTab = 'today';
+
+function showTab(name, opts) {
+  if (TAB_ORDER.indexOf(name) < 0) name = 'today';
+  activeTab = name;
+  TAB_ORDER.forEach((t) => {
+    const on = t === name;
+    const meta = TAB_META[t];
+    const view = document.getElementById(meta.view);
+    const tab = document.getElementById(meta.tab);
+    if (view) view.hidden = !on;
+    if (tab) {
+      tab.classList.toggle('sel', on);
+      tab.setAttribute('aria-selected', String(on));
+    }
+  });
   const heroCard = document.getElementById('heroCard');
-  if (heroCard) heroCard.hidden = isFinal && !isWide();
-  const tToday = document.getElementById('tabToday');
-  const tFinal = document.getElementById('tabFinal');
-  tToday.classList.toggle('sel', !isFinal);
-  tFinal.classList.toggle('sel', isFinal);
-  tToday.setAttribute('aria-selected', String(!isFinal));
-  tFinal.setAttribute('aria-selected', String(isFinal));
-  if (isFinal) renderFinal();
+  if (heroCard) heroCard.hidden = name !== 'today';
+  if (name === 'final') renderFinal();
+  if (name === 'gratitude') renderGratitude();
+  if (name === 'notes') renderNotes();
+  if (!opts || !opts.keepScroll) {
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
 }
 
-document.getElementById('tabToday').addEventListener('click', () => showTab('today'));
-document.getElementById('tabFinal').addEventListener('click', () => showTab('final'));
+TAB_ORDER.forEach((t) => {
+  const tab = document.getElementById(TAB_META[t].tab);
+  if (tab) tab.addEventListener('click', () => showTab(t));
+});
 
-/* 좁은 화면 ↔ 넓은 화면으로 바뀌면 히어로와 최종 목표 화면을 다시 맞춥니다. */
+/* 좌우로 스와이프해서 옆 페이지로 넘기기 */
+(function setupSwipe() {
+  const stage = document.getElementById('views');
+  if (!stage) return;
+  let startX = 0, startY = 0, tracking = false;
+  stage.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') { tracking = false; return; }
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (!tracking) return;
+    tracking = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const idx = TAB_ORDER.indexOf(activeTab);
+    const next = dx < 0 ? idx + 1 : idx - 1;
+    if (next < 0 || next >= TAB_ORDER.length) return;
+    showTab(TAB_ORDER[next]);
+  }, { passive: true });
+  stage.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+})();
+
+/* 키보드 좌우 화살표로도 페이지를 넘길 수 있어요 */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+  const idx = TAB_ORDER.indexOf(activeTab);
+  const next = e.key === 'ArrowRight' ? idx + 1 : idx - 1;
+  if (next < 0 || next >= TAB_ORDER.length) return;
+  showTab(TAB_ORDER[next]);
+});
+
 function syncLayout() {
   const heroCard = document.getElementById('heroCard');
-  const finalView = document.getElementById('viewFinal');
-  if (isWide()) {
-    if (heroCard) heroCard.hidden = false;
-    renderFinal();          // 넓은 화면에서는 오른쪽 열이 늘 보이므로 미리 그려 둡니다
-  } else if (heroCard) {
-    heroCard.hidden = !finalView.hidden;
-  }
+  if (heroCard) heroCard.hidden = activeTab !== 'today';
 }
 if (WIDE_QUERY.addEventListener) WIDE_QUERY.addEventListener('change', syncLayout);
 else if (WIDE_QUERY.addListener) WIDE_QUERY.addListener(syncLayout);
@@ -2525,6 +2703,416 @@ document.getElementById('fgAddForm').addEventListener('submit', (e) => {
 });
 
 /* =========================================================
+   6-2. 감사 일기 — 날짜별 기록 · 수정 · 삭제
+   ========================================================= */
+const GR_PREFIX = 'gr_';
+
+function grNewId() {
+  return 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function grAll() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf(GR_PREFIX) === 0) {
+      try {
+        const o = JSON.parse(localStorage.getItem(k));
+        if (o && typeof o.text === 'string' && o.text.trim()) out.push(o);
+      } catch (e) {}
+    }
+  }
+  out.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  });
+  return out;
+}
+
+function grSave(o) { localStorage.setItem(GR_PREFIX + o.id, JSON.stringify(o)); }
+function grRemove(id) { localStorage.removeItem(GR_PREFIX + id); }
+
+function grDateLabel(dateStr, withToday) {
+  const p = String(dateStr || '').split('-');
+  if (p.length !== 3) return String(dateStr || '');
+  const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  const w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  const label = Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + w + ')';
+  return withToday && dateStr === todayKey() ? label + ' · 오늘' : label;
+}
+
+function grTimeLabel(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2, '0');
+  return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + m;
+}
+
+function grBuildCard(o) {
+  const card = document.createElement('div');
+  card.className = 'entry-card';
+
+  const head = document.createElement('div');
+  head.className = 'entry-head';
+  const time = document.createElement('span');
+  time.className = 'entry-time';
+  time.textContent = grTimeLabel(o.createdAt) + (o.updatedAt ? ' · 수정됨' : '');
+  head.appendChild(time);
+
+  const text = document.createElement('p');
+  text.className = 'entry-text';
+  text.textContent = o.text;
+
+  const actions = document.createElement('div');
+  actions.className = 'entry-actions';
+
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'fg-btn';
+  editBtn.textContent = '수정';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'fg-btn del';
+  delBtn.textContent = '삭제';
+
+  actions.appendChild(editBtn);
+  actions.appendChild(delBtn);
+
+  card.appendChild(head);
+  card.appendChild(text);
+  card.appendChild(actions);
+
+  editBtn.addEventListener('click', () => {
+    if (card.querySelector('.entry-editrow')) return;
+    text.hidden = true;
+    actions.hidden = true;
+    const row = document.createElement('div');
+    row.className = 'entry-editrow';
+    const ta = document.createElement('textarea');
+    ta.className = 'entry-textarea';
+    ta.rows = 3;
+    ta.maxLength = 300;
+    ta.value = o.text;
+    ta.setAttribute('aria-label', '감사 일기 수정');
+    const btns = document.createElement('div');
+    btns.className = 'fg-addactions';
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'fg-save small';
+    ok.textContent = '저장';
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'fg-btn';
+    no.textContent = '취소';
+    btns.appendChild(ok);
+    btns.appendChild(no);
+    row.appendChild(ta);
+    row.appendChild(btns);
+    card.appendChild(row);
+    ta.focus();
+    no.addEventListener('click', () => { row.remove(); text.hidden = false; actions.hidden = false; });
+    ok.addEventListener('click', () => {
+      const v = ta.value.trim();
+      if (!v) { ta.focus(); return; }
+      o.text = v;
+      o.updatedAt = new Date().toISOString();
+      grSave(o);
+      renderGratitude();
+      showToast('감사 일기를 고쳤어요');
+    });
+  });
+
+  let armed = 0;
+  delBtn.addEventListener('click', () => {
+    if (delBtn.dataset.armed === '1') {
+      clearTimeout(armed);
+      grRemove(o.id);
+      renderGratitude();
+      showToast('감사 일기를 지웠어요');
+      return;
+    }
+    delBtn.dataset.armed = '1';
+    delBtn.classList.add('armed');
+    delBtn.textContent = '정말 삭제?';
+    armed = setTimeout(() => {
+      if (!delBtn.isConnected) return;
+      delBtn.dataset.armed = '0';
+      delBtn.classList.remove('armed');
+      delBtn.textContent = '삭제';
+    }, 2600);
+  });
+
+  return card;
+}
+
+function syncGratitudeSave() {
+  const ta = document.getElementById('gratitudeInput');
+  const btn = document.getElementById('gratitudeSave');
+  if (ta && btn) btn.disabled = !ta.value.trim();
+}
+
+function renderGratitude() {
+  const list = document.getElementById('gratitudeList');
+  if (!list) return;
+  const entries = grAll();
+  document.getElementById('gratitudeCount').textContent = entries.length + '개';
+  document.getElementById('gratitudeEmpty').hidden = entries.length > 0;
+  const dl = document.getElementById('gratitudeDateLabel');
+  if (dl) dl.textContent = grDateLabel(todayKey(), false);
+  list.innerHTML = '';
+  let curDate = null;
+  let dayBox = null;
+  entries.forEach((o) => {
+    if (o.date !== curDate) {
+      curDate = o.date;
+      dayBox = document.createElement('div');
+      dayBox.className = 'gratitude-day';
+      const h = document.createElement('p');
+      h.className = 'gratitude-day-title';
+      h.textContent = grDateLabel(o.date, true);
+      dayBox.appendChild(h);
+      list.appendChild(dayBox);
+    }
+    dayBox.appendChild(grBuildCard(o));
+  });
+  syncGratitudeSave();
+}
+
+document.getElementById('gratitudeInput').addEventListener('input', syncGratitudeSave);
+document.querySelectorAll('#gratitudeForm .preset').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const ta = document.getElementById('gratitudeInput');
+    const v = chip.dataset.text || '';
+    ta.value = ta.value.trim() ? (ta.value.trim() + '\n' + v) : v;
+    ta.focus();
+    syncGratitudeSave();
+  });
+});
+document.getElementById('gratitudeForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ta = document.getElementById('gratitudeInput');
+  const text = ta.value.trim();
+  if (!text) { ta.focus(); return; }
+  grSave({ id: grNewId(), date: todayKey(), text, createdAt: new Date().toISOString() });
+  ta.value = '';
+  renderGratitude();
+  showToast('감사 일기를 저장했어요 🙏');
+});
+
+/* =========================================================
+   6-3. 생각 조각 — 자유 메모 · 페이지 제목 직접 수정
+   ========================================================= */
+const NOTE_PREFIX = 'note_';
+const NOTE_TITLE_KEY = 'notes_title';
+const NOTE_TITLE_DEFAULT = '생각 조각';
+
+function noteTitle() {
+  const t = (localStorage.getItem(NOTE_TITLE_KEY) || '').trim();
+  return t || NOTE_TITLE_DEFAULT;
+}
+
+function noteNewId() {
+  return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function noteAll() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf(NOTE_PREFIX) === 0) {
+      try {
+        const o = JSON.parse(localStorage.getItem(k));
+        if (o && typeof o.text === 'string' && o.text.trim()) out.push(o);
+      } catch (e) {}
+    }
+  }
+  out.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+  return out;
+}
+
+function noteSave(o) { localStorage.setItem(NOTE_PREFIX + o.id, JSON.stringify(o)); }
+function noteRemove(id) { localStorage.removeItem(NOTE_PREFIX + id); }
+
+function noteWhen(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + grTimeLabel(iso);
+}
+
+function renderNoteTitle() {
+  const t = noteTitle();
+  const el = document.getElementById('notesTitleText');
+  if (el) el.textContent = t;
+  const tab = document.getElementById('tabNotes');
+  if (tab) { tab.textContent = t; tab.title = t; }
+  const form = document.getElementById('notesTitleForm');
+  const inp = document.getElementById('notesTitleInput');
+  if (inp && form && form.hidden) inp.value = t;
+}
+
+function noteBuildCard(o) {
+  const card = document.createElement('div');
+  card.className = 'entry-card';
+
+  const head = document.createElement('div');
+  head.className = 'entry-head';
+  const time = document.createElement('span');
+  time.className = 'entry-time';
+  time.textContent = noteWhen(o.createdAt) + (o.updatedAt ? ' · 수정됨' : '');
+  head.appendChild(time);
+
+  const text = document.createElement('p');
+  text.className = 'entry-text';
+  text.textContent = o.text;
+
+  const actions = document.createElement('div');
+  actions.className = 'entry-actions';
+
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'fg-btn';
+  editBtn.textContent = '수정';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'fg-btn del';
+  delBtn.textContent = '삭제';
+
+  actions.appendChild(editBtn);
+  actions.appendChild(delBtn);
+
+  card.appendChild(head);
+  card.appendChild(text);
+  card.appendChild(actions);
+
+  editBtn.addEventListener('click', () => {
+    if (card.querySelector('.entry-editrow')) return;
+    text.hidden = true;
+    actions.hidden = true;
+    const row = document.createElement('div');
+    row.className = 'entry-editrow';
+    const ta = document.createElement('textarea');
+    ta.className = 'entry-textarea';
+    ta.rows = 4;
+    ta.maxLength = 3000;
+    ta.value = o.text;
+    ta.setAttribute('aria-label', '생각 조각 수정');
+    const btns = document.createElement('div');
+    btns.className = 'fg-addactions';
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'fg-save small';
+    ok.textContent = '저장';
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'fg-btn';
+    no.textContent = '취소';
+    btns.appendChild(ok);
+    btns.appendChild(no);
+    row.appendChild(ta);
+    row.appendChild(btns);
+    card.appendChild(row);
+    ta.focus();
+    no.addEventListener('click', () => { row.remove(); text.hidden = false; actions.hidden = false; });
+    ok.addEventListener('click', () => {
+      const v = ta.value.trim();
+      if (!v) { ta.focus(); return; }
+      o.text = v;
+      o.updatedAt = new Date().toISOString();
+      noteSave(o);
+      renderNotes();
+      showToast('생각 조각을 고쳤어요');
+    });
+  });
+
+  let armed = 0;
+  delBtn.addEventListener('click', () => {
+    if (delBtn.dataset.armed === '1') {
+      clearTimeout(armed);
+      noteRemove(o.id);
+      renderNotes();
+      showToast('생각 조각을 지웠어요');
+      return;
+    }
+    delBtn.dataset.armed = '1';
+    delBtn.classList.add('armed');
+    delBtn.textContent = '정말 삭제?';
+    armed = setTimeout(() => {
+      if (!delBtn.isConnected) return;
+      delBtn.dataset.armed = '0';
+      delBtn.classList.remove('armed');
+      delBtn.textContent = '삭제';
+    }, 2600);
+  });
+
+  return card;
+}
+
+function syncNoteSave() {
+  const ta = document.getElementById('noteInput');
+  const btn = document.getElementById('noteSave');
+  if (ta && btn) btn.disabled = !ta.value.trim();
+}
+
+function renderNotes() {
+  const list = document.getElementById('notesList');
+  if (!list) return;
+  const entries = noteAll();
+  document.getElementById('notesEmpty').hidden = entries.length > 0;
+  list.innerHTML = '';
+  entries.forEach((o) => list.appendChild(noteBuildCard(o)));
+  syncNoteSave();
+}
+
+document.getElementById('noteInput').addEventListener('input', syncNoteSave);
+document.getElementById('noteForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ta = document.getElementById('noteInput');
+  const text = ta.value.trim();
+  if (!text) { ta.focus(); return; }
+  noteSave({ id: noteNewId(), text, createdAt: new Date().toISOString() });
+  ta.value = '';
+  renderNotes();
+  showToast('생각 조각을 저장했어요');
+});
+
+document.getElementById('notesTitleEditBtn').addEventListener('click', () => {
+  const form = document.getElementById('notesTitleForm');
+  form.hidden = false;
+  const inp = document.getElementById('notesTitleInput');
+  inp.value = noteTitle();
+  inp.focus();
+  try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+});
+
+document.getElementById('notesTitleCancel').addEventListener('click', () => {
+  document.getElementById('notesTitleForm').hidden = true;
+});
+
+document.querySelectorAll('#notesTitleForm .preset').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const inp = document.getElementById('notesTitleInput');
+    inp.value = chip.dataset.title || '';
+    inp.focus();
+  });
+});
+
+document.getElementById('notesTitleForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('notesTitleInput');
+  const v = inp.value.trim();
+  if (!v) { inp.focus(); return; }
+  localStorage.setItem(NOTE_TITLE_KEY, v);
+  document.getElementById('notesTitleForm').hidden = true;
+  renderNoteTitle();
+  showToast('페이지 제목을 바꿨어요');
+});
+
+/* =========================================================
    7. 카톡·친구에게 공유
    ========================================================= */
 const SHARE_URL = 'https://dkalxkqnf.github.io/apps/todo/';
@@ -2594,6 +3182,9 @@ render();
 renderGoal();
 renderScore();
 renderRest();
+renderGratitude();
+renderNoteTitle();
+renderNotes();
 syncLayout();
 
 if ('serviceWorker' in navigator) {
@@ -2615,7 +3206,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v10-20261219') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v11-20261219') caches.delete(k);
     });
   }).catch(function () {});
 }
