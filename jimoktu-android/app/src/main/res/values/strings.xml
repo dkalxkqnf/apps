@@ -167,4 +167,21 @@
     <string name="notes_empty">아직 생각 조각이 없어요.\n떠오르는 생각을 가볍게 한 줄 적어 보세요.</string>
     <string name="notes_saved_toast">생각 조각을 저장했어요</string>
     <string name="journal_count_format">%1$d개</string>
+
+    <!-- 기기 옮기기 · 백업 -->
+    <string name="backup_title">📱 기기 옮기기 · 백업</string>
+    <string name="backup_copy_btn">📋 백업 복사</string>
+    <string name="backup_import_btn">📥 불러오기</string>
+    <string name="backup_hint">백업 코드를 카톡 등에 붙여넣어 다른 기기에서 불러올 수 있어요</string>
+    <string name="backup_copied">복사됨! 카톡 등에 붙여넣어 다른 기기에서 불러오세요</string>
+    <string name="backup_copy_failed">백업 코드를 만들지 못했어요</string>
+    <string name="backup_import_title">백업 코드 불러오기</string>
+    <string name="backup_import_message">백업 코드를 붙여넣고 [불러오기]를 눌러 주세요.</string>
+    <string name="backup_import_hint">여기에 백업 코드를 붙여넣으세요</string>
+    <string name="backup_import_ok">불러오기</string>
+    <string name="backup_confirm_title">이 백업으로 바꿀까요?</string>
+    <string name="backup_confirm_message">백업 내용: %1$s\n\n이 기기의 지금 기록이 백업 내용으로 바뀝니다.</string>
+    <string name="backup_confirm_ok">바꾸기</string>
+    <string name="backup_imported">불러왔어요! 지목투 기록을 새로 채웠습니다 ✓</string>
+    <string name="backup_restore_failed">불러오지 못했어요. 백업 코드를 확인해 주세요.</string>
 </resources>

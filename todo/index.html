@@ -1155,6 +1155,124 @@
     color: var(--quiet);
   }
 
+  /* ---------- 기기 옮기기 · 백업 ---------- */
+  .backup-foot {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 20px;
+    padding: 16px 16px 14px;
+    text-align: center;
+  }
+  .backup-title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--quiet);
+  }
+  .backup-row { display: flex; gap: 8px; }
+  .backup-btn {
+    appearance: none;
+    flex: 1 1 0;
+    min-height: 46px;
+    border: 0;
+    border-radius: 14px;
+    padding: 0 8px;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 140ms ease-out;
+  }
+  .backup-btn:active { transform: scale(0.98); }
+  .backup-hint {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .backup-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(20, 20, 22, 0.45);
+  }
+  .backup-modal[hidden] { display: none; }
+  .backup-box {
+    width: 100%;
+    max-width: 460px;
+    max-height: 86vh;
+    overflow: auto;
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+    padding: 18px 16px 16px;
+  }
+  .backup-box h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .backup-box p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .backup-code {
+    appearance: none;
+    width: 100%;
+    min-height: 110px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    outline: none;
+    resize: vertical;
+    word-break: break-all;
+  }
+  .backup-code:focus { box-shadow: 0 0 0 2px var(--key); }
+  .backup-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+  .backup-act {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    min-height: 42px;
+    padding: 0 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .backup-act.primary { background: var(--key); color: var(--on-key); }
+  .toast.wrap {
+    white-space: normal;
+    max-width: calc(100vw - 40px);
+    border-radius: 20px;
+    line-height: 1.45;
+    text-align: center;
+  }
+
   /* ---------- 감사 일기 · 생각 조각 ---------- */
   .entry-form { display: flex; flex-direction: column; gap: 10px; }
   .entry-textarea {
@@ -1515,12 +1633,33 @@
   </section>
   </div>
 
+  <div class="backup-foot" id="backupFoot">
+    <p class="backup-title">📱 기기 옮기기 · 백업</p>
+    <div class="backup-row">
+      <button class="backup-btn" id="backupCopyBtn" type="button">📋 백업 복사</button>
+      <button class="backup-btn" id="backupImportBtn" type="button">📥 불러오기</button>
+    </div>
+    <p class="backup-hint" id="backupHint">폰·태블릿 사이에서 지목투 기록을 그대로 옮길 수 있어요</p>
+  </div>
+
   <div class="share-foot">
     <button class="share-btn" id="shareBtn" type="button">📤 카톡·친구에게 공유하기</button>
     <p class="share-hint">친구가 이 링크로 바로 시작할 수 있어요 · 무료</p>
     <div class="share-linkbox" id="shareLinkBox" hidden>
       <p class="share-linktext" id="shareLinkText">https://dkalxkqnf.github.io/apps/todo/</p>
       <p class="share-linktip">위 주소를 길게 눌러 복사한 뒤 카톡에 붙여넣으세요</p>
+    </div>
+  </div>
+</div>
+
+<div class="backup-modal" id="backupModal" hidden>
+  <div class="backup-box" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <h3 id="backupModalTitle">백업 코드</h3>
+    <p id="backupModalText"></p>
+    <textarea class="backup-code" id="backupCodeBox" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="백업 코드"></textarea>
+    <div class="backup-actions">
+      <button class="backup-act" id="backupModalClose" type="button">닫기</button>
+      <button class="backup-act primary" id="backupModalOk" type="button">불러오기</button>
     </div>
   </div>
 </div>
@@ -1744,9 +1883,11 @@ let toastTimer = 0;
 function showToast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
+  const wrap = String(msg).length > 18;
+  el.classList.toggle('wrap', wrap);
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  toastTimer = setTimeout(() => el.classList.remove('show'), wrap ? 3400 : 1800);
 }
 
 /* =========================================================
@@ -3174,6 +3315,396 @@ function shareApp() {
 document.getElementById('shareBtn').addEventListener('click', shareApp);
 
 /* =========================================================
+   7-2. 기기 옮기기 · 백업 (복사 / 불러오기)
+   ========================================================= */
+const BACKUP_PREFIX = 'JIMOKTU1:';
+const BACKUP_APP = 'jimoktu';
+const BACKUP_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const BACKUP_MONTH_RE = /^\d{4}-\d{1,2}$/;
+
+/** 앱과 같은 모양의 백업 데이터를 지금 브라우저 기록에서 만듭니다. */
+function backupData() {
+  const data = {};
+  data.goalText = currentGoal();
+
+  const dayScores = {};
+  const restDays = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k) continue;
+    if (k.indexOf('score_') === 0) {
+      const day = k.slice('score_'.length);
+      const e = loadScore(day);
+      if (e) dayScores[day] = { score: e.score, memo: e.memo || '' };
+    } else if (k.indexOf('rest_') === 0 && localStorage.getItem(k) === '1') {
+      restDays.push(k.slice('rest_'.length));
+    }
+  }
+  data.dayScores = dayScores;
+  data.restDays = restDays;
+
+  const finalGoals = [];
+  const seen = {};
+  const pushGoal = (id) => {
+    if (seen[id]) return;
+    const g = fgLoad(id);
+    if (!g) return;
+    seen[id] = true;
+    const scores = {};
+    const raw = fgScores(id);
+    Object.keys(raw).forEach(k => {
+      const v = Number(raw[k]);
+      if (v >= 1 && v <= 10) scores[k] = Math.round(v);
+    });
+    finalGoals.push({ id: g.id, text: g.text, memo: g.memo || '', scores: scores });
+  };
+  fgOrder().forEach(pushGoal);
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf('fg_') === 0) pushGoal(k.slice('fg_'.length));
+  }
+  data.finalGoals = finalGoals;
+
+  const todos = [];
+  getUserItems().forEach(u => {
+    todos.push({
+      id: String(u.id),
+      text: String(u.text),
+      memo: '',
+      priority: Math.min(3, Math.max(1, Number(u.prio) || 1)),
+      done: !!u.done,
+      createdAt: Number(String(u.id).replace(/\D/g, '')) || 0
+    });
+  });
+  data.todos = todos;
+
+  data.gratitude = grAll().map(o => ({
+    id: String(o.id),
+    date: String(o.date || ''),
+    text: String(o.text),
+    createdAt: o.createdAt || '',
+    updatedAt: o.updatedAt || ''
+  }));
+  data.notes = noteAll().map(o => ({
+    id: String(o.id),
+    text: String(o.text),
+    createdAt: o.createdAt || '',
+    updatedAt: o.updatedAt || ''
+  }));
+  data.notesTitle = noteTitle();
+  data.theme = { accent: currentAccent().id, bg: currentBg().id };
+  return data;
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function backupEncode(data) {
+  const root = {
+    app: BACKUP_APP,
+    type: 'backup',
+    version: 1,
+    platform: 'web',
+    exportedAt: new Date().toISOString(),
+    data: data
+  };
+  return BACKUP_PREFIX + utf8ToBase64(JSON.stringify(root));
+}
+
+/** 붙여넣은 백업 코드(JIMOKTU1:+Base64 / Base64만 / JSON 원문)를 풀어 data 를 돌려줍니다. */
+function backupParse(code) {
+  const trimmed = String(code || '').trim();
+  if (!trimmed) throw new Error('백업 코드를 붙여넣어 주세요.');
+  let jsonText;
+  if (trimmed.charAt(0) === '{') {
+    jsonText = trimmed;
+  } else {
+    let payload = trimmed.replace(/\s+/g, '');
+    if (payload.toUpperCase().indexOf(BACKUP_PREFIX) === 0) payload = payload.slice(BACKUP_PREFIX.length);
+    if (!payload) throw new Error('백업 코드를 붙여넣어 주세요.');
+    try {
+      jsonText = base64ToUtf8(payload);
+    } catch (e) {
+      throw new Error('백업 코드를 읽을 수 없어요. 코드가 잘리지 않았는지 확인해 주세요.');
+    }
+  }
+  let root;
+  try { root = JSON.parse(jsonText); } catch (e) { throw new Error('백업 코드가 올바르지 않아요.'); }
+  if (!root || String(root.app || '').toLowerCase() !== BACKUP_APP || root.type !== 'backup') {
+    throw new Error('지목투 백업 코드가 아니에요.');
+  }
+  if (!root.data || typeof root.data !== 'object') throw new Error('백업 내용이 비어 있어요.');
+  return root.data;
+}
+
+/** 백업 내용을 검증하고 쓸 수 있는 값만 골라 다듬습니다. */
+function backupSanitize(data) {
+  const out = { goalText: '', dayScores: {}, restDays: [], finalGoals: [], todos: [], gratitude: [], notes: [], notesTitle: '', theme: null };
+  out.goalText = typeof data.goalText === 'string' ? data.goalText.trim() : '';
+  out.notesTitle = typeof data.notesTitle === 'string' ? data.notesTitle.trim().slice(0, 40) : '';
+  if (data.theme && typeof data.theme === 'object') {
+    out.theme = {
+      accent: accentById(String(data.theme.accent || '')).id,
+      bg: bgById(String(data.theme.bg || '')).id
+    };
+  }
+  if (data.dayScores && typeof data.dayScores === 'object' && !Array.isArray(data.dayScores)) {
+    Object.keys(data.dayScores).forEach(day => {
+      if (!BACKUP_DAY_RE.test(day)) return;
+      const v = data.dayScores[day];
+      let score = 0, memo = '';
+      if (v && typeof v === 'object') {
+        score = Number(v.score);
+        memo = typeof v.memo === 'string' ? v.memo : '';
+      } else {
+        score = Number(v);
+      }
+      if (score >= 1 && score <= 10 && Math.floor(score) === score) {
+        out.dayScores[day] = { score: score, memo: memo.replace(/\|/g, ' ').replace(/\n/g, ' ').trim() };
+      }
+    });
+  }
+  if (Array.isArray(data.restDays)) {
+    out.restDays = data.restDays.map(String).filter(d => BACKUP_DAY_RE.test(d));
+  }
+  if (Array.isArray(data.finalGoals)) {
+    const seen = {};
+    data.finalGoals.forEach((o, i) => {
+      if (!o || typeof o !== 'object') return;
+      const text = typeof o.text === 'string' ? o.text.trim() : '';
+      if (!text) return;
+      let id = String(o.id || '').trim();
+      if (!id || seen[id]) id = 'fg' + Date.now().toString(36) + i;
+      seen[id] = true;
+      const scores = {};
+      if (o.scores && typeof o.scores === 'object') {
+        Object.keys(o.scores).forEach(k => {
+          const n = Number(o.scores[k]);
+          if (BACKUP_MONTH_RE.test(k) && n >= 1 && n <= 10 && Math.floor(n) === n) scores[k] = n;
+        });
+      }
+      out.finalGoals.push({ id: id, text: text.slice(0, 500), memo: typeof o.memo === 'string' ? o.memo : '', scores: scores });
+    });
+  }
+  if (Array.isArray(data.todos)) {
+    data.todos.forEach((o, i) => {
+      if (!o || typeof o !== 'object') return;
+      const text = typeof o.text === 'string' ? o.text.trim() : '';
+      if (!text) return;
+      out.todos.push({
+        id: String(o.id || ('t' + Date.now() + i)),
+        text: text.slice(0, 500),
+        priority: Math.min(3, Math.max(1, Math.round(Number(o.priority) || 1))),
+        done: !!o.done
+      });
+    });
+  }
+  if (Array.isArray(data.gratitude)) {
+    data.gratitude.forEach((o, i) => {
+      if (!o || typeof o !== 'object') return;
+      const text = typeof o.text === 'string' ? o.text.trim() : '';
+      if (!text) return;
+      out.gratitude.push({
+        id: String(o.id || ('gb' + Date.now() + i)),
+        date: BACKUP_DAY_RE.test(String(o.date || '')) ? String(o.date) : todayKey(),
+        text: text.slice(0, 1000),
+        createdAt: String(o.createdAt || new Date().toISOString()),
+        updatedAt: String(o.updatedAt || '')
+      });
+    });
+  }
+  if (Array.isArray(data.notes)) {
+    data.notes.forEach((o, i) => {
+      if (!o || typeof o !== 'object') return;
+      const text = typeof o.text === 'string' ? o.text.trim() : '';
+      if (!text) return;
+      out.notes.push({
+        id: String(o.id || ('nb' + Date.now() + i)),
+        text: text.slice(0, 2000),
+        createdAt: String(o.createdAt || new Date().toISOString()),
+        updatedAt: String(o.updatedAt || '')
+      });
+    });
+  }
+  return out;
+}
+
+function backupSummary(s) {
+  return '할 일 ' + s.todos.length + '개 · 최종 목표 ' + s.finalGoals.length + '개 · 날짜 점수 ' +
+    Object.keys(s.dayScores).length + '일 · 감사 일기 ' + s.gratitude.length + '개 · 생각 조각 ' + s.notes.length + '개';
+}
+
+/** 이 기기의 지목투 기록을 백업 내용으로 바꾸고 화면을 바로 새로 그립니다. */
+function backupApply(s) {
+  const removeKeys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k) continue;
+    if (k.indexOf('u_') === 0 || k.indexOf('fg_') === 0 || k.indexOf('fgs_') === 0 ||
+        k.indexOf('gr_') === 0 || k.indexOf('note_') === 0 || k.indexOf('score_') === 0 ||
+        k.indexOf('rest_') === 0 || k === 'goal_text' || k === 'fg_order' ||
+        k === 'notes_title' || k === 'theme_id' || k === 'bg_id') {
+      removeKeys.push(k);
+    }
+  }
+  removeKeys.forEach(k => localStorage.removeItem(k));
+
+  if (s.goalText) localStorage.setItem('goal_text', s.goalText);
+  Object.keys(s.dayScores).forEach(day => {
+    localStorage.setItem('score_' + day, JSON.stringify(s.dayScores[day]));
+  });
+  s.restDays.forEach(day => localStorage.setItem('rest_' + day, '1'));
+  const ids = [];
+  s.finalGoals.forEach(g => {
+    localStorage.setItem('fg_' + g.id, JSON.stringify({ id: g.id, text: g.text, memo: g.memo || '' }));
+    localStorage.setItem('fgs_' + g.id, JSON.stringify(g.scores || {}));
+    ids.push(g.id);
+  });
+  localStorage.setItem('fg_order', JSON.stringify(ids));
+  s.todos.forEach(t => {
+    localStorage.setItem('u_' + t.id, JSON.stringify({ id: t.id, prio: t.priority, text: t.text, done: t.done }));
+  });
+  s.gratitude.forEach(o => localStorage.setItem('gr_' + o.id, JSON.stringify(o)));
+  s.notes.forEach(o => localStorage.setItem('note_' + o.id, JSON.stringify(o)));
+  if (s.notesTitle) localStorage.setItem('notes_title', s.notesTitle);
+  if (s.theme) {
+    localStorage.setItem('theme_id', accentById(s.theme.accent).id);
+    localStorage.setItem('bg_id', bgById(s.theme.bg).id);
+  }
+
+  fixSavedTheme();
+  applyTheme();
+  render();
+  renderGoal();
+  renderScore();
+  renderRest();
+  renderGratitude();
+  renderNoteTitle();
+  renderNotes();
+  renderFinal();
+  showTab(activeTab, { keepScroll: true });
+}
+
+function legacyCopyText(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+let backupModalMode = 'import';
+
+function openBackupModal(mode, code) {
+  backupModalMode = mode;
+  const modal = document.getElementById('backupModal');
+  const title = document.getElementById('backupModalTitle');
+  const textEl = document.getElementById('backupModalText');
+  const box = document.getElementById('backupCodeBox');
+  const ok = document.getElementById('backupModalOk');
+  if (mode === 'show') {
+    title.textContent = '백업 코드가 준비됐어요';
+    textEl.textContent = '아래 코드를 길게 눌러 전체 복사한 뒤, 카톡 등에 붙여넣어 다른 기기의 [📥 불러오기]에 넣어 주세요.';
+    box.value = code || '';
+    box.readOnly = true;
+    ok.hidden = true;
+  } else {
+    title.textContent = '백업 코드 불러오기';
+    textEl.textContent = '다른 기기에서 복사한 백업 코드를 아래에 붙여넣고 [불러오기]를 눌러 주세요. 이 기기의 지금 기록은 백업 내용으로 바뀝니다.';
+    box.value = '';
+    box.readOnly = false;
+    ok.hidden = false;
+  }
+  modal.hidden = false;
+  try {
+    box.focus();
+    if (mode === 'show') box.select();
+    modal.querySelector('.backup-box').scrollTop = 0;
+  } catch (e) {}
+}
+
+function closeBackupModal() {
+  const modal = document.getElementById('backupModal');
+  if (modal) modal.hidden = true;
+}
+
+function copyBackupCode() {
+  let code;
+  try {
+    code = backupEncode(backupData());
+  } catch (e) {
+    showToast('백업 코드를 만들지 못했어요.');
+    return;
+  }
+  const done = () => showToast('복사됨! 카톡 등에 붙여넣어 다른 기기에서 불러오세요');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(() => {
+      if (legacyCopyText(code)) done(); else openBackupModal('show', code);
+    });
+    return;
+  }
+  if (legacyCopyText(code)) done(); else openBackupModal('show', code);
+}
+
+function importFromBackupModal() {
+  const box = document.getElementById('backupCodeBox');
+  let data;
+  try {
+    data = backupParse(box.value);
+  } catch (e) {
+    showToast((e && e.message) || '백업 코드를 읽을 수 없어요.');
+    return;
+  }
+  const s = backupSanitize(data);
+  const ok = window.confirm('백업 내용: ' + backupSummary(s) + '\n\n이 기기의 지금 기록을 백업 내용으로 바꿀까요?');
+  if (!ok) return;
+  try {
+    backupApply(s);
+  } catch (e) {
+    showToast('불러오지 못했어요. 백업 코드를 확인해 주세요.');
+    return;
+  }
+  closeBackupModal();
+  showToast('불러왔어요! 지목투 기록을 새로 채웠습니다 ✓');
+}
+
+document.getElementById('backupCopyBtn').addEventListener('click', copyBackupCode);
+document.getElementById('backupImportBtn').addEventListener('click', () => openBackupModal('import'));
+document.getElementById('backupModalClose').addEventListener('click', closeBackupModal);
+document.getElementById('backupModalOk').addEventListener('click', importFromBackupModal);
+document.getElementById('backupModal').addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'backupModal') closeBackupModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && backupModalMode) {
+    const modal = document.getElementById('backupModal');
+    if (modal && !modal.hidden) closeBackupModal();
+  }
+});
+
+/* =========================================================
    8. 시작
    ========================================================= */
 fixSavedTheme();
@@ -3206,7 +3737,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v11-20261219') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v12-20261219') caches.delete(k);
     });
   }).catch(function () {});
 }

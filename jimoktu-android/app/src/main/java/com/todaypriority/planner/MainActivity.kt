@@ -1,5 +1,9 @@
 package com.todaypriority.planner
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
@@ -39,6 +43,7 @@ import com.todaypriority.planner.databinding.DialogGoalBinding
 import com.todaypriority.planner.databinding.ItemFinalGoalBinding
 import com.todaypriority.planner.databinding.ItemTodoBinding
 import com.todaypriority.planner.widget.PriorityWidgetProvider
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -84,6 +89,7 @@ class MainActivity : AppCompatActivity() {
         setupScore()
         setupRest()
         setupShare()
+        setupBackup()
         setupChips()
         setupAddForm()
         setupTabs()
@@ -932,6 +938,116 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, SHARE_URL, Toast.LENGTH_LONG).show()
             }
         }
+    }
+
+    // ---------- 기기 옮기기 · 백업 ----------
+
+    private fun setupBackup() {
+        binding.backupCopyBtn.setOnClickListener { copyBackupCode() }
+        binding.backupImportBtn.setOnClickListener { showImportDialog() }
+    }
+
+    /** 모든 기록을 백업 코드로 만들어 클립보드에 복사합니다. */
+    private fun copyBackupCode() {
+        val code = try {
+            BackupStore.exportCode(this)
+        } catch (e: Exception) {
+            Toast.makeText(this, R.string.backup_copy_failed, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+        if (clipboard == null) {
+            Toast.makeText(this, R.string.backup_copy_failed, Toast.LENGTH_SHORT).show()
+            return
+        }
+        clipboard.setPrimaryClip(ClipData.newPlainText("지목투 백업 코드", code))
+        Toast.makeText(this, R.string.backup_copied, Toast.LENGTH_LONG).show()
+    }
+
+    /** 백업 코드를 붙여넣는 창 → 확인을 받은 뒤 복원합니다. */
+    private fun showImportDialog() {
+        val colors = ThemeStore.colors(this)
+        val input = EditText(this).apply {
+            hint = getString(R.string.backup_import_hint)
+            inputType = InputType.TYPE_CLASS_TEXT or
+                InputType.TYPE_TEXT_FLAG_MULTI_LINE or
+                InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            minLines = 4
+            maxLines = 8
+            textSize = 13f
+            setPadding(
+                ThemeStore.dp(this@MainActivity, 14f), ThemeStore.dp(this@MainActivity, 12f),
+                ThemeStore.dp(this@MainActivity, 14f), ThemeStore.dp(this@MainActivity, 12f)
+            )
+            background = ThemeStore.rounded(this@MainActivity, colors.fill, 14f)
+            setTextColor(colors.text)
+            setHintTextColor(colors.faint)
+        }
+        val wrapper = FrameLayout(this).apply {
+            setPadding(
+                ThemeStore.dp(this@MainActivity, 22f), ThemeStore.dp(this@MainActivity, 14f),
+                ThemeStore.dp(this@MainActivity, 22f), ThemeStore.dp(this@MainActivity, 4f)
+            )
+            addView(input)
+        }
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.backup_import_title)
+            .setMessage(R.string.backup_import_message)
+            .setView(wrapper)
+            .setPositiveButton(R.string.backup_import_ok, null)
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+
+        dialog.setOnShowListener {
+            input.requestFocus()
+            dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val data = try {
+                    BackupStore.parse(input.text?.toString().orEmpty())
+                } catch (e: BackupStore.BackupException) {
+                    Toast.makeText(this, e.message ?: getString(R.string.backup_restore_failed), Toast.LENGTH_LONG).show()
+                    return@setOnClickListener
+                } catch (e: Exception) {
+                    Toast.makeText(this, R.string.backup_restore_failed, Toast.LENGTH_LONG).show()
+                    return@setOnClickListener
+                }
+                dialog.dismiss()
+                confirmRestore(data)
+            }
+            input.post {
+                getSystemService(InputMethodManager::class.java)
+                    ?.showSoftInput(input, InputMethodManager.SHOW_IMPLICIT)
+            }
+        }
+        dialog.show()
+    }
+
+    /** 기기의 지금 기록을 백업 내용으로 바꿔도 되는지 한 번 더 묻습니다. */
+    private fun confirmRestore(data: JSONObject) {
+        val summary = try {
+            BackupStore.summary(data)
+        } catch (e: Exception) {
+            getString(R.string.backup_restore_failed)
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.backup_confirm_title)
+            .setMessage(getString(R.string.backup_confirm_message, summary))
+            .setPositiveButton(R.string.backup_confirm_ok) { _, _ ->
+                try {
+                    BackupStore.restore(this, data)
+                } catch (e: Exception) {
+                    Toast.makeText(this, R.string.backup_restore_failed, Toast.LENGTH_LONG).show()
+                    return@setPositiveButton
+                }
+                // 화면·위젯을 모두 새 내용으로 다시 그립니다.
+                renderGoal()
+                refreshAll()
+                PriorityWidgetProvider.updateAll(this)
+                Toast.makeText(this, R.string.backup_imported, Toast.LENGTH_LONG).show()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     // ---------- 할 일 추가/목록 ----------
