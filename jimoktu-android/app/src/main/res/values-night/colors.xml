@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 다크 -->
+    <color name="ground">#191614</color>
+    <color name="card">#24201D</color>
+    <color name="fill">#2E2925</color>
+    <color name="text">#FAF6F0</color>
+    <color name="quiet">#C2B8B0</color>
+    <color name="faint">#8A7F78</color>
+    <color name="key">#FF8E72</color>
+    <color name="on_key">#1F1815</color>
+    <color name="accent_soft">#3A2924</color>
+    <color name="red">#FF8585</color>
+    <color name="red_bg">#3A2626</color>
+    <color name="amber">#FFC069</color>
+    <color name="amber_bg">#3A2E22</color>
+    <color name="green">#5CD6A8</color>
+    <color name="green_bg">#1E352E</color>
+
+    <!-- 흰 배지 위의 글자색: 밝은 코랄 대신 어둡게 눌러 흰 바탕에서도 읽히게 -->
+    <color name="goal_action_text">#B03A18</color>
+
+    <color name="widget_bg">#24201D</color>
+    <color name="ripple">#33FF8E72</color>
+</resources>

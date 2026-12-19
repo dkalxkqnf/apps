@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 라이트: 크림·코랄 -->
+    <color name="ground">#FAF6F0</color>
+    <color name="card">#FFFFFF</color>
+    <color name="fill">#F5EFE6</color>
+    <color name="text">#2B2420</color>
+    <color name="quiet">#7A6E65</color>
+    <color name="faint">#B0A49B</color>
+    <color name="key">#FF7A59</color>
+    <color name="on_key">#FFFFFF</color>
+    <color name="accent_soft">#FFF0EB</color>
+    <color name="red">#E85D5D</color>
+    <color name="red_bg">#FFEAEA</color>
+    <color name="amber">#D9822B</color>
+    <color name="amber_bg">#FFF3E0</color>
+    <color name="green">#2F9E77</color>
+    <color name="green_bg">#E6F7F0</color>
+
+    <color name="hero_start">#FF9A76</color>
+    <color name="hero_mid">#FF7A59</color>
+    <color name="hero_end">#F4607E</color>
+    <color name="hero_text_sub">#E0FFFFFF</color>
+
+    <!-- 흰 배지 위의 글자색: 밝은 코랄 대신 어둡게 눌러 흰 바탕에서도 읽히게 -->
+    <color name="goal_action_text">#B03A18</color>
+
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="ripple">#1AFF7A59</color>
+    <color name="transparent">#00000000</color>
+    <color name="ic_launcher_background">#FAF6F0</color>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 코랄 그라데이션 타일 -->
+    <path android:pathData="M38.5,25 h31 a13.5,13.5 0 0 1 13.5,13.5 v31 a13.5,13.5 0 0 1 -13.5,13.5 h-31 a13.5,13.5 0 0 1 -13.5,-13.5 v-31 a13.5,13.5 0 0 1 13.5,-13.5 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="25"
+                android:startY="25"
+                android:endX="83"
+                android:endY="83">
+                <item android:offset="0" android:color="#FF9A76" />
+                <item android:offset="0.48" android:color="#FF7A59" />
+                <item android:offset="1" android:color="#F4607E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 체크 -->
+    <path
+        android:pathData="M41.8,50.5 L49.9,58.6 L66.2,42.1"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- 1·2·3순위 점 -->
+    <path
+        android:pathData="M46.75,68.2 m-1.5,0 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M54,68.2 m-1.5,0 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0"
+        android:fillColor="#BEFFFFFF" />
+    <path
+        android:pathData="M61.25,68.2 m-1.5,0 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0"
+        android:fillColor="#78FFFFFF" />
+</vector>

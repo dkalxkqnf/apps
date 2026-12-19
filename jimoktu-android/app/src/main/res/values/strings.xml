@@ -1,0 +1,170 @@
+<resources>
+    <string name="app_name">지목투</string>
+
+    <!-- 상단 히어로 -->
+    <string name="hero_title">지목투</string>
+    <string name="hero_sub_format">%1$s · 지(도) · 목(표) · 투(두리스트)</string>
+    <string name="hero_remain_suffix"> 남음</string>
+    <string name="hero_stat">완료 %1$d / 전체 %2$d</string>
+
+    <!-- 나의 목표 배너 -->
+    <string name="goal_label">나의 목표</string>
+    <string name="goal_default">여기를 눌러 나의 목표를 직접 적어보세요</string>
+    <string name="goal_examples">예: 주 3회 30분 운동, 매일 책 20쪽 읽기, 자격증 합격</string>
+    <string name="goal_tap_hint">✏️ 수정을 눌러 언제든 고칠 수 있어요</string>
+    <string name="goal_action_write">✏️ 목표 작성</string>
+    <string name="goal_action_edit">✏️ 수정</string>
+    <string name="goal_dialog_title_write">나의 목표 적기</string>
+    <string name="goal_dialog_title_edit">나의 목표 수정</string>
+    <string name="goal_input_hint">예: 주 3회 30분 운동, 매일 책 20쪽 읽기, 자격증 합격</string>
+    <string name="goal_dialog_hint">직접 적고 [저장]을 누르면 앱 위쪽에 나의 목표로 남아요.</string>
+    <string name="goal_preset_label">빠른 선택 — 누르면 입력칸에 들어가요</string>
+    <string name="goal_preset_1">주 3회 30분 운동</string>
+    <string name="goal_preset_2">매일 책 20쪽 읽기</string>
+    <string name="goal_preset_3">영어 회화 완주</string>
+    <string name="goal_preset_4">자격증 합격</string>
+    <string name="save">저장</string>
+    <string name="cancel">취소</string>
+
+    <!-- 오늘의 목표 달성 점수 -->
+    <string name="score_title">오늘의 목표 달성 점수</string>
+    <string name="score_hint">오늘 내 목표에 몇 점인가요? 1~10점을 눌러 보세요.</string>
+    <string name="score_memo_hint">현재 상태 메모 (예: 오늘 30분 걸었다, 어제보다 집중이 잘 됐다)</string>
+    <string name="streak_format">🔥 연속 %1$d일째</string>
+    <string name="streak_none">오늘 첫 점수를 매겨 보세요</string>
+    <string name="trend_title">최근 7일 점수</string>
+    <string name="trend_summary">7일 평균 %1$.1f점 · 기록 %2$d일</string>
+    <string name="trend_none">아직 점수 기록이 없어요</string>
+    <string name="today_label">오늘</string>
+
+    <!-- 입력 -->
+    <string name="input_title_hint">오늘 꼭 할 일을 적어 보세요</string>
+    <string name="input_memo_hint">메모 (선택) — 예: 오전 10시까지 제출</string>
+    <string name="btn_add">추가</string>
+    <string name="prio_1">1순위</string>
+    <string name="prio_2">2순위</string>
+    <string name="prio_3">3순위</string>
+
+    <!-- 목록 -->
+    <string name="section_active">목표를 위한 오늘의 할 일</string>
+    <string name="section_done">해낸 일</string>
+    <string name="count_items">%1$d건</string>
+    <string name="empty_none">아직 할 일이 없어요.\n목표를 위한 오늘의 1순위를 적어 보세요.</string>
+    <string name="empty_all_done">오늘 할 일을 모두 끝냈어요!</string>
+    <string name="priority_badge">%1$d순위</string>
+    <string name="check_mark">✓</string>
+    <string name="delete">삭제</string>
+
+    <!-- 쉬어가는 날 푸터 -->
+    <string name="rest_chip">오늘은 쉬어가는 날 🍵</string>
+    <string name="rest_chip_active">쉬어가는 날 ✓</string>
+    <string name="rest_message">🌿 쉴 땐 푹 쉬자 — 잘 쉬어야 더 멀리 간다</string>
+    <string name="rest_message_active">🍵 오늘은 푹 쉬어가는 날 — 잘 쉬어야 더 멀리 간다</string>
+    <string name="share_btn">📤 카톡·친구에게 공유하기</string>
+    <string name="share_title">지목투 — 지(도)·목(표)·투(두리스트)</string>
+    <string name="share_text">내 삶의 지도를 그리고 월별 목표 점수를 매기는 무료 투두리스트! 같이 써봐요 🌿</string>
+
+    <!-- 위젯 -->
+    <string name="widget_name">지목투 위젯</string>
+    <string name="widget_description">나의 목표와 오늘의 1·2순위 할 일을 홈 화면에서 바로 보고 체크하세요.</string>
+    <string name="widget_title">지목투</string>
+    <string name="widget_goal_default">나의 목표를 적어 보세요</string>
+    <string name="widget_footer">앱 열기 →</string>
+    <string name="widget_count">남은 %1$d개</string>
+    <string name="widget_empty_none">오늘의 할 일을 추가해 보세요</string>
+    <string name="widget_empty_all_done">오늘 할 일을 모두 끝냈어요!</string>
+
+    <!-- 상단 탭 · 색 · 배경 -->
+    <string name="tab_today">오늘</string>
+    <string name="tab_gratitude">감사 일기</string>
+    <string name="tab_notes">생각 조각</string>
+    <string name="tab_final">최종 목표</string>
+    <string name="palette_label">색</string>
+    <string name="bg_label">배경</string>
+    <string name="swatch_desc">포인트 색 %1$s</string>
+    <string name="bg_desc">배경 %1$s</string>
+    <string name="accent_saved">%1$s 색으로 바꿨어요</string>
+    <string name="bg_saved">%1$s 배경으로 바꿨어요</string>
+    <string name="theme_coral">코랄</string>
+    <string name="theme_red">레드</string>
+    <string name="theme_navy">네이비</string>
+    <string name="theme_charcoal">차콜블랙</string>
+    <string name="theme_sage">세이지그린</string>
+    <string name="theme_sky">스카이블루</string>
+    <string name="theme_lilac">라일락</string>
+    <string name="theme_rose">로즈핑크</string>
+    <string name="theme_baby_pink">베이비핑크</string>
+    <string name="theme_lavender">라벤더</string>
+    <string name="theme_mint">민트</string>
+    <string name="theme_butter">버터피치</string>
+    <string name="theme_soda">소다하늘</string>
+    <string name="bg_white">화이트</string>
+    <string name="bg_cream">크림</string>
+    <string name="bg_pastel">파스텔</string>
+    <string name="bg_dark">다크</string>
+
+    <!-- 최종 목표 탭 -->
+    <string name="final_title">나의 최종 목표</string>
+    <string name="final_sub">목표마다 지금 어떻게 하고 있는지 적고, 달마다 점수를 남겨 보세요. 막대가 그 달의 점수를 보여 줍니다.</string>
+    <string name="final_empty">아직 최종 목표가 없어요.\n아래 [＋ 최종 목표 추가]를 눌러 적어 보세요.</string>
+    <string name="final_add">＋ 최종 목표 추가</string>
+    <string name="final_added">최종 목표를 추가했어요</string>
+    <string name="fg_num_format">%1$d.</string>
+    <string name="fg_edit">수정</string>
+    <string name="fg_delete">삭제</string>
+    <string name="fg_delete_confirm">이 최종 목표를 지울까요?</string>
+    <string name="fg_dialog_add_title">최종 목표 적기</string>
+    <string name="fg_dialog_edit_title">최종 목표 고치기</string>
+    <string name="fg_input_hint">예: 영어 회화 완주, 매일 책 20쪽 읽기, 자격증 합격</string>
+    <string name="fg_memo_label">진행 현황 메모</string>
+    <string name="fg_memo_hint">이만큼 하고 있어요 — 오늘 한 일, 다음에 할 일을 길게 적어도 좋아요</string>
+    <string name="fg_save">저장</string>
+    <string name="saved_toast">저장됨 ✓</string>
+    <string name="fg_month_label">달별 점수</string>
+    <string name="fg_prev_year">‹</string>
+    <string name="fg_next_year">›</string>
+    <string name="fg_year_format">%1$d년</string>
+    <string name="fg_month_chip">%1$d월</string>
+    <string name="fg_month_score">%1$d점</string>
+    <string name="fg_month_desc">%1$d월 점수 %2$d점</string>
+    <string name="fg_month_desc_none">%1$d월 점수 없음</string>
+    <string name="fg_score_label">%1$d년 %2$d월 점수</string>
+    <string name="fg_score_desc">%1$d월 %2$d점</string>
+    <string name="fg_score_saved">%1$d월 %2$d점 저장됨 ✓</string>
+    <string name="fg_avg_format">%1$d년 평균 %2$.1f점 · %3$d달 기록</string>
+    <string name="fg_avg_none">%1$d년 점수를 아직 매기지 않았어요</string>
+    <string name="fg_seed_1">영어 회화 완주</string>
+    <string name="fg_seed_2">매일 책 20쪽 읽기</string>
+
+    <!-- 맨 위 종합 점수 -->
+    <string name="sum_title">종합 점수</string>
+    <string name="sum_none">아직 점수가 없어요</string>
+    <string name="sum_sub_format">%1$d월 · 목표 %2$d개 중 %3$d개 기록 · 총 %4$d점</string>
+    <string name="sum_sub_none">%1$d월에 매긴 점수가 아직 없어요</string>
+    <string name="sum_foot_format">%1$d년 평균 %2$.1f점 · %3$d달 기록</string>
+    <string name="sum_foot_none">%1$d년 점수를 아직 매기지 않았어요</string>
+
+    <!-- 감사 일기 -->
+    <string name="gratitude_title">감사 일기</string>
+    <string name="gratitude_sub">오늘 감사한 일을 한 줄씩 적어 두세요. 날짜별로 차곡차곡 쌓이고, 언제든 고치거나 지울 수 있어요.</string>
+    <string name="gratitude_input_hint">예: 오늘 따뜻한 커피 한 잔에 감사하다, 가족이 건강함에 감사하다</string>
+    <string name="gratitude_preset_1">오늘 따뜻한 커피 한 잔에 감사하다</string>
+    <string name="gratitude_preset_2">가족이 건강함에 감사하다</string>
+    <string name="gratitude_preset_3">오늘도 무사히 하루를 보냄에 감사하다</string>
+    <string name="gratitude_save">저장</string>
+    <string name="gratitude_empty">아직 감사 일기가 없어요.\n오늘 감사한 일 한 가지부터 가볍게 적어 보세요.</string>
+    <string name="gratitude_saved_toast">감사 일기를 저장했어요</string>
+    <!-- 생각 조각 -->
+    <string name="notes_title_default">생각 조각</string>
+    <string name="notes_sub">떠오르는 생각, 아이디어, 기억해 둘 말을 자유롭게 끄적여 두세요.</string>
+    <string name="notes_title_edit">✏️ 제목 수정</string>
+    <string name="notes_title_label">페이지 제목</string>
+    <string name="notes_title_hint">예: 생각 조각, 나의 생각 공간</string>
+    <string name="notes_title_preset_1">생각 조각</string>
+    <string name="notes_title_preset_2">나의 생각 공간</string>
+    <string name="notes_title_preset_3">마음의 여백</string>
+    <string name="notes_input_hint">여기에 생각이나 아이디어를 자유롭게 적어 보세요 (예: 오늘 읽은 좋은 문장, 하고 싶은 일, 떠오른 생각)</string>
+    <string name="notes_empty">아직 생각 조각이 없어요.\n떠오르는 생각을 가볍게 한 줄 적어 보세요.</string>
+    <string name="notes_saved_toast">생각 조각을 저장했어요</string>
+    <string name="journal_count_format">%1$d개</string>
+</resources>
