@@ -1528,7 +1528,6 @@
         <button class="motto-save" id="mottoSave" type="submit">저장</button>
         <button class="motto-cancel" id="mottoCancel" type="button" hidden>취소</button>
       </div>
-      <p class="motto-hint" id="mottoHint">앱을 열면 맨 먼저 보이는 자리예요. 1~3줄로 나의 다짐을 적어 보세요.</p>
     </form>
   </section>
 
@@ -3141,8 +3140,8 @@ function grBuildCard(o) {
     row.className = 'entry-editrow';
     const ta = document.createElement('textarea');
     ta.className = 'entry-textarea';
-    ta.rows = 3;
-    ta.maxLength = 300;
+    ta.rows = 6;
+    ta.maxLength = 1000;
     ta.value = o.text;
     ta.setAttribute('aria-label', '감사 일기 수정');
     const btns = document.createElement('div');
