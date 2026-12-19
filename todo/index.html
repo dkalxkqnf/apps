@@ -1236,7 +1236,7 @@
 
       <form class="goal-edit" id="goalForm">
         <input class="goal-input" id="goalInput" type="text" maxlength="60"
-               placeholder="예: 연봉 1억 달성, 6억 전원주택, 55억 자산, 다이어트 50kg"
+               placeholder="예: 주 3회 30분 운동, 매일 책 20쪽 읽기, 자격증 합격"
                aria-label="나의 목표" autocomplete="off" enterkeyhint="done">
         <div class="goal-actions">
           <button class="goal-save" id="goalSave" type="submit">저장</button>
@@ -1244,10 +1244,10 @@
         </div>
         <p class="goal-hint" id="goalHint">여기에 직접 적고 [저장]을 누르면 나의 목표로 남아요. 아래 예시를 눌러도 바로 저장돼요.</p>
         <div class="goal-presets" id="goalPresets">
-          <button class="goal-chip" type="button" data-goal="연봉 1억 달성">연봉 1억 달성</button>
-          <button class="goal-chip" type="button" data-goal="6억 전원주택">6억 전원주택</button>
-          <button class="goal-chip" type="button" data-goal="55억 자산">55억 자산</button>
-          <button class="goal-chip" type="button" data-goal="다이어트 50kg">다이어트 50kg</button>
+          <button class="goal-chip" type="button" data-goal="주 3회 30분 운동">주 3회 30분 운동</button>
+          <button class="goal-chip" type="button" data-goal="매일 책 20쪽 읽기">매일 책 20쪽 읽기</button>
+          <button class="goal-chip" type="button" data-goal="영어 회화 완주">영어 회화 완주</button>
+          <button class="goal-chip" type="button" data-goal="자격증 합격">자격증 합격</button>
         </div>
       </form>
     </div>
@@ -1280,7 +1280,7 @@
         <button class="score-btn" type="button" data-score="9">9</button>
         <button class="score-btn" type="button" data-score="10">10</button>
       </div>
-      <input class="score-memo" id="scoreMemo" type="text" maxlength="80" placeholder="현재 상태 메모 (예: 지금 55kg, 오늘 30분 걸었다)" autocomplete="off">
+      <input class="score-memo" id="scoreMemo" type="text" maxlength="80" placeholder="현재 상태 메모 (예: 오늘 30분 걸었다, 어제보다 집중이 잘 됐다)" autocomplete="off">
       <p class="trend-title">최근 7일 점수</p>
       <div class="trend-row" id="trendRow"></div>
       <p class="trend-summary" id="trendSummary">아직 점수 기록이 없어요</p>
@@ -1353,12 +1353,12 @@
     <form class="fg-addform" id="fgAddForm" hidden>
       <label class="fg-label" for="fgNewTitle">새 최종 목표</label>
       <input class="fg-input" id="fgNewTitle" type="text" maxlength="60"
-             placeholder="예: 27년 1억 벌기, 다이어트 50kg, 학원 다니기" autocomplete="off" enterkeyhint="done">
+             placeholder="예: 영어 회화 완주, 매일 책 20쪽 읽기, 자격증 합격" autocomplete="off" enterkeyhint="done">
       <div class="goal-presets">
-        <button class="preset" type="button" data-goal="27년 1억 벌기">27년 1억 벌기</button>
-        <button class="preset" type="button" data-goal="다이어트 50kg">다이어트 50kg</button>
-        <button class="preset" type="button" data-goal="학원 다니기">학원 다니기</button>
-        <button class="preset" type="button" data-goal="55억 자산">55억 자산</button>
+        <button class="preset" type="button" data-goal="영어 회화 완주">영어 회화 완주</button>
+        <button class="preset" type="button" data-goal="매일 책 20쪽 읽기">매일 책 20쪽 읽기</button>
+        <button class="preset" type="button" data-goal="자격증 합격">자격증 합격</button>
+        <button class="preset" type="button" data-goal="아침 물 한 잔">아침 물 한 잔</button>
       </div>
       <div class="fg-addactions">
         <button class="fg-save" type="submit">저장</button>
@@ -2073,8 +2073,8 @@ function fgDelete(id) {
 // 처음 열었을 때만 예시 목표 두 개를 넣어 둡니다. (지우거나 고쳐도 다시 생기지 않아요)
 function fgSeedOnce() {
   if (localStorage.getItem(FG_ORDER) !== null) return;
-  fgAdd('27년 1억 벌기');
-  fgAdd('다이어트 50kg');
+  fgAdd('영어 회화 완주');
+  fgAdd('매일 책 20쪽 읽기');
 }
 
 /* ---------- 12달 막대 그래프 ---------- */
