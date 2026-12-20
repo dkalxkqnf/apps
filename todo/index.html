@@ -4287,7 +4287,7 @@ function syncRequest(key, opts) {
   const init = { method: opts.method, cache: 'no-store' };
   if (ctrl) init.signal = ctrl.signal;
   if (opts.method === 'GET') {
-    init.headers = { 'Accept': 'text/plain' };
+    // Accept 헤더를 직접 넣지 않습니다 (브라우저 기본값 */* 이 저장소와 잘 맞습니다).
   } else {
     // '; charset=utf-8' 등을 붙이면 저장소가 500을 내므로 text/plain 만 보냅니다.
     init.headers = { 'Content-Type': 'text/plain' };
