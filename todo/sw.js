@@ -1,5 +1,5 @@
 /* 지목투 — 오프라인 서비스 워커 */
-var CACHE = 'priority-todo-v17-20261219';
+var CACHE = 'priority-todo-v18-20261220';
 var ASSETS = [
   './',
   './index.html',

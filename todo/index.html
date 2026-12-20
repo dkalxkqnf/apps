@@ -1310,6 +1310,130 @@
     line-height: 1.5;
     color: var(--quiet);
   }
+  /* ---------- 자동 동기화 (폰 ↔ 태블릿) ---------- */
+  .sync-foot {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 20px;
+    padding: 16px 16px 14px;
+  }
+  .sync-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sync-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .sync-badge {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 12px;
+    min-height: 34px;
+    background: var(--fill);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 140ms ease-out;
+  }
+  .sync-badge:active { transform: scale(0.98); }
+  .sync-badge.on { background: var(--green-bg); color: var(--green); }
+  .sync-badge.err { background: var(--red-bg); color: var(--red); }
+  .sync-desc {
+    margin: 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--quiet);
+    text-align: left;
+  }
+  .sync-row { display: flex; gap: 8px; align-items: stretch; }
+  .sync-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px;
+    border: 1.5px solid var(--card-border);
+    border-radius: 14px;
+    padding: 0 12px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sync-input:focus { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .sync-btn {
+    appearance: none;
+    flex: 0 0 auto;
+    min-height: 48px;
+    border: 0;
+    border-radius: 14px;
+    padding: 0 16px;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 140ms ease-out;
+  }
+  .sync-btn:active { transform: scale(0.98); }
+  .sync-btn:disabled { opacity: 0.55; }
+  .sync-btn.ghost { background: var(--fill); color: var(--text); }
+  .sync-genrow { margin-top: 8px; display: flex; gap: 8px; }
+  .sync-genrow .sync-btn { flex: 1 1 0; }
+  .sync-codebox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .sync-code {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    text-align: left;
+    word-break: break-all;
+    letter-spacing: 0.2px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .sync-copy {
+    appearance: none;
+    flex: 0 0 auto;
+    min-height: 38px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 12px;
+    background: var(--card);
+    color: var(--key-ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sync-statusline {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--quiet);
+    text-align: left;
+  }
+  .sync-on { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
   .backup-modal {
     position: fixed;
     inset: 0;
@@ -1763,6 +1887,39 @@
 
     <button class="fg-addbtn" id="fgAddOpen" type="button">＋ 최종 목표 추가</button>
   </section>
+  </div>
+
+  <div class="sync-foot" id="syncFoot">
+    <div class="sync-head">
+      <p class="sync-title">🔄 자동 동기화 <span style="font-weight:700;color:var(--quiet);font-size:12px">폰 ↔ 태블릿</span></p>
+      <button class="sync-badge" id="syncBadge" type="button">연결 안 됨</button>
+    </div>
+
+    <div id="syncSetup">
+      <p class="sync-desc">폰과 태블릿에 <b>같은 동기화 코드</b>를 한 번만 넣어 두면, 고칠 때마다 알아서 서로 이어져요. 가입·로그인 없이 무료예요.</p>
+      <form class="sync-row" id="syncForm" autocomplete="off">
+        <input class="sync-input" id="syncCodeInput" type="text" maxlength="40" placeholder="동기화 코드 (영문·숫자 8자 이상)"
+               aria-label="동기화 코드" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+        <button class="sync-btn" id="syncConnectBtn" type="submit">연결</button>
+      </form>
+      <div class="sync-genrow">
+        <button class="sync-btn ghost" id="syncGenBtn" type="button">🎲 새 코드 자동 만들기</button>
+      </div>
+      <p class="backup-hint">한 기기에서 코드를 만들고 <b>[📋 복사]</b>한 뒤, 다른 기기의 이 칸에 똑같이 붙여넣고 [연결]을 누르면 끝!<br>코드를 아는 사람만 이 기록을 볼 수 있어요.</p>
+    </div>
+
+    <div class="sync-on" id="syncOn" hidden>
+      <div class="sync-codebox">
+        <span class="sync-code" id="syncCodeShown"></span>
+        <button class="sync-copy" id="syncCopyCodeBtn" type="button">📋 복사</button>
+      </div>
+      <p class="sync-statusline" id="syncStatusLine">연결됐어요.</p>
+      <div class="sync-row">
+        <button class="sync-btn ghost" id="syncNowBtn" type="button" style="flex:1 1 0">지금 동기화</button>
+        <button class="sync-btn ghost" id="syncDisconnectBtn" type="button" style="flex:1 1 0">연결 해제</button>
+      </div>
+      <p class="backup-hint">다른 기기에서도 같은 코드를 넣으면 자동으로 이어져요. 코드를 바꾸려면 [연결 해제]한 뒤 새 코드로 연결하세요.</p>
+    </div>
   </div>
 
   <div class="backup-foot" id="backupFoot">
@@ -3660,7 +3817,7 @@ function backupParse(code) {
 
 /** 백업 내용을 검증하고 쓸 수 있는 값만 골라 다듬습니다. */
 function backupSanitize(data) {
-  const out = { goalText: '', motto: '', dayScores: {}, restDays: [], finalGoals: [], todos: [], gratitude: [], notes: [], notesTitle: '', theme: null };
+  const out = { goalText: '', motto: '', dayScores: {}, restDays: [], finalGoals: [], todos: [], gratitude: [], notes: [], notesTitle: '', theme: null, defaultStates: null };
   out.goalText = typeof data.goalText === 'string' ? data.goalText.trim() : '';
   out.motto = typeof data.motto === 'string' ? data.motto.replace(/\r/g, '').trim().slice(0, 80) : '';
   out.notesTitle = typeof data.notesTitle === 'string' ? data.notesTitle.trim().slice(0, 40) : '';
@@ -3746,6 +3903,21 @@ function backupSanitize(data) {
         createdAt: String(o.createdAt || new Date().toISOString()),
         updatedAt: String(o.updatedAt || '')
       });
+    });
+  }
+  // 기본 예시 할 일 3개(d_1~d_3)의 체크·순위·삭제 상태 (자동 동기화에서만 씁니다)
+  if (data.defaultStates && typeof data.defaultStates === 'object' && !Array.isArray(data.defaultStates)) {
+    out.defaultStates = {};
+    Object.keys(data.defaultStates).forEach(id => {
+      if (!/^d_[0-9]{1,3}$/.test(id)) return;
+      const v = data.defaultStates[id];
+      if (!v || typeof v !== 'object') return;
+      const st = {};
+      if (v.deleted) st.deleted = true;
+      if (v.done) st.done = true;
+      const pr = Math.round(Number(v.prio));
+      if (pr >= 1 && pr <= 3) st.prio = pr;
+      if (Object.keys(st).length) out.defaultStates[id] = st;
     });
   }
   return out;
@@ -3916,6 +4088,607 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* =========================================================
+   7-3. 자동 동기화 (폰 ↔ 태블릿) — 로그인 없이 '동기화 코드' 하나로
+   · 저장소: https://textdb.dev (무료 · CORS 허용 · GET/POST)
+   · 저장 키 = 'jimoktu2_' + SHA-256('jimoktu-sync-v1:' + 정리한 코드)
+     → 코드를 모르면 저장 위치를 알 수 없습니다.
+   · 최신 내용(updatedAt) 우선, 빈 내용으로는 절대 덮어쓰지 않습니다.
+   ========================================================= */
+const SYNC_META_KEY = 'jimoktu_sync_meta_v1';
+const SYNC_TS_KEY = 'jimoktu_sync_ts_v1';
+const SYNC_DEVICE_KEY = 'jimoktu_sync_device_v1';
+const SYNC_API = 'https://textdb.dev/api/data/';
+const SYNC_KEY_PREFIX = 'jimoktu2_';
+const SYNC_DELAY = 1000;
+const SYNC_TIMEOUT = 12000;
+
+// 앱 데이터를 원래대로 쓰기 위한 원본 함수 (아래에서 감지용으로 감쌉니다)
+const _lsSetItem = Storage.prototype.setItem;
+const _lsRemoveItem = Storage.prototype.removeItem;
+
+let syncMeta = null;
+let syncApplying = false;
+let syncBusy = false;
+let syncQueued = false;
+let syncTimer = 0;
+let syncDeferTimer = 0;
+let syncStatus = 'off'; // off | saved | pending | saving | checking | wait | error
+let syncLastError = '';
+let syncDeferred = false;
+let syncLastAutoPull = 0;
+let syncOtherTabTimer = 0;
+
+function syncRandomChars(n) {
+  const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+  let out = '';
+  try {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const arr = new Uint32Array(n);
+      window.crypto.getRandomValues(arr);
+      for (let i = 0; i < n; i++) out += chars.charAt(arr[i] % chars.length);
+      return out;
+    }
+  } catch (e) {}
+  for (let i = 0; i < n; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+  return out;
+}
+
+function syncNormalizeCode(raw) {
+  return String(raw || '').trim().toLowerCase().replace(/[\s\-_]+/g, '');
+}
+
+/** 순수 JS SHA-256 (https·file·미니앱 어디서나 같은 결과가 나오도록) */
+function syncSha256(str) {
+  function ror(v, a) { return (v >>> a) | (v << (32 - a)); }
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  const bytes = new TextEncoder().encode(String(str));
+  const len = bytes.length;
+  const total = Math.ceil((len + 9) / 64) * 64;
+  const buf = new Uint8Array(total);
+  buf.set(bytes);
+  buf[len] = 0x80;
+  const bitLen = len * 8;
+  buf[total - 4] = (bitLen >>> 24) & 0xff;
+  buf[total - 3] = (bitLen >>> 16) & 0xff;
+  buf[total - 2] = (bitLen >>> 8) & 0xff;
+  buf[total - 1] = bitLen & 0xff;
+  const h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const w = new Uint32Array(64);
+  for (let off = 0; off < total; off += 64) {
+    for (let i = 0; i < 16; i++) {
+      w[i] = ((buf[off + i * 4] << 24) | (buf[off + i * 4 + 1] << 16) | (buf[off + i * 4 + 2] << 8) | buf[off + i * 4 + 3]) >>> 0;
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = ror(w[i - 15], 7) ^ ror(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = ror(w[i - 2], 17) ^ ror(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = ror(e, 6) ^ ror(e, 11) ^ ror(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = ror(a, 2) ^ ror(a, 13) ^ ror(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    h[0] = (h[0] + a) >>> 0; h[1] = (h[1] + b) >>> 0; h[2] = (h[2] + c) >>> 0; h[3] = (h[3] + d) >>> 0;
+    h[4] = (h[4] + e) >>> 0; h[5] = (h[5] + f) >>> 0; h[6] = (h[6] + g) >>> 0; h[7] = (h[7] + hh) >>> 0;
+  }
+  return h.map(function (x) { return ('00000000' + x.toString(16)).slice(-8); }).join('');
+}
+
+function syncReadTs() {
+  const v = Number(localStorage.getItem(SYNC_TS_KEY));
+  return isFinite(v) && v > 0 ? v : 0;
+}
+function syncWriteTs(ts) {
+  try { _lsSetItem.call(localStorage, SYNC_TS_KEY, String(Number(ts) || 0)); } catch (e) {}
+}
+function syncLoadMeta() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null');
+    if (!raw || typeof raw !== 'object' || !raw.code || !raw.key) return null;
+    return raw;
+  } catch (e) { return null; }
+}
+function syncSaveMeta(meta) {
+  try { _lsSetItem.call(localStorage, SYNC_META_KEY, JSON.stringify(meta)); } catch (e) {}
+}
+function syncDeviceId() {
+  let id = '';
+  try { id = localStorage.getItem(SYNC_DEVICE_KEY) || ''; } catch (e) {}
+  if (!id) {
+    id = 'd' + syncRandomChars(12);
+    try { _lsSetItem.call(localStorage, SYNC_DEVICE_KEY, id); } catch (e) {}
+  }
+  return id;
+}
+
+function syncTimeLabel(ts) {
+  const n = Number(ts) || 0;
+  if (!n) return '';
+  const d = new Date(n);
+  const now = new Date();
+  const hm = (d.getHours() < 12 ? '오전 ' : '오후 ') + ((d.getHours() % 12) || 12) + ':' + String(d.getMinutes()).padStart(2, '0');
+  if (d.toDateString() === now.toDateString()) return '오늘 ' + hm;
+  const y = new Date(now.getTime());
+  y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return '어제 ' + hm;
+  return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + '. ' + hm;
+}
+
+function syncIsAppKey(k) {
+  if (!k || typeof k !== 'string') return false;
+  if (k === 'goal_text' || k === 'jimoktu_motto' || k === 'fg_order' || k === 'notes_title' || k === 'theme_id' || k === 'bg_id') return true;
+  return k.indexOf('u_') === 0 || k.indexOf('fg_') === 0 || k.indexOf('fgs_') === 0 ||
+         k.indexOf('gr_') === 0 || k.indexOf('note_') === 0 || k.indexOf('score_') === 0 ||
+         k.indexOf('rest_') === 0 || k.indexOf('t_') === 0;
+}
+
+function syncOnLocalTouched(k) {
+  if (syncApplying) return;
+  if (!syncIsAppKey(k)) return;
+  syncWriteTs(Date.now());
+  if (!syncMeta) return;
+  syncSetStatus('pending');
+  syncSchedulePush(SYNC_DELAY);
+}
+
+function syncSchedulePush(delay) {
+  if (!syncMeta) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(function () { syncRun('push'); }, typeof delay === 'number' ? delay : SYNC_DELAY);
+}
+
+/** 지금 브라우저 기록을 백업과 같은 모양 + 기본 할 일 상태로 만듭니다. */
+function syncSnapshot() {
+  const data = backupData();
+  data.defaultStates = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k.indexOf('t_') !== 0) continue;
+    const id = k.slice(2);
+    if (!/^d_[0-9]{1,3}$/.test(id)) continue;
+    const st = getState(id);
+    if (!st) continue;
+    const clean = {};
+    if (st.deleted) clean.deleted = true;
+    if (st.done) clean.done = true;
+    const pr = Math.round(Number(st.prio));
+    if (pr >= 1 && pr <= 3) clean.prio = pr;
+    if (Object.keys(clean).length) data.defaultStates[id] = clean;
+  }
+  return data;
+}
+
+/** 빈 기록(할 일·목표·일기·점수·다짐이 모두 없음)은 내용이 있는 기록을 덮어쓰지 못하게 합니다. */
+function syncHasContent(s) {
+  if (!s) return false;
+  return !!(s.goalText || s.motto || s.notesTitle ||
+    (s.todos && s.todos.length) || (s.finalGoals && s.finalGoals.length) ||
+    (s.gratitude && s.gratitude.length) || (s.notes && s.notes.length) ||
+    (s.dayScores && Object.keys(s.dayScores).length) || (s.restDays && s.restDays.length));
+}
+
+function syncRequest(key, opts) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, SYNC_TIMEOUT) : 0;
+  const init = { method: opts.method, cache: 'no-store' };
+  if (ctrl) init.signal = ctrl.signal;
+  if (opts.method === 'GET') {
+    init.headers = { 'Accept': 'text/plain' };
+  } else {
+    // '; charset=utf-8' 등을 붙이면 저장소가 500을 내므로 text/plain 만 보냅니다.
+    init.headers = { 'Content-Type': 'text/plain' };
+    init.body = String(opts.body || '');
+  }
+  const url = SYNC_API + encodeURIComponent(key) + (opts.method === 'GET' ? '?_=' + Date.now() : '');
+  return fetch(url, init).then(function (res) {
+    clearTimeout(timer);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.text();
+  }, function (err) {
+    clearTimeout(timer);
+    throw err;
+  });
+}
+
+function syncParseRemote(text) {
+  const t = String(text || '').trim();
+  if (!t) return null;
+  let root;
+  try { root = JSON.parse(t); } catch (e) { return null; }
+  if (!root || root.app !== BACKUP_APP || root.type !== 'sync' || !root.data || typeof root.data !== 'object') return null;
+  const updatedAt = Number(root.updatedAt);
+  if (!isFinite(updatedAt) || updatedAt <= 0) return null;
+  const s = backupSanitize(root.data);
+  if (!syncHasContent(s)) return null;
+  return { updatedAt: updatedAt, deviceId: String(root.deviceId || ''), data: s };
+}
+
+function syncApplyRemote(remote) {
+  syncApplying = true;
+  try {
+    backupApply(remote.data);
+    const old = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf('t_') === 0) old.push(k);
+    }
+    old.forEach(function (k) { _lsRemoveItem.call(localStorage, k); });
+    const st = remote.data.defaultStates || {};
+    Object.keys(st).forEach(function (id) {
+      _lsSetItem.call(localStorage, 't_' + id, JSON.stringify(st[id]));
+    });
+    _lsSetItem.call(localStorage, SYNC_TS_KEY, String(remote.updatedAt));
+  } finally {
+    syncApplying = false;
+  }
+  render();
+  renderRest();
+}
+
+function syncIsEditing() {
+  const el = document.activeElement;
+  if (!el) return false;
+  const tag = el.tagName;
+  if (tag !== 'INPUT' && tag !== 'TEXTAREA') return false;
+  if (el.id === 'syncCodeInput') return false;
+  return true;
+}
+
+/** 입력칸에 글을 쓰는 중이면 화면을 덮어쓰지 않고, 칸을 벗어났을 때 다시 가져옵니다. */
+function syncDeferCheck() {
+  if (!syncIsEditing()) { syncDeferred = false; return false; }
+  syncDeferred = true;
+  clearTimeout(syncDeferTimer);
+  syncDeferTimer = setTimeout(function () {
+    if (syncDeferred && syncMeta && !syncBusy) syncRun('auto');
+  }, 1500);
+  return true;
+}
+
+function syncBadgeInfo() {
+  if (!syncMeta) return { text: '연결 안 됨', cls: '' };
+  if (syncStatus === 'error') return { text: '⚠️ 동기화 확인 필요', cls: 'err' };
+  if (syncStatus === 'pending') return { text: '✏️ 저장 대기 중', cls: 'on' };
+  if (syncStatus === 'wait') return { text: '⏳ 입력 끝나면 반영', cls: 'on' };
+  if (syncStatus === 'saving' || syncStatus === 'checking') return { text: '🔄 동기화 중…', cls: 'on' };
+  return { text: '☁️ 동기화됨 ✓', cls: 'on' };
+}
+
+function syncRenderUi() {
+  const setup = document.getElementById('syncSetup');
+  const onBox = document.getElementById('syncOn');
+  const badge = document.getElementById('syncBadge');
+  const line = document.getElementById('syncStatusLine');
+  if (!setup || !onBox || !badge) return;
+  const on = !!syncMeta;
+  setup.hidden = on;
+  onBox.hidden = !on;
+  const info = syncBadgeInfo();
+  badge.textContent = info.text;
+  badge.className = 'sync-badge' + (info.cls ? ' ' + info.cls : '');
+  badge.setAttribute('aria-label', on ? '동기화 상태 — 누르면 지금 새로 확인해요' : '자동 동기화 연결 안 됨');
+  if (on) {
+    const codeEl = document.getElementById('syncCodeShown');
+    if (codeEl && codeEl.textContent !== syncMeta.code) codeEl.textContent = syncMeta.code;
+    if (line) {
+      if (syncStatus === 'error') line.textContent = '동기화하지 못했어요. 인터넷을 확인한 뒤 눌러 주세요.';
+      else if (syncStatus === 'pending') line.textContent = '이 기기에서 고친 내용을 곧 자동으로 저장해요…';
+      else if (syncStatus === 'wait') line.textContent = '입력칸을 벗어나면 다른 기기의 최신 내용을 가져와요…';
+      else if (syncStatus === 'saving' || syncStatus === 'checking') line.textContent = '동기화 중…';
+      else if (syncMeta.lastSyncAt) line.textContent = '마지막 동기화: ' + syncTimeLabel(syncMeta.lastSyncAt) + ' · 다른 기기에서 고치면 여기에도 자동으로 와요';
+      else line.textContent = '연결됐어요. 다른 기기에서도 같은 코드를 넣어 보세요.';
+    }
+    const nowBtn = document.getElementById('syncNowBtn');
+    if (nowBtn) nowBtn.disabled = syncBusy;
+  }
+}
+
+function syncSetStatus(st, err) {
+  syncStatus = st;
+  if (err) syncLastError = String(err);
+  syncRenderUi();
+}
+
+function syncPush(meta, snap, ts) {
+  if (!syncHasContent(snap)) return Promise.resolve('empty');
+  const payload = {
+    app: BACKUP_APP,
+    type: 'sync',
+    version: 1,
+    updatedAt: ts,
+    updatedAtIso: new Date(ts).toISOString(),
+    deviceId: meta.deviceId,
+    data: snap
+  };
+  syncSetStatus('saving');
+  return syncRequest(meta.key, { method: 'POST', body: JSON.stringify(payload) }).then(function () {
+    if (syncMeta === meta) {
+      meta.syncedTs = ts;
+      meta.lastSyncAt = Date.now();
+      meta.lastResult = 'pushed';
+      syncSaveMeta(meta);
+      syncSetStatus('saved');
+    }
+    return 'pushed';
+  });
+}
+
+function syncRun(mode) {
+  // mode: 'auto'(열기·포커스) | 'manual'(상태 표시·지금 동기화) | 'push'(고친 뒤 1초)
+  if (!syncMeta) return Promise.resolve('off');
+  if (syncBusy) { syncQueued = true; return Promise.resolve('busy'); }
+  if (mode === 'auto' && syncDeferCheck()) { syncSetStatus('wait'); return Promise.resolve('deferred'); }
+  syncBusy = true;
+  clearTimeout(syncTimer);
+  const meta = syncMeta;
+  syncSetStatus(mode === 'push' ? 'pending' : 'checking');
+  return syncRequest(meta.key, { method: 'GET' }).then(function (text) {
+    if (syncMeta !== meta) return 'cancelled';
+    const remote = syncParseRemote(text);
+    const localTs = syncReadTs();
+    const localSnap = syncSnapshot();
+    const localHas = syncHasContent(localSnap);
+    if (remote && remote.updatedAt > localTs) {
+      if (syncDeferCheck()) { syncSetStatus('wait'); return 'deferred'; }
+      syncApplyRemote(remote);
+      meta.syncedTs = remote.updatedAt;
+      meta.lastSyncAt = Date.now();
+      meta.lastResult = 'pulled';
+      syncSaveMeta(meta);
+      syncSetStatus('saved');
+      showToast('☁️ 다른 기기의 최신 내용을 가져왔어요 ✓');
+      return 'pulled';
+    }
+    if (localHas && localTs > (remote ? remote.updatedAt : 0)) {
+      return syncPush(meta, localSnap, localTs).then(function (r) {
+        if (mode === 'manual') showToast('☁️ 이 기기 내용을 저장했어요 ✓');
+        return r;
+      });
+    }
+    // 양쪽이 같은 상태예요.
+    meta.syncedTs = Math.max(Number(meta.syncedTs) || 0, localTs);
+    meta.lastSyncAt = Date.now();
+    meta.lastResult = 'same';
+    syncSaveMeta(meta);
+    syncSetStatus('saved');
+    if (mode === 'manual') showToast('✓ 이미 최신 상태예요');
+    return 'same';
+  }).catch(function (err) {
+    if (syncMeta === meta) {
+      syncSetStatus('error', err && err.message);
+      if (mode === 'manual') showToast('동기화하지 못했어요. 인터넷을 확인해 주세요');
+    }
+    return 'error';
+  }).then(function (res) {
+    syncBusy = false;
+    syncRenderUi();
+    if (syncQueued) {
+      syncQueued = false;
+      setTimeout(function () { syncRun('auto'); }, 250);
+    } else if (syncMeta === meta && syncReadTs() > (Number(meta.syncedTs) || 0) && syncHasContent(syncSnapshot())) {
+      syncSchedulePush(400);
+    }
+    return res;
+  });
+}
+
+function syncGenerateCode() {
+  return 'jimoktu-' + syncRandomChars(4) + '-' + syncRandomChars(4);
+}
+
+function syncCopyCode() {
+  if (!syncMeta) return;
+  const code = syncMeta.code;
+  const done = function () { showToast('코드를 복사했어요! 다른 기기의 동기화 칸에 붙여넣으세요'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(function () {
+      if (legacyCopyText(code)) done(); else showToast('코드: ' + code);
+    });
+    return;
+  }
+  if (legacyCopyText(code)) done(); else showToast('코드: ' + code);
+}
+
+function syncConnect(raw) {
+  const display = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+  const norm = syncNormalizeCode(display);
+  if (!/^[a-z0-9]{8,64}$/.test(norm)) {
+    showToast('영문·숫자로 8자 이상 입력해 주세요');
+    const inp = document.getElementById('syncCodeInput');
+    if (inp) inp.focus();
+    return;
+  }
+  if (syncBusy) { showToast('잠시만요, 동기화 중이에요'); return; }
+  const meta = {
+    code: display,
+    norm: norm,
+    key: SYNC_KEY_PREFIX + syncSha256('jimoktu-sync-v1:' + norm),
+    deviceId: syncDeviceId(),
+    syncedTs: 0,
+    lastSyncAt: 0,
+    lastResult: ''
+  };
+  syncBusy = true;
+  syncSetStatus('checking');
+  syncRequest(meta.key, { method: 'GET' }).then(function (text) {
+    const remote = syncParseRemote(text);
+    const localTs = syncReadTs();
+    const localSnap = syncSnapshot();
+    const localHas = syncHasContent(localSnap);
+    const inp = document.getElementById('syncCodeInput');
+    if (remote && (!localHas || remote.updatedAt >= localTs)) {
+      // 이 코드에 이미 기록이 있어요 → 코드의 기록을 이 기기로 가져옵니다.
+      syncMeta = meta;
+      meta.syncedTs = remote.updatedAt;
+      meta.lastSyncAt = Date.now();
+      meta.lastResult = 'pulled';
+      syncSaveMeta(meta);
+      syncApplyRemote(remote);
+      syncBusy = false;
+      syncSetStatus('saved');
+      if (inp) inp.value = '';
+      showToast('☁️ 연결 완료! 코드에 있던 기록을 가져왔어요');
+      return;
+    }
+    if (localHas) {
+      // 이 기기의 기록을 코드에 올립니다.
+      const ts = localTs || Date.now();
+      if (!localTs) syncWriteTs(ts);
+      syncMeta = meta;
+      syncSaveMeta(meta);
+      return syncPush(meta, localSnap, ts).then(function () {
+        syncBusy = false;
+        syncSetStatus('saved');
+        if (inp) inp.value = '';
+        showToast('☁️ 연결 완료! 이 기기 기록을 코드에 올렸어요');
+      });
+    }
+    // 양쪽 다 비어 있어요.
+    syncMeta = meta;
+    meta.syncedTs = remote ? remote.updatedAt : 0;
+    meta.lastSyncAt = Date.now();
+    meta.lastResult = 'same';
+    syncSaveMeta(meta);
+    syncBusy = false;
+    syncSetStatus('saved');
+    if (inp) inp.value = '';
+    showToast('🔄 연결 완료! 다른 기기에서 적으면 여기로 와요');
+  }).catch(function () {
+    syncBusy = false;
+    if (!syncMeta) syncSetStatus('off'); else syncSetStatus('saved');
+    showToast('연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요');
+  });
+}
+
+function syncDisconnect() {
+  if (!syncMeta) return;
+  const ok = window.confirm('이 기기에서 자동 동기화 연결을 끊을까요?\n\n· 지금 기록은 이 기기에 그대로 남아요.\n· 코드에 저장된 기록도 그대로 있어요.');
+  if (!ok) return;
+  clearTimeout(syncTimer);
+  clearTimeout(syncDeferTimer);
+  syncDeferred = false;
+  syncMeta = null;
+  try { _lsRemoveItem.call(localStorage, SYNC_META_KEY); } catch (e) {}
+  syncWriteTs(0);
+  syncSetStatus('off');
+  showToast('자동 동기화 연결을 끊었어요');
+}
+
+function syncAutoPull() {
+  if (!syncMeta) return;
+  const now = Date.now();
+  if (now - syncLastAutoPull < 4000) return;
+  syncLastAutoPull = now;
+  syncRun('auto');
+}
+
+function initSync() {
+  // 앱 데이터를 저장할 때마다(체크·수정·추가·삭제) 자동 동기화를 예약합니다.
+  try {
+    Storage.prototype.setItem = function (k, v) {
+      _lsSetItem.call(this, k, v);
+      if (this === window.localStorage) syncOnLocalTouched(k);
+    };
+    Storage.prototype.removeItem = function (k) {
+      _lsRemoveItem.call(this, k);
+      if (this === window.localStorage) syncOnLocalTouched(k);
+    };
+  } catch (e) {}
+
+  syncMeta = syncLoadMeta();
+
+  const form = document.getElementById('syncForm');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const inp = document.getElementById('syncCodeInput');
+    syncConnect(inp ? inp.value : '');
+  });
+  const gen = document.getElementById('syncGenBtn');
+  if (gen) gen.addEventListener('click', function () {
+    const code = syncGenerateCode();
+    const inp = document.getElementById('syncCodeInput');
+    if (inp) inp.value = code;
+    syncConnect(code);
+  });
+  const badge = document.getElementById('syncBadge');
+  if (badge) badge.addEventListener('click', function () {
+    if (!syncMeta) {
+      const inp = document.getElementById('syncCodeInput');
+      if (inp) {
+        try { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        inp.focus();
+      }
+      showToast('아래 칸에 동기화 코드를 넣고 [연결]을 눌러 주세요');
+      return;
+    }
+    syncRun('manual');
+  });
+  const nowBtn = document.getElementById('syncNowBtn');
+  if (nowBtn) nowBtn.addEventListener('click', function () { syncRun('manual'); });
+  const copyBtn = document.getElementById('syncCopyCodeBtn');
+  if (copyBtn) copyBtn.addEventListener('click', syncCopyCode);
+  const disc = document.getElementById('syncDisconnectBtn');
+  if (disc) disc.addEventListener('click', syncDisconnect);
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) syncAutoPull();
+  });
+  window.addEventListener('focus', syncAutoPull);
+  window.addEventListener('online', function () { if (syncMeta) syncRun('auto'); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) syncAutoPull(); });
+  document.addEventListener('focusout', function () {
+    if (!syncDeferred) return;
+    setTimeout(function () {
+      if (syncDeferred && syncMeta && !syncBusy) syncRun('auto');
+    }, 400);
+  });
+  window.addEventListener('storage', function (e) {
+    if (!e) return;
+    if (e.key === SYNC_META_KEY) {
+      syncMeta = syncLoadMeta();
+      if (!syncMeta) syncSetStatus('off'); else syncRenderUi();
+      return;
+    }
+    if (!syncMeta || !syncIsAppKey(e.key)) return;
+    // 같은 브라우저의 다른 창에서 기록이 바뀌었을 때 화면만 맞춰 그립니다.
+    clearTimeout(syncOtherTabTimer);
+    syncOtherTabTimer = setTimeout(function () {
+      if (syncIsEditing()) return;
+      render();
+      renderGoal();
+      renderMotto();
+      renderScore();
+      renderRest();
+      renderGratitude();
+      renderNoteTitle();
+      renderNotes();
+      renderFinal();
+      showTab(activeTab, { keepScroll: true });
+    }, 250);
+  });
+
+  syncRenderUi();
+  if (syncMeta) {
+    syncSetStatus('checking');
+    setTimeout(function () { syncRun('auto'); }, 500);
+  }
+}
+
+/* =========================================================
    8. 시작
    ========================================================= */
 fixSavedTheme();
@@ -3929,6 +4702,7 @@ renderGratitude();
 renderNoteTitle();
 renderNotes();
 syncLayout();
+initSync();
 
 if ('serviceWorker' in navigator) {
   var hadController = !!navigator.serviceWorker.controller;
@@ -3949,7 +4723,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v15-20261219') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v18-20261220') caches.delete(k);
     });
   }).catch(function () {});
 }
