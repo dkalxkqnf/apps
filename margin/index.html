@@ -1345,7 +1345,7 @@
           del.classList.add('arm');
           del.textContent = '삭제?';
           clearTimeout(armedTimer);
-          armedTimer = setTimeout(function () { armedDel = null; renderHistory(); }, 3000);
+          armedTimer = setTimeout(function () { armedDel = null; renderHistory(); }, 6000);
         }
         return;
       }
@@ -1391,7 +1391,7 @@
           clearArmed = false;
           els.clearBtn.classList.remove('arm');
           els.clearBtn.textContent = '전체 지우기';
-        }, 3000);
+        }, 6000);
       }
     });
 
