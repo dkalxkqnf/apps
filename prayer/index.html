@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#FBF4E6">
+<meta name="description" content="2027 큰글씨 기도 체크표 — 108배·사경·염불을 손가락으로 동그라미 톡! 누르면 자동 저장됩니다 (설치·가입 없음).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="절 한 스푼">
+<meta property="og:title" content="집에 둔 달력 말고, 폰에서 톡 누르는 2027 큰글씨 기도 체크표">
+<meta property="og:description" content="손가락으로 동그라미를 톡! 108배·사경·염불이 금빛으로 채워지고 자동 저장됩니다. 설치·가입 없음, 무료.">
+<meta property="og:image" content="https://dkalxkqnf.github.io/apps/prayer/og-image.png">
+<meta property="og:url" content="https://dkalxkqnf.github.io/apps/prayer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="기도 체크표">
+<title>2027 큰글씨 기도 체크표</title>
+<style>
+  /* 어떤 브라우저·강제 다크 모드에서도 밝은 한지·크림 화면으로만 보이게 고정합니다. */
+  html {
+    color-scheme: only light;
+    background-color: #FBF4E6 !important;
+    color: #2B2118 !important;
+    forced-color-adjust: none;
+    -webkit-forced-color-adjust: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root, html, body {
+      color-scheme: only light !important;
+      background-color: #FBF4E6 !important;
+      color: #2B2118 !important;
+    }
+    .card, .guide, .cell, .chk-circle, input, button, a {
+      color-scheme: only light !important;
+    }
+  }
+  :root {
+    color-scheme: only light;
+    --bg: #FBF4E6;
+    --card: #FFFDF7;
+    --ink: #2B2118;
+    --muted: #6E5F50;
+    --soft: #8A7A66;
+    --gold: #B8860B;
+    --gold-deep: #8A6420;
+    --gold-ink: #5A3E16;
+    --gold-soft: #FFF8E8;
+    --hair: #E8D8B8;
+    --lotus: #D9677A;
+    --sun: #B5452F;
+    --sat: #2F6CA8;
+    --serif: "Nanum Myeongjo", "AppleMyeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Batang", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "SamsungOne", "Noto Sans CJK KR", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { background-color: var(--bg) !important; color: var(--ink) !important; }
+  body {
+    margin: 0; padding: 0;
+    font-family: var(--sans);
+    font-size: 18px; line-height: 1.55; word-break: keep-all;
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(255, 243, 205, .95) 0, rgba(255, 243, 205, 0) 42%),
+      radial-gradient(circle at 92% 10%, rgba(248, 220, 196, .55) 0, rgba(248, 220, 196, 0) 38%),
+      radial-gradient(circle at 50% 104%, rgba(245, 227, 194, .65) 0, rgba(245, 227, 194, 0) 55%);
+    background-attachment: fixed;
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 14px 12px 36px; }
+
+  /* ---------- 상단 제목 ---------- */
+  .top { text-align: center; padding: 10px 4px 14px; }
+  .top .orn {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: .18em;
+    margin-bottom: 4px;
+  }
+  .top .orn::before, .top .orn::after {
+    content: ""; width: 34px; height: 1.5px; background: linear-gradient(90deg, rgba(184,134,11,0), rgba(184,134,11,.75));
+  }
+  .top .orn::after { transform: scaleX(-1); }
+  .top h1 {
+    font-family: var(--serif);
+    font-size: 31px; line-height: 1.25; font-weight: 800;
+    color: var(--gold-ink); letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  .top .sub {
+    margin: 0; font-size: 15.5px; font-weight: 700; color: var(--muted); line-height: 1.5;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--hair);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 4px 16px rgba(120, 88, 32, .08);
+    margin-bottom: 14px;
+  }
+
+  /* ---------- 처음 쓰는 분을 위한 3단계 안내 ---------- */
+  .guide {
+    background: var(--gold-soft);
+    border: 1.5px solid #E8D3A8;
+    border-radius: 18px;
+    padding: 12px 14px 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(120, 88, 32, .06);
+  }
+  .guide-title {
+    margin: 0 0 6px; font-size: 17px; font-weight: 800; color: #7A5420;
+  }
+  .guide ol {
+    margin: 0; padding-left: 22px;
+    font-size: 15.5px; line-height: 1.65; color: #4B3B26; font-weight: 600;
+  }
+  .guide li { margin: 2px 0; }
+  .guide li b { color: #8A4E12; font-weight: 800; }
+  .guide .guide-tip {
+    margin: 6px 0 0; font-size: 13.5px; color: #7A6A52; font-weight: 600;
+  }
+
+  /* ---------- 달력 ---------- */
+  .month-title {
+    margin: 0; text-align: center;
+    font-family: var(--serif); font-size: 27px; font-weight: 800; color: var(--gold-ink);
+    letter-spacing: -0.01em;
+  }
+  .swipe-hint {
+    margin: 2px 0 8px; text-align: center;
+    font-size: 12.5px; font-weight: 600; color: var(--soft);
+  }
+  .nav-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .nav-btn {
+    flex: 1 1 0;
+    min-height: 54px;
+    padding: 0 8px;
+    border-radius: 15px;
+    border: 2px solid #D9BE85;
+    background: var(--gold-soft);
+    color: #6B4A1B;
+    font: inherit; font-size: 18px; font-weight: 800;
+    cursor: pointer;
+    transition: transform .1s ease-out, background .15s;
+  }
+  .nav-btn:active { transform: scale(.97); background: #FBEBC2; }
+  .nav-btn:disabled { opacity: .32; cursor: default; transform: none; background: var(--gold-soft); }
+
+  .dow-row {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    text-align: center; font-size: 14px; font-weight: 800; color: #6E5F50;
+    margin-bottom: 4px; padding: 0 1px;
+  }
+  .dow-row .sun { color: var(--sun); }
+  .dow-row .sat { color: var(--sat); }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    padding-top: 9px; /* '오늘' 꼬리표 자리 */
+    touch-action: pan-y;
+  }
+  .cell {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    min-height: 78px; padding: 5px 1px 4px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    background: #FFFEF9;
+    color: var(--ink);
+    font: inherit; line-height: 1.1;
+    cursor: pointer;
+    transition: background .15s, transform .08s;
+  }
+  .cell:active { transform: scale(.96); }
+  .cell.empty { background: transparent; pointer-events: none; }
+  .cell .dnum { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cell.sun .dnum { color: var(--sun); }
+  .cell.sat .dnum { color: var(--sat); }
+  .cell .lun { font-size: 10px; color: #9A8A76; font-weight: 600; margin-top: 1px; white-space: nowrap; }
+  .cell .pill {
+    margin-top: 2px; padding: 1px 4px; border-radius: 6px;
+    font-size: 9.5px; font-weight: 800; line-height: 1.3; white-space: nowrap;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pill.gwan { background: #FBE3EA; color: #A83E58; }
+  .pill.jijang { background: #F3E3B8; color: #7A5420; }
+  .pill.yaksa { background: #DDEEF7; color: #22607E; }
+  .pill.choha { background: #FBE8CF; color: #8C4E16; }
+  .pill.boreum { background: #F7EBC0; color: #7A5A10; }
+  .pill.fest { background: #EFE8DA; color: #6E5F50; }
+  .cell .dots { display: flex; gap: 3px; margin-top: auto; padding-top: 2px; }
+  .cell .dots i { width: 7px; height: 7px; border-radius: 50%; background: #E9DEC9; display: block; }
+  .cell .dots i.on.b { background: #C9961F; }
+  .cell .dots i.on.s { background: #D9677A; }
+  .cell .dots i.on.e { background: #C97A1E; }
+
+  .cell.today { background: #FFF1C9; box-shadow: 0 0 0 2px #E3B24A inset; }
+  .cell.today::before {
+    content: "오늘";
+    position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: #FFFFFF;
+    font-size: 9.5px; font-weight: 800; line-height: 1.55;
+    padding: 0 5px; border-radius: 8px; white-space: nowrap;
+  }
+  .cell.sel { background: #FFF6DA; border-color: var(--gold); box-shadow: 0 0 0 1.5px #E3C170 inset; }
+  .cell.today.sel { background: #FFEFC2; }
+
+  .legend {
+    margin: 10px 0 2px; text-align: center;
+    font-size: 12.5px; color: var(--soft); font-weight: 600; line-height: 1.5;
+  }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 3px 1px 8px; }
+  .legend i.b { background: #C9961F; }
+  .legend i.s { background: #D9677A; }
+  .legend i.e { background: #C97A1E; }
+  .legend i:first-child { margin-left: 0; }
+
+  /* ---------- 선택한 날 (큰 동그라미 3개) ---------- */
+  .day-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .day-date {
+    margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 800; color: #4A3416;
+  }
+  .day-lunar { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .today-chip {
+    background: var(--gold); color: #FFFFFF;
+    font-size: 13px; font-weight: 800; padding: 3px 11px; border-radius: 999px; white-space: nowrap;
+  }
+
+  .prayer-box {
+    margin: 10px 0 6px; padding: 9px 10px; border-radius: 14px; text-align: center;
+    border: 1.5px solid transparent;
+  }
+  .prayer-box.gwan { background: #FBE3EA; border-color: #EBB7C6; }
+  .prayer-box.jijang { background: #F6E9C4; border-color: #E3CC8E; }
+  .prayer-box.yaksa { background: #E1F0F7; border-color: #B5D8E8; }
+  .prayer-box.choha { background: #FBEBD4; border-color: #EBCB9E; }
+  .prayer-box.boreum { background: #F9EFC9; border-color: #E6D08D; }
+  .prayer-name {
+    display: block; font-family: var(--serif); font-size: 23px; font-weight: 800; color: #7A3B16; line-height: 1.3;
+  }
+  .prayer-box.jijang .prayer-name { color: #6E4C12; }
+  .prayer-box.yaksa .prayer-name { color: #1F5873; }
+  .prayer-box.gwan .prayer-name { color: #9A3550; }
+  .prayer-box.choha .prayer-name { color: #7E4410; }
+  .prayer-box.boreum .prayer-name { color: #6E500C; }
+  .prayer-chant {
+    display: block; margin-top: 2px; font-size: 19px; font-weight: 800; color: #3E2E18; letter-spacing: -0.01em;
+  }
+  .prayer-fest { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 700; color: #6B5A44; }
+
+  .checks {
+    display: flex; justify-content: center; align-items: flex-start; gap: 6px;
+    margin: 12px 0 4px;
+  }
+  .chk {
+    appearance: none; background: none; border: 0; padding: 4px 2px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    min-width: 92px; min-height: 44px;
+    font: inherit; color: inherit; cursor: pointer;
+  }
+  .chk-circle {
+    width: 90px; height: 90px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    background: #FFFEF9;
+    border: 3px dashed #D5B87A;
+    color: #6B4E1F;
+    transition: transform .1s ease-out, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .chk:active .chk-circle { transform: scale(.94); }
+  .chk-mark { display: none; font-size: 25px; font-weight: 900; line-height: 1; color: #FFFFFF; }
+  .chk-label { font-size: 18px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+  .chk-sub { font-size: 12.5px; font-weight: 700; color: var(--soft); white-space: nowrap; }
+  .chk.on .chk-circle { border-style: solid; border-color: transparent; color: #FFFFFF; }
+  .chk.on .chk-mark { display: block; }
+  .chk.on .chk-sub { color: var(--gold-deep); }
+  .chk[data-k="b"].on .chk-circle {
+    background: linear-gradient(145deg, #F3CA62 0%, #C9961F 100%);
+    box-shadow: 0 7px 16px rgba(184, 134, 11, .32);
+  }
+  .chk[data-k="s"].on .chk-circle {
+    background: linear-gradient(145deg, #EF9DB0 0%, #C95775 100%);
+    box-shadow: 0 7px 16px rgba(201, 87, 117, .30);
+  }
+  .chk[data-k="e"].on .chk-circle {
+    background: linear-gradient(145deg, #EBA85C 0%, #B86A1C 100%);
+    box-shadow: 0 7px 16px rgba(184, 106, 28, .30);
+  }
+  .day-status {
+    margin: 4px 0 0; text-align: center;
+    font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.45;
+  }
+
+  /* ---------- 이번 달 기도 일수 ---------- */
+  .sum-card { text-align: center; background: var(--gold-soft); border-color: #E8D3A8; }
+  .sum-line { margin: 0; font-size: 16.5px; font-weight: 800; color: #7A5420; }
+  .sum-big {
+    display: inline-block; font-family: var(--serif); font-size: 40px; font-weight: 800;
+    color: var(--gold-ink); line-height: 1.15; margin-left: 4px; vertical-align: -4px;
+  }
+  .sum-sub { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+
+  /* ---------- 이달의 다짐 한 줄 메모 ---------- */
+  .memo-label { display: block; font-size: 16.5px; font-weight: 800; color: #7A5420; margin-bottom: 6px; }
+  .memo-label small { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+  .memo-input {
+    width: 100%; min-height: 50px;
+    padding: 10px 12px;
+    font: inherit; font-size: 17px; font-weight: 600; color: var(--ink);
+    background: #FFFEF9;
+    border: 2px solid #E4D2AE; border-radius: 14px;
+    outline: none;
+  }
+  .memo-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 134, 11, .15); }
+  .memo-input::placeholder { color: #B5A48B; font-weight: 600; }
+  .memo-saved { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; color: var(--soft); min-height: 18px; }
+
+  /* ---------- 카톡·친구에게 공유 ---------- */
+  .share-foot { margin: 4px 0 16px; text-align: center; }
+  .share-btn {
+    appearance: none; width: 100%; min-height: 56px;
+    border: 0; border-radius: 18px; padding: 0 16px;
+    background: linear-gradient(135deg, #E7B94B 0%, #C9961F 55%, #B86A1C 100%);
+    color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(184, 134, 11, .28);
+    transition: transform .12s ease-out;
+  }
+  .share-btn:active { transform: scale(.98); }
+  .share-hint { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--soft); }
+  .share-linkbox {
+    margin-top: 10px; background: var(--card); border: 1px solid var(--hair);
+    border-radius: 16px; padding: 12px 14px; text-align: left;
+  }
+  .share-linktext { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); word-break: break-all; user-select: text; -webkit-user-select: text; }
+  .share-linktip { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; color: var(--soft); }
+
+  /* ---------- 하단 안내 ---------- */
+  .foot {
+    margin-top: 6px; padding: 14px 16px;
+    background: #FFF8E8; border: 1.5px dashed #DFC896; border-radius: 16px;
+    text-align: center; font-size: 14px; font-weight: 600; color: #6B5A44; line-height: 1.6;
+  }
+  .foot p { margin: 0; }
+  .foot a { color: #7A5420; font-weight: 800; word-break: break-all; }
+
+  /* ---------- 알림 토스트 ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(14px);
+    background: #4A3416; color: #FFF9E8;
+    font-size: 15px; font-weight: 700;
+    padding: 11px 18px; border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(60, 40, 10, .28);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+    z-index: 50; max-width: calc(100% - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 760px) {
+    .wrap { max-width: 720px; }
+    .top h1 { font-size: 38px; }
+    .cell { min-height: 86px; }
+    .cell .dnum { font-size: 23px; }
+    .cell .lun { font-size: 11px; }
+    .cell .pill { font-size: 10.5px; }
+    .chk-circle { width: 100px; height: 100px; }
+    .chk-label { font-size: 19px; }
+  }
+  @media (min-width: 980px) {
+    .wrap { max-width: 1060px; }
+    .layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 18px; align-items: start; }
+    .layout > .cal-card { margin-bottom: 0; }
+    .layout > .side .day-card { position: sticky; top: 12px; z-index: 2; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="orn" aria-hidden="true">기도</div>
+    <h1>2027 큰글씨 기도 체크표</h1>
+    <p class="sub">손가락으로 동그라미를 톡! 누르면 자동 저장됩니다 (설치·가입 없음)</p>
+  </header>
+
+  <section class="guide" aria-label="처음 쓰는 분 안내">
+    <p class="guide-title">처음이세요? 이렇게 하시면 돼요</p>
+    <ol>
+      <li>달력에서 <b>날짜를 톡</b> 누르세요.</li>
+      <li><b>108배 · 사경 · 염불</b> 동그라미를 <b>손가락으로 톡</b> 누르면 금빛으로 채워지고 <b>✓</b>가 생겨요. 다시 누르면 지워져요.</li>
+      <li>체크한 것은 이 휴대폰에 <b>저절로 저장</b>돼요.</li>
+    </ol>
+    <p class="guide-tip">※ 원래 종이 체크표처럼 볼펜으로 치고 싶으시면, 무료 수첩을 뽑아서 쓰셔도 좋아요.</p>
+  </section>
+
+  <div class="layout">
+    <section class="card cal-card" id="calCard" aria-label="2027년 달력">
+      <p class="month-title" id="monthTitle">2027년 1월</p>
+      <p class="swipe-hint">↔ 달력을 옆으로 밀어도 달이 넘어가요</p>
+      <div class="nav-row">
+        <button class="nav-btn" id="prevBtn" type="button" aria-label="이전 달">◀ 이전 달</button>
+        <button class="nav-btn" id="nextBtn" type="button" aria-label="다음 달">다음 달 ▶</button>
+      </div>
+      <div class="dow-row" aria-hidden="true">
+        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="legend">
+        <i class="b"></i>108배<i class="s"></i>사경<i class="e"></i>염불<br>
+        작은 점 3개는 그 날 채운 동그라미예요
+      </p>
+    </section>
+
+    <div class="side">
+      <section class="card day-card" id="dayCard" aria-label="선택한 날 기도 체크">
+        <div class="day-head">
+          <div>
+            <p class="day-date" id="dayDate">1월 1일 (금)</p>
+            <p class="day-lunar" id="dayLunar">음력 11.24</p>
+          </div>
+          <span class="today-chip" id="todayChip" hidden>오늘</span>
+        </div>
+        <div class="prayer-box" id="dayPrayer" hidden>
+          <span class="prayer-name" id="prayerName"></span>
+          <span class="prayer-chant" id="prayerChant"></span>
+          <span class="prayer-fest" id="prayerFest" hidden></span>
+        </div>
+        <div class="checks" role="group" aria-label="기도 동그라미">
+          <button class="chk" type="button" data-k="b" aria-pressed="false" aria-label="108배">
+            <span class="chk-circle"><span class="chk-mark" aria-hidden="true">✓</span><span class="chk-label">108배</span></span>
+            <span class="chk-sub">톡 누르기</span>
+          </button>
+          <button class="chk" type="button" data-k="s" aria-pressed="false" aria-label="사경">
+            <span class="chk-circle"><span class="chk-mark" aria-hidden="true">✓</span><span class="chk-label">사경</span></span>
+            <span class="chk-sub">톡 누르기</span>
+          </button>
+          <button class="chk" type="button" data-k="e" aria-pressed="false" aria-label="염불">
+            <span class="chk-circle"><span class="chk-mark" aria-hidden="true">✓</span><span class="chk-label">염불</span></span>
+            <span class="chk-sub">톡 누르기</span>
+          </button>
+        </div>
+        <p class="day-status" id="dayStatus" aria-live="polite">손가락으로 동그라미를 톡 눌러 체크해 보세요</p>
+      </section>
+
+      <section class="card sum-card" aria-label="이번 달 기도 일수">
+        <p class="sum-line">이번 달 기도 일수: <span class="sum-big"><span id="monthDays">0</span>일</span></p>
+        <p class="sum-sub" id="monthBreak">108배 0일 · 사경 0일 · 염불 0일</p>
+      </section>
+
+      <section class="card memo-card">
+        <label class="memo-label" for="memoInput">이달의 다짐 한 줄 메모<small id="memoMonth">2027년 1월</small></label>
+        <input class="memo-input" id="memoInput" type="text" maxlength="120" autocomplete="off" placeholder="예: 매일 아침 108배로 하루를 열겠습니다">
+        <p class="memo-saved" id="memoSaved">쓰는 대로 자동 저장돼요</p>
+      </section>
+
+      <div class="share-foot">
+        <button class="share-btn" id="shareBtn" type="button">📤 카톡·친구에게 공유하기</button>
+        <p class="share-hint">친구도 이 링크로 바로 체크할 수 있어요 · 무료</p>
+        <div class="share-linkbox" id="shareLinkBox" hidden>
+          <p class="share-linktext" id="shareLinkText">https://dkalxkqnf.github.io/apps/prayer/</p>
+          <p class="share-linktip">위 주소를 길게 눌러 복사한 뒤 카톡에 붙여넣으세요</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>절 한 스푼 · 1년 전체 큰글씨 기도 수첩(가로형+세로형)은 크티 스토어(<a href="https://ctee.kr/place/jeolhanspoon" target="_blank" rel="noopener">https://ctee.kr/place/jeolhanspoon</a>)에서 보실 수 있습니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 2027년 달력 데이터 (한국천문연구원 KASI 음양력 기준 · 기도 재일 62일) ===== */
+  var CAL = {"LUNAR":{"2027-01-01":"11.24","2027-01-02":"11.25","2027-01-03":"11.26","2027-01-04":"11.27","2027-01-05":"11.28","2027-01-06":"11.29","2027-01-07":"11.30","2027-01-08":"12.1","2027-01-09":"12.2","2027-01-10":"12.3","2027-01-11":"12.4","2027-01-12":"12.5","2027-01-13":"12.6","2027-01-14":"12.7","2027-01-15":"12.8","2027-01-16":"12.9","2027-01-17":"12.10","2027-01-18":"12.11","2027-01-19":"12.12","2027-01-20":"12.13","2027-01-21":"12.14","2027-01-22":"12.15","2027-01-23":"12.16","2027-01-24":"12.17","2027-01-25":"12.18","2027-01-26":"12.19","2027-01-27":"12.20","2027-01-28":"12.21","2027-01-29":"12.22","2027-01-30":"12.23","2027-01-31":"12.24","2027-02-01":"12.25","2027-02-02":"12.26","2027-02-03":"12.27","2027-02-04":"12.28","2027-02-05":"12.29","2027-02-06":"12.30","2027-02-07":"1.1","2027-02-08":"1.2","2027-02-09":"1.3","2027-02-10":"1.4","2027-02-11":"1.5","2027-02-12":"1.6","2027-02-13":"1.7","2027-02-14":"1.8","2027-02-15":"1.9","2027-02-16":"1.10","2027-02-17":"1.11","2027-02-18":"1.12","2027-02-19":"1.13","2027-02-20":"1.14","2027-02-21":"1.15","2027-02-22":"1.16","2027-02-23":"1.17","2027-02-24":"1.18","2027-02-25":"1.19","2027-02-26":"1.20","2027-02-27":"1.21","2027-02-28":"1.22","2027-03-01":"1.23","2027-03-02":"1.24","2027-03-03":"1.25","2027-03-04":"1.26","2027-03-05":"1.27","2027-03-06":"1.28","2027-03-07":"1.29","2027-03-08":"2.1","2027-03-09":"2.2","2027-03-10":"2.3","2027-03-11":"2.4","2027-03-12":"2.5","2027-03-13":"2.6","2027-03-14":"2.7","2027-03-15":"2.8","2027-03-16":"2.9","2027-03-17":"2.10","2027-03-18":"2.11","2027-03-19":"2.12","2027-03-20":"2.13","2027-03-21":"2.14","2027-03-22":"2.15","2027-03-23":"2.16","2027-03-24":"2.17","2027-03-25":"2.18","2027-03-26":"2.19","2027-03-27":"2.20","2027-03-28":"2.21","2027-03-29":"2.22","2027-03-30":"2.23","2027-03-31":"2.24","2027-04-01":"2.25","2027-04-02":"2.26","2027-04-03":"2.27","2027-04-04":"2.28","2027-04-05":"2.29","2027-04-06":"2.30","2027-04-07":"3.1","2027-04-08":"3.2","2027-04-09":"3.3","2027-04-10":"3.4","2027-04-11":"3.5","2027-04-12":"3.6","2027-04-13":"3.7","2027-04-14":"3.8","2027-04-15":"3.9","2027-04-16":"3.10","2027-04-17":"3.11","2027-04-18":"3.12","2027-04-19":"3.13","2027-04-20":"3.14","2027-04-21":"3.15","2027-04-22":"3.16","2027-04-23":"3.17","2027-04-24":"3.18","2027-04-25":"3.19","2027-04-26":"3.20","2027-04-27":"3.21","2027-04-28":"3.22","2027-04-29":"3.23","2027-04-30":"3.24","2027-05-01":"3.25","2027-05-02":"3.26","2027-05-03":"3.27","2027-05-04":"3.28","2027-05-05":"3.29","2027-05-06":"4.1","2027-05-07":"4.2","2027-05-08":"4.3","2027-05-09":"4.4","2027-05-10":"4.5","2027-05-11":"4.6","2027-05-12":"4.7","2027-05-13":"4.8","2027-05-14":"4.9","2027-05-15":"4.10","2027-05-16":"4.11","2027-05-17":"4.12","2027-05-18":"4.13","2027-05-19":"4.14","2027-05-20":"4.15","2027-05-21":"4.16","2027-05-22":"4.17","2027-05-23":"4.18","2027-05-24":"4.19","2027-05-25":"4.20","2027-05-26":"4.21","2027-05-27":"4.22","2027-05-28":"4.23","2027-05-29":"4.24","2027-05-30":"4.25","2027-05-31":"4.26","2027-06-01":"4.27","2027-06-02":"4.28","2027-06-03":"4.29","2027-06-04":"4.30","2027-06-05":"5.1","2027-06-06":"5.2","2027-06-07":"5.3","2027-06-08":"5.4","2027-06-09":"5.5","2027-06-10":"5.6","2027-06-11":"5.7","2027-06-12":"5.8","2027-06-13":"5.9","2027-06-14":"5.10","2027-06-15":"5.11","2027-06-16":"5.12","2027-06-17":"5.13","2027-06-18":"5.14","2027-06-19":"5.15","2027-06-20":"5.16","2027-06-21":"5.17","2027-06-22":"5.18","2027-06-23":"5.19","2027-06-24":"5.20","2027-06-25":"5.21","2027-06-26":"5.22","2027-06-27":"5.23","2027-06-28":"5.24","2027-06-29":"5.25","2027-06-30":"5.26","2027-07-01":"5.27","2027-07-02":"5.28","2027-07-03":"5.29","2027-07-04":"6.1","2027-07-05":"6.2","2027-07-06":"6.3","2027-07-07":"6.4","2027-07-08":"6.5","2027-07-09":"6.6","2027-07-10":"6.7","2027-07-11":"6.8","2027-07-12":"6.9","2027-07-13":"6.10","2027-07-14":"6.11","2027-07-15":"6.12","2027-07-16":"6.13","2027-07-17":"6.14","2027-07-18":"6.15","2027-07-19":"6.16","2027-07-20":"6.17","2027-07-21":"6.18","2027-07-22":"6.19","2027-07-23":"6.20","2027-07-24":"6.21","2027-07-25":"6.22","2027-07-26":"6.23","2027-07-27":"6.24","2027-07-28":"6.25","2027-07-29":"6.26","2027-07-30":"6.27","2027-07-31":"6.28","2027-08-01":"6.29","2027-08-02":"7.1","2027-08-03":"7.2","2027-08-04":"7.3","2027-08-05":"7.4","2027-08-06":"7.5","2027-08-07":"7.6","2027-08-08":"7.7","2027-08-09":"7.8","2027-08-10":"7.9","2027-08-11":"7.10","2027-08-12":"7.11","2027-08-13":"7.12","2027-08-14":"7.13","2027-08-15":"7.14","2027-08-16":"7.15","2027-08-17":"7.16","2027-08-18":"7.17","2027-08-19":"7.18","2027-08-20":"7.19","2027-08-21":"7.20","2027-08-22":"7.21","2027-08-23":"7.22","2027-08-24":"7.23","2027-08-25":"7.24","2027-08-26":"7.25","2027-08-27":"7.26","2027-08-28":"7.27","2027-08-29":"7.28","2027-08-30":"7.29","2027-08-31":"7.30","2027-09-01":"8.1","2027-09-02":"8.2","2027-09-03":"8.3","2027-09-04":"8.4","2027-09-05":"8.5","2027-09-06":"8.6","2027-09-07":"8.7","2027-09-08":"8.8","2027-09-09":"8.9","2027-09-10":"8.10","2027-09-11":"8.11","2027-09-12":"8.12","2027-09-13":"8.13","2027-09-14":"8.14","2027-09-15":"8.15","2027-09-16":"8.16","2027-09-17":"8.17","2027-09-18":"8.18","2027-09-19":"8.19","2027-09-20":"8.20","2027-09-21":"8.21","2027-09-22":"8.22","2027-09-23":"8.23","2027-09-24":"8.24","2027-09-25":"8.25","2027-09-26":"8.26","2027-09-27":"8.27","2027-09-28":"8.28","2027-09-29":"8.29","2027-09-30":"9.1","2027-10-01":"9.2","2027-10-02":"9.3","2027-10-03":"9.4","2027-10-04":"9.5","2027-10-05":"9.6","2027-10-06":"9.7","2027-10-07":"9.8","2027-10-08":"9.9","2027-10-09":"9.10","2027-10-10":"9.11","2027-10-11":"9.12","2027-10-12":"9.13","2027-10-13":"9.14","2027-10-14":"9.15","2027-10-15":"9.16","2027-10-16":"9.17","2027-10-17":"9.18","2027-10-18":"9.19","2027-10-19":"9.20","2027-10-20":"9.21","2027-10-21":"9.22","2027-10-22":"9.23","2027-10-23":"9.24","2027-10-24":"9.25","2027-10-25":"9.26","2027-10-26":"9.27","2027-10-27":"9.28","2027-10-28":"9.29","2027-10-29":"10.1","2027-10-30":"10.2","2027-10-31":"10.3","2027-11-01":"10.4","2027-11-02":"10.5","2027-11-03":"10.6","2027-11-04":"10.7","2027-11-05":"10.8","2027-11-06":"10.9","2027-11-07":"10.10","2027-11-08":"10.11","2027-11-09":"10.12","2027-11-10":"10.13","2027-11-11":"10.14","2027-11-12":"10.15","2027-11-13":"10.16","2027-11-14":"10.17","2027-11-15":"10.18","2027-11-16":"10.19","2027-11-17":"10.20","2027-11-18":"10.21","2027-11-19":"10.22","2027-11-20":"10.23","2027-11-21":"10.24","2027-11-22":"10.25","2027-11-23":"10.26","2027-11-24":"10.27","2027-11-25":"10.28","2027-11-26":"10.29","2027-11-27":"10.30","2027-11-28":"11.1","2027-11-29":"11.2","2027-11-30":"11.3","2027-12-01":"11.4","2027-12-02":"11.5","2027-12-03":"11.6","2027-12-04":"11.7","2027-12-05":"11.8","2027-12-06":"11.9","2027-12-07":"11.10","2027-12-08":"11.11","2027-12-09":"11.12","2027-12-10":"11.13","2027-12-11":"11.14","2027-12-12":"11.15","2027-12-13":"11.16","2027-12-14":"11.17","2027-12-15":"11.18","2027-12-16":"11.19","2027-12-17":"11.20","2027-12-18":"11.21","2027-12-19":"11.22","2027-12-20":"11.23","2027-12-21":"11.24","2027-12-22":"11.25","2027-12-23":"11.26","2027-12-24":"11.27","2027-12-25":"11.28","2027-12-26":"11.29","2027-12-27":"11.30","2027-12-28":"12.1","2027-12-29":"12.2","2027-12-30":"12.3","2027-12-31":"12.4"},"EVENTS":{"2027-01-01":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"},{"k":"fest","type":"fest","name":"신정"}],"2027-01-08":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-01-15":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"},{"k":"fest","type":"fest","name":"성도재일"}],"2027-01-22":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-01-25":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-01-31":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-02-07":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"},{"k":"fest","type":"fest","name":"설날"}],"2027-02-14":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-02-21":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"},{"k":"fest","type":"fest","name":"정월대보름"}],"2027-02-24":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-03-02":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-03-08":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-03-15":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-03-22":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"},{"k":"fest","type":"fest","name":"열반재일"}],"2027-03-25":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-03-26":[{"k":"fest","type":"fest","name":"관음 탄신일"}],"2027-03-31":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-04-07":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-04-14":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-04-21":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-04-24":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-04-30":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-05-06":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-05-13":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"},{"k":"fest","type":"fest","name":"부처님오신날"}],"2027-05-20":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-05-23":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-05-29":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-06-05":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-06-09":[{"k":"fest","type":"fest","name":"단오"}],"2027-06-12":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-06-19":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-06-22":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-06-28":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-07-04":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-07-11":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-07-18":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-07-21":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-07-22":[{"k":"fest","type":"fest","name":"관음 출가일"}],"2027-07-27":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-08-02":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-08-09":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-08-16":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"},{"k":"fest","type":"fest","name":"백중·우란분재"}],"2027-08-19":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-08-25":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-09-01":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-09-08":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-09-15":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"},{"k":"fest","type":"fest","name":"추석"}],"2027-09-18":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-09-24":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-09-30":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-10-07":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-10-14":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-10-17":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-10-18":[{"k":"fest","type":"fest","name":"관음 성도일"}],"2027-10-23":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-10-29":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-11-05":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-11-12":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-11-15":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-11-21":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-11-28":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}],"2027-12-05":[{"k":"jaeil","type":"yaksa","name":"약사재일","chant":"약사유리광여래"}],"2027-12-12":[{"k":"jaeil","type":"boreum","name":"보름","chant":"나무아미타불"}],"2027-12-15":[{"k":"jaeil","type":"jijang","name":"지장재일","chant":"옴 바라 마니 다니 사바하"}],"2027-12-21":[{"k":"jaeil","type":"gwan","name":"관음재일","chant":"관세음보살"}],"2027-12-22":[{"k":"fest","type":"fest","name":"동지"}],"2027-12-28":[{"k":"jaeil","type":"choha","name":"초하루","chant":"나무 석가모니불"}]}};
+  var LUNAR = CAL.LUNAR;
+  var EVENTS = CAL.EVENTS;
+
+  var YEAR = 2027;
+  var CK_KEY = 'prayer2027_checks_v1';
+  var MK_KEY = 'prayer2027_memo_v1';
+  var HABITS = [
+    { k: 'b', name: '108배' },
+    { k: 's', name: '사경' },
+    { k: 'e', name: '염불' }
+  ];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+  function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+
+  function loadJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v && typeof v === 'object') ? v : fallback;
+    } catch (e) { return fallback; }
+  }
+  function saveJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  var checks = loadJSON(CK_KEY, {});
+  var memos = loadJSON(MK_KEY, {});
+
+  // 오늘 날짜 (이 기기 기준)
+  var now = new Date();
+  var todayStr = ymd(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  var todayIn2027 = (now.getFullYear() === YEAR);
+
+  // 처음 화면: 2027년이면 오늘이 있는 달 / 오늘이 2027년이 아니면 1월
+  var viewM = todayIn2027 ? (now.getMonth() + 1) : 1;
+  var sel = todayIn2027 ? todayStr : ymd(YEAR, 1, 1);
+
+  var gridEl = document.getElementById('grid');
+  var monthTitleEl = document.getElementById('monthTitle');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var dayCardEl = document.getElementById('dayCard');
+  var dayDateEl = document.getElementById('dayDate');
+  var dayLunarEl = document.getElementById('dayLunar');
+  var todayChipEl = document.getElementById('todayChip');
+  var prayerBoxEl = document.getElementById('dayPrayer');
+  var prayerNameEl = document.getElementById('prayerName');
+  var prayerChantEl = document.getElementById('prayerChant');
+  var prayerFestEl = document.getElementById('prayerFest');
+  var dayStatusEl = document.getElementById('dayStatus');
+  var monthDaysEl = document.getElementById('monthDays');
+  var monthBreakEl = document.getElementById('monthBreak');
+  var memoInput = document.getElementById('memoInput');
+  var memoMonthEl = document.getElementById('memoMonth');
+  var memoSavedEl = document.getElementById('memoSaved');
+  var toastEl = document.getElementById('toast');
+  var chkBtns = Array.prototype.slice.call(document.querySelectorAll('.chk'));
+
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  function fmtDateHuman(dateStr) {
+    var p = dateStr.split('-');
+    var m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    var wd = WD[new Date(YEAR, m - 1, d).getDay()];
+    return m + '월 ' + d + '일 (' + wd + ')';
+  }
+
+  function jaeilOf(dateStr) {
+    var evs = EVENTS[dateStr] || [];
+    for (var i = 0; i < evs.length; i++) { if (evs[i].k === 'jaeil') return evs[i]; }
+    return null;
+  }
+  function festsOf(dateStr) {
+    var evs = EVENTS[dateStr] || [];
+    var out = [];
+    for (var i = 0; i < evs.length; i++) { if (evs[i].k === 'fest') out.push(evs[i].name); }
+    return out;
+  }
+  function doneCount(dateStr) {
+    var c = checks[dateStr];
+    if (!c) return 0;
+    var n = 0;
+    for (var i = 0; i < HABITS.length; i++) { if (c[HABITS[i].k]) n++; }
+    return n;
+  }
+  function isDone(dateStr, k) { return !!(checks[dateStr] && checks[dateStr][k]); }
+
+  /* ---------- 달력 그리기 ---------- */
+  function renderGrid() {
+    monthTitleEl.textContent = YEAR + '년 ' + viewM + '월';
+    prevBtn.disabled = (viewM === 1);
+    nextBtn.disabled = (viewM === 12);
+
+    var firstDow = new Date(YEAR, viewM - 1, 1).getDay();
+    var dim = daysInMonth(YEAR, viewM);
+    var html = '';
+    var i;
+    for (i = 0; i < firstDow; i++) {
+      html += '<span class="cell empty" aria-hidden="true"></span>';
+    }
+    var todayReal = todayIn2027 && now.getMonth() + 1 === viewM;
+    for (i = 1; i <= dim; i++) {
+      var dateStr = ymd(YEAR, viewM, i);
+      var dow = new Date(YEAR, viewM - 1, i).getDay();
+      var cls = 'cell';
+      if (dow === 0) cls += ' sun';
+      if (dow === 6) cls += ' sat';
+      if (todayIn2027 && dateStr === todayStr) cls += ' today';
+      if (dateStr === sel) cls += ' sel';
+
+      var jaeil = jaeilOf(dateStr);
+      var fests = festsOf(dateStr);
+      var c = checks[dateStr] || {};
+      var lun = LUNAR[dateStr] || '';
+
+      var pillHtml = '';
+      if (jaeil) {
+        pillHtml = '<span class="pill ' + jaeil.type + '">' + jaeil.name + '</span>';
+      } else if (fests.length) {
+        pillHtml = '<span class="pill fest">' + fests[0] + '</span>';
+      }
+
+      var dotsHtml = '<span class="dots" aria-hidden="true">' +
+        '<i class="b' + (c.b ? ' on' : '') + '"></i>' +
+        '<i class="s' + (c.s ? ' on' : '') + '"></i>' +
+        '<i class="e' + (c.e ? ' on' : '') + '"></i>' +
+        '</span>';
+
+      var aria = viewM + '월 ' + i + '일 ' + WD[dow] + '요일' +
+        (jaeil ? ', ' + jaeil.name : '') +
+        ', 체크 ' + doneCount(dateStr) + '개';
+
+      html += '<button class="' + cls + '" type="button" data-date="' + dateStr + '" aria-label="' + aria + '" aria-pressed="' + (dateStr === sel) + '">' +
+        '<span class="dnum">' + i + '</span>' +
+        '<span class="lun">' + lun + '</span>' +
+        pillHtml +
+        dotsHtml +
+        '</button>';
+    }
+    gridEl.innerHTML = html;
+  }
+
+  /* ---------- 선택한 날 카드 그리기 ---------- */
+  function renderDay() {
+    dayDateEl.textContent = fmtDateHuman(sel);
+    dayLunarEl.textContent = '음력 ' + (LUNAR[sel] || '');
+    todayChipEl.hidden = !(todayIn2027 && sel === todayStr);
+
+    var jaeil = jaeilOf(sel);
+    var fests = festsOf(sel);
+    if (jaeil || fests.length) {
+      prayerBoxEl.hidden = false;
+      prayerBoxEl.className = 'prayer-box' + (jaeil ? ' ' + jaeil.type : '');
+      if (jaeil) {
+        prayerNameEl.hidden = false;
+        prayerNameEl.textContent = jaeil.name;
+        prayerChantEl.hidden = false;
+        prayerChantEl.textContent = (jaeil.type === 'jijang' ? '진언' : '염불') + ' · ' + jaeil.chant;
+      } else {
+        prayerNameEl.hidden = true;
+        prayerChantEl.hidden = true;
+      }
+      if (fests.length) {
+        prayerFestEl.hidden = false;
+        prayerFestEl.textContent = '기념일 · ' + fests.join(' · ');
+      } else {
+        prayerFestEl.hidden = true;
+      }
+    } else {
+      prayerBoxEl.hidden = true;
+      prayerBoxEl.className = 'prayer-box';
+    }
+
+    var done = 0;
+    var doneNames = [];
+    chkBtns.forEach(function (btn) {
+      var k = btn.getAttribute('data-k');
+      var on = isDone(sel, k);
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        done++;
+        var nm = btn.getAttribute('aria-label');
+        doneNames.push(nm);
+      }
+      var sub = btn.querySelector('.chk-sub');
+      if (sub) sub.textContent = on ? '완료 ✓' : '톡 누르기';
+    });
+
+    if (done === 0) {
+      dayStatusEl.textContent = '손가락으로 동그라미를 톡 눌러 체크해 보세요';
+    } else if (done === 3) {
+      dayStatusEl.textContent = '3개 모두 완료! 오늘의 기도를 마음 가득 담아냈어요 🌸';
+    } else {
+      dayStatusEl.textContent = done + '개 완료 (' + doneNames.join(' · ') + ') — 다시 누르면 지워져요';
+    }
+  }
+
+  /* ---------- 이번 달 기도 일수 ---------- */
+  function renderSum() {
+    var dim = daysInMonth(YEAR, viewM);
+    var days = 0, cnt = { b: 0, s: 0, e: 0 };
+    for (var d = 1; d <= dim; d++) {
+      var ds = ymd(YEAR, viewM, d);
+      var c = checks[ds];
+      if (!c) continue;
+      var any = false;
+      if (c.b) { cnt.b++; any = true; }
+      if (c.s) { cnt.s++; any = true; }
+      if (c.e) { cnt.e++; any = true; }
+      if (any) days++;
+    }
+    monthDaysEl.textContent = String(days);
+    monthBreakEl.textContent = '108배 ' + cnt.b + '일 · 사경 ' + cnt.s + '일 · 염불 ' + cnt.e + '일';
+  }
+
+  /* ---------- 이달의 다짐 메모 ---------- */
+  function memoKey() { return YEAR + '-' + pad2(viewM); }
+  function renderMemo() {
+    memoMonthEl.textContent = YEAR + '년 ' + viewM + '월';
+    memoInput.value = memos[memoKey()] || '';
+    memoSavedEl.textContent = '쓰는 대로 자동 저장돼요';
+  }
+  var memoTimer = null;
+  memoInput.addEventListener('input', function () {
+    var v = memoInput.value;
+    if (v && v.trim()) memos[memoKey()] = v;
+    else delete memos[memoKey()];
+    saveJSON(MK_KEY, memos);
+    memoSavedEl.textContent = '저장됨 ✓ 이 휴대폰에 저절로 저장돼요';
+    if (memoTimer) clearTimeout(memoTimer);
+    memoTimer = setTimeout(function () { memoSavedEl.textContent = '쓰는 대로 자동 저장돼요'; }, 1800);
+  });
+
+  /* ---------- 달 이동 ---------- */
+  function goMonth(delta) {
+    var nm = viewM + delta;
+    if (nm < 1 || nm > 12) return;
+    viewM = nm;
+    if (todayIn2027 && now.getMonth() + 1 === viewM) sel = todayStr;
+    else sel = ymd(YEAR, viewM, 1);
+    renderAll();
+    var c = document.getElementById('calCard');
+    if (c && c.getBoundingClientRect().top < -60) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  prevBtn.addEventListener('click', function () { goMonth(-1); });
+  nextBtn.addEventListener('click', function () { goMonth(1); });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft') goMonth(-1);
+    if (e.key === 'ArrowRight') goMonth(1);
+  });
+
+  /* ---------- 달력 좌우 스와이프 ---------- */
+  var calCardEl = document.getElementById('calCard');
+  var tsX = 0, tsY = 0, tsTrack = false;
+  calCardEl.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tsTrack = false; return; }
+    tsTrack = true;
+    tsX = e.touches[0].clientX; tsY = e.touches[0].clientY;
+  }, { passive: true });
+  calCardEl.addEventListener('touchend', function (e) {
+    if (!tsTrack) return;
+    tsTrack = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tsX, dy = t.clientY - tsY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) goMonth(1); else goMonth(-1);
+    }
+  }, { passive: true });
+  calCardEl.addEventListener('touchcancel', function () { tsTrack = false; }, { passive: true });
+
+  /* ---------- 날짜 선택 ---------- */
+  gridEl.addEventListener('click', function (e) {
+    var cell = e.target.closest ? e.target.closest('.cell') : null;
+    if (!cell || cell.classList.contains('empty')) return;
+    var ds = cell.getAttribute('data-date');
+    if (!ds) return;
+    selectDate(ds);
+  });
+
+  function selectDate(ds) {
+    sel = ds;
+    var cells = gridEl.querySelectorAll('.cell');
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      var on = (c.getAttribute('data-date') === ds);
+      c.classList.toggle('sel', on);
+      if (c.hasAttribute('data-date')) c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    renderDay();
+    // 큰 동그라미 카드가 화면 밖에 있으면 부드럽게 보여 줍니다.
+    var r = dayCardEl.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (r.top > vh - 150 || r.bottom < 40) {
+      dayCardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  /* ---------- 동그라미 체크 ---------- */
+  chkBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-k');
+      var c = checks[sel];
+      if (!c) { c = {}; checks[sel] = c; }
+      var turningOn = !c[k];
+      if (turningOn) c[k] = 1; else delete c[k];
+      if (!Object.keys(c).length) delete checks[sel];
+      saveJSON(CK_KEY, checks);
+      if (turningOn && navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+
+      renderDay();
+      renderSum();
+      updateCellDots(sel);
+
+      if (turningOn) {
+        var nm = btn.getAttribute('aria-label');
+        showToast('✓ ' + nm + ' 완료! 금빛 동그라미가 채워졌어요');
+      }
+    });
+  });
+
+  function updateCellDots(ds) {
+    var cell = gridEl.querySelector('.cell[data-date="' + ds + '"]');
+    if (!cell) return;
+    var c = checks[ds] || {};
+    var keys = ['b', 's', 'e'];
+    var dots = cell.querySelectorAll('.dots i');
+    for (var i = 0; i < keys.length; i++) {
+      if (dots[i]) dots[i].classList.toggle('on', !!c[keys[i]]);
+    }
+    // aria-label 갱신
+    var seg = ds.split('-');
+    var m = parseInt(seg[1], 10), d = parseInt(seg[2], 10);
+    var wd = WD[new Date(YEAR, m - 1, d).getDay()];
+    var jaeil = jaeilOf(ds);
+    cell.setAttribute('aria-label', m + '월 ' + d + '일 ' + wd + '요일' + (jaeil ? ', ' + jaeil.name : '') + ', 체크 ' + doneCount(ds) + '개');
+  }
+
+  /* ---------- 카톡·친구에게 공유 ---------- */
+  var SHARE_URL = 'https://dkalxkqnf.github.io/apps/prayer/';
+  var SHARE_TITLE = '집에 둔 달력 말고, 폰에서 톡 누르는 2027 큰글씨 기도 체크표';
+  var SHARE_TEXT = '손가락으로 동그라미를 톡! 누르면 108배·사경·염불이 금빛으로 채워지고 자동 저장돼요 (설치·가입 없음)';
+
+  function revealShareLink() {
+    var box = document.getElementById('shareLinkBox');
+    if (box) box.hidden = false;
+  }
+  function copyShareLink() {
+    var payload = SHARE_TEXT + '\n' + SHARE_URL;
+    var done = function () {
+      revealShareLink();
+      showToast('링크가 복사됐어요! 카톡에 붙여넣기 하세요 📋');
+    };
+    var manual = function () {
+      revealShareLink();
+      showToast('주소를 길게 눌러 복사해 주세요 📋');
+    };
+    var copied = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = payload;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, payload.length); } catch (e) {}
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { copied = false; }
+    if (copied) { done(); return; }
+    manual();
+  }
+  function shareApp() {
+    var touchFirst = window.matchMedia('(pointer: coarse)').matches;
+    if (navigator.share && touchFirst) {
+      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyShareLink();
+      });
+      return;
+    }
+    copyShareLink();
+  }
+  document.getElementById('shareBtn').addEventListener('click', shareApp);
+
+  /* ---------- 전체 그리기 ---------- */
+  function renderAll() {
+    renderGrid();
+    renderDay();
+    renderSum();
+    renderMemo();
+  }
+  renderAll();
+
+  // 다른 탭에서 바뀐 내용이 있으면 다시 읽어 반영
+  window.addEventListener('storage', function () {
+    checks = loadJSON(CK_KEY, {});
+    memos = loadJSON(MK_KEY, {});
+    renderAll();
+  });
+})();
+</script>
+</body>
+</html>
