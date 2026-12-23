@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#F1FBF6">
 <meta name="description" content="도매 공급가와 판매가만 적으면 예상 순이익·마진율·손익분기 판매가·최대 허용 광고비·권장 최소 ROAS를 1초 만에 판정합니다. 이상한 숫자를 넣으면 바로 커트하고 안내해 드려요. 설치·가입 없음.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="위탁판매 마진 자동판정기 — 빨강이면 패스, 초록이면 등록!">
-<meta property="og:description" content="도매가·판매가만 적으면 예상 순이익과 손익분기 판매가, 최대 허용 광고비, 권장 최소 ROAS를 1초 만에 판정.">
+<meta property="og:title" content="위탁판매 마진 1초 판정기 — 도매가·판매가만 적으면 바로 확인">
+<meta property="og:description" content="무료·설치 없음! 도매가·배송비·판매가만 넣으면 순이익·본전 가격·적자 커트를 바로 알려 드립니다.">
 <meta property="og:url" content="https://dkalxkqnf.github.io/apps/margin/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='82' font-size='86'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
@@ -221,6 +221,20 @@
   .btn.solid { background: var(--green); border-color: var(--green); color: #fff; }
   .btn.ghost { width: 100%; }
   .btn.arm { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* ---------- 공유 버튼 ---------- */
+  .share-box { margin-top: 12px; display: grid; gap: 8px; }
+  .share-btn {
+    width: 100%; min-height: 56px; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-family: inherit; font-size: 17.5px; font-weight: 900; line-height: 1.25;
+    cursor: pointer; border-radius: 16px; border: 2px solid var(--green);
+    background: #fff; color: var(--green-deep);
+  }
+  .share-btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  .share-btn:active { transform: scale(.98); }
+  .share-btn:disabled { opacity: .45; cursor: default; }
+  .share-btn:disabled:active { transform: none; }
 
   /* ---------- 판정 카드 ---------- */
   .verdict-card { padding: 14px; }
@@ -557,6 +571,11 @@
           <div class="b-row"><span>− 부가세 <small id="bVatMode"></small></span><b id="bVat">—</b></div>
           <div class="b-row total"><span>= 예상 순이익</span><b id="bProfit">—</b></div>
         </div>
+
+        <div class="share-box" aria-label="공유하기">
+          <button type="button" class="share-btn primary" id="shareResultBtn" disabled><span aria-hidden="true">📤</span> 이 상품 결과 공유</button>
+          <button type="button" class="share-btn" id="shareAppBtn"><span aria-hidden="true">🔗</span> 앱 링크 공유</button>
+        </div>
       </section>
     </div>
   </main>
@@ -611,6 +630,9 @@
   var VERDICT_EMOJI = { good: '🟢', warn: '🟡', cut: '🔴' };
   var LS_HIST = 'margin_candidates_v1';
   var LS_DRAFT = 'margin_draft_v1';
+  var SHARE_URL = 'https://dkalxkqnf.github.io/apps/margin/';
+  var SHARE_TITLE = '위탁판매 마진 1초 판정기 — 도매가·판매가만 적으면 바로 확인';
+  var SHARE_APP_TEXT = '무료·설치 없음! 도매가·배송비·판매가만 넣으면 순이익·본전 가격·적자 커트를 바로 알려 드립니다.';
 
   function $(id) { return document.getElementById(id); }
 
@@ -628,7 +650,8 @@
     pack: $('fPack'), adRate: $('fAdRate'), vatRate: $('fVatRate'),
     taxSeg: $('taxSeg'), newBtn: $('newBtn'), moreBox: $('moreBox'), moreBadge: $('moreBadge'),
     hideCut: $('hideCut'), histCount: $('histCount'), csvBtn: $('csvBtn'), clearBtn: $('clearBtn'), histList: $('histList'),
-    minibar: $('minibar'), mbEmoji: $('mbEmoji'), mbText: $('mbText'), toast: $('toast')
+    minibar: $('minibar'), mbEmoji: $('mbEmoji'), mbText: $('mbText'), toast: $('toast'),
+    shareResultBtn: $('shareResultBtn'), shareAppBtn: $('shareAppBtn')
   };
 
   /* ================= 상태 ================= */
@@ -644,6 +667,7 @@
   var clearArmed = false;
   var clearTimer = null;
   var toastTimer = null;
+  var lastShareText = '';
 
   /* ================= 유틸 ================= */
   function esc(s) {
@@ -758,6 +782,8 @@
 
   function showError(issues) {
     var first = issues[0];
+    lastShareText = '';
+    els.shareResultBtn.disabled = true;
     setBanners(issues);
     els.verdictCard.dataset.state = 'error';
     els.vEmoji.textContent = '✋';
@@ -793,9 +819,13 @@
     els.vProfit.hidden = true;
     resetNums();
     els.breakdown.hidden = true;
+    lastShareText = '';
+    els.shareResultBtn.disabled = true;
   }
 
   function showResult(c) {
+    lastShareText = buildResultShareText(c);
+    els.shareResultBtn.disabled = false;
     setBanners(c.banners);
     els.verdictCard.dataset.state = c.verdict;
     els.vProfit.hidden = false;
@@ -1277,8 +1307,67 @@
     currentId = d.currentId || null;
   }
 
+  /* ================= 공유 ================= */
+  function buildResultShareText(c) {
+    var name = c.name || '이 상품';
+    var pct = c.price > 0 ? '(' + fmtPct(c.margin) + ')' : '';
+    return '[' + name + '/' + c.marketLabel + '] 도매 ' + fmtWon(c.supply) + ' → 판매 ' + fmtWon(c.price) +
+      ' = 예상 순이익 ' + signedWon(c.profit) + pct + ' · 판정: ' + VERDICT_LABEL[c.verdict] + '\n' + SHARE_URL;
+  }
+
+  function copyShareText(text, okMsg) {
+    var copied = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { copied = false; }
+    if (copied) { showToast(okMsg); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () {
+        showToast('복사가 안 됐어요. 주소창의 주소를 복사해 주세요');
+      });
+      return;
+    }
+    showToast('복사가 안 됐어요. 주소창의 주소를 복사해 주세요');
+  }
+
+  function shareResult() {
+    if (!lastShareText) { showToast('도매가·판매가를 먼저 적어 주세요'); return; }
+    var text = lastShareText;
+    if (navigator.share) {
+      navigator.share({ title: SHARE_TITLE, text: text }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyShareText(text, '결과 복사 완료! 카톡에 붙여 넣으세요');
+      });
+      return;
+    }
+    copyShareText(text, '결과 복사 완료! 카톡에 붙여 넣으세요');
+  }
+
+  function shareApp() {
+    var text = SHARE_APP_TEXT + '\n' + SHARE_URL;
+    if (navigator.share) {
+      navigator.share({ title: SHARE_TITLE, text: SHARE_APP_TEXT, url: SHARE_URL }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyShareText(text, '링크 복사 완료! 카톡에 붙여 넣으세요');
+      });
+      return;
+    }
+    copyShareText(text, '링크 복사 완료! 카톡에 붙여 넣으세요');
+  }
+
   /* ================= 이벤트 ================= */
   function bindEvents() {
+    els.shareResultBtn.addEventListener('click', shareResult);
+    els.shareAppBtn.addEventListener('click', shareApp);
     els.markets.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('button.mkt') : null;
       if (!btn) return;
