@@ -1616,6 +1616,212 @@
     color: var(--quiet);
     text-wrap: pretty;
   }
+  /* 5년 뒤 선물 — 받을 연도·쓴 날 입력 */
+  .gift-toprow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+  }
+  .gift-composer-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--key-deep);
+    white-space: nowrap;
+  }
+  .gift-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .gift-metafield {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 42px;
+    padding: 0 8px 0 10px;
+    border-radius: 14px;
+    background: var(--fill);
+    border: 1.5px solid transparent;
+    cursor: text;
+  }
+  .gift-metafield.year {
+    background: var(--accent-soft);
+    border-color: var(--card-border);
+    padding-right: 6px;
+  }
+  .gift-metafield:focus-within {
+    border-color: var(--key);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .gift-metaname {
+    flex: none;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .gift-yearinput {
+    appearance: textfield;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    width: 5.4ch;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--key-deep);
+    font: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    outline: none;
+  }
+  .gift-yearinput::-webkit-outer-spin-button,
+  .gift-yearinput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gift-yearinput::placeholder { color: var(--faint); font-weight: 700; }
+  .gift-yearunit {
+    flex: none;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--key-deep);
+  }
+  .gift-dateinput {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 132px;
+    min-height: 36px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    outline: none;
+    cursor: pointer;
+  }
+  .gift-addrow { justify-content: flex-end; }
+  .gift-preview {
+    margin-right: auto;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--key-deep);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gift-preview.none { color: var(--quiet); }
+
+  /* 5년 뒤 선물 — 스크롤 갤러리 */
+  .gift-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 2px;
+  }
+  @media (min-width: 640px) {
+    .gift-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      align-content: start;
+      max-height: min(66vh, 600px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px 6px 4px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--faint) transparent;
+    }
+  }
+  .gift-gallery::-webkit-scrollbar { width: 8px; }
+  .gift-gallery::-webkit-scrollbar-thumb {
+    background: rgba(120, 90, 60, 0.22);
+    border-radius: 999px;
+  }
+  .gift-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .gift-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px 10px 14px;
+    background: linear-gradient(120deg, var(--accent-soft) 0%, rgba(255, 255, 255, 0) 80%);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .gift-card-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .gift-card-badge.plain {
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .gift-card-date {
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gift-card-text {
+    flex: 1;
+    margin: 0;
+    padding: 12px 14px 10px;
+    font-size: 15px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+  .gift-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 0 12px 12px;
+  }
+  .gift-editrow {
+    padding: 12px 14px 14px;
+    gap: 8px;
+  }
+  .gift-editmeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .gift-editrow .entry-textarea { min-height: 110px; }
+  .gift-editbtns { justify-content: flex-end; }
 
   /* ---------- 현재를 누리는 날 ---------- */
   .enjoy-datebar {
@@ -2396,16 +2602,30 @@
 
     <div class="card">
       <form class="entry-form" id="giftForm">
-        <label class="fg-label" for="giftInput">오늘 남기는 선물 · <span id="giftDateLabel">2026년 12월 31일</span></label>
+        <div class="gift-toprow">
+          <label class="gift-composer-label" for="giftInput">🎁 오늘 남기는 선물</label>
+          <div class="gift-meta">
+            <label class="gift-metafield year" for="giftYear">
+              <span class="gift-metaname">받을 해</span>
+              <input class="gift-yearinput" id="giftYear" type="number" inputmode="numeric" min="2026" max="2100" step="1" value="2031" aria-label="받을 연도" autocomplete="off">
+              <span class="gift-yearunit">년</span>
+            </label>
+            <label class="gift-metafield date" for="giftDate">
+              <span class="gift-metaname">쓴 날</span>
+              <input class="gift-dateinput" id="giftDate" type="date" aria-label="쓴 날짜" autocomplete="off">
+            </label>
+          </div>
+        </div>
         <textarea class="entry-textarea" id="giftInput" rows="6" maxlength="1000" style="min-height:170px;font-size:16px;line-height:1.6;"
                   placeholder="예: 매일 아침 30분 걷기, 미뤄 둔 일을 끝낸 결정, 오늘부터 시작한 공부" autocomplete="off"></textarea>
-        <div class="fg-addactions">
+        <div class="fg-addactions gift-addrow">
+          <span class="gift-preview" id="giftPreview">🎁 2031년에게</span>
           <button class="fg-save" id="giftSave" type="submit" disabled>저장</button>
         </div>
       </form>
     </div>
 
-    <div class="final-list" id="giftList"></div>
+    <div class="gift-gallery" id="giftList" role="list" aria-label="남긴 선물 갤러리"></div>
     <div class="final-empty" id="giftEmpty" hidden>아직 남긴 선물이 없어요.<br>오늘의 내가 5년 뒤의 나에게 건넬 선물 하나를 적어 보세요.</div>
   </section>
 
@@ -4211,12 +4431,41 @@ document.getElementById('notesTitleForm').addEventListener('submit', (e) => {
 });
 
 /* =========================================================
-   6-4. 5년 뒤 선물 — 날짜별 기록 · 수정 · 삭제
+   6-4. 5년 뒤 선물 — 받을 연도·쓴 날짜 기록 · 갤러리 · 수정 · 삭제
+   · 저장 키: gift_<id>, { id, date:'YYYY-MM-DD', text, targetYear?(정수), createdAt, updatedAt? }
+   · 예전 기록(targetYear 없음)도 그대로 읽고 보여 줍니다.
    ========================================================= */
 const GIFT_PREFIX = 'gift_';
+const GIFT_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const GIFT_YEAR_MIN = 2026;
+const GIFT_YEAR_MAX = 2100;
 
 function giftNewId() {
   return 'gf' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function giftDefaultYear() { return new Date().getFullYear() + 5; }
+
+/** targetYear 가 쓸 수 있는 연도(정수)면 그 연도, 없거나 이상하면 0. */
+function giftYearOf(o) {
+  const raw = o && o.targetYear;
+  if (raw === '' || raw === null || raw === undefined) return 0;
+  const y = Number(raw);
+  return (Number.isInteger(y) && y >= GIFT_YEAR_MIN && y <= GIFT_YEAR_MAX) ? y : 0;
+}
+
+/** 입력칸의 연도: 빈칸이면 0, 잘못된 값이면 -1, 정상이면 연도. */
+function giftReadYearInput(inp) {
+  const raw = String((inp && inp.value) || '').trim();
+  if (!raw) return 0;
+  const y = Number(raw);
+  if (!Number.isInteger(y) || y < GIFT_YEAR_MIN || y > GIFT_YEAR_MAX) return -1;
+  return y;
+}
+
+function giftDateText(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+  return m ? (m[1] + '.' + m[2] + '.' + m[3]) : '';
 }
 
 function giftAll() {
@@ -4231,7 +4480,8 @@ function giftAll() {
     }
   }
   out.sort((a, b) => {
-    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    const da = String(a.date || ''), db = String(b.date || '');
+    if (da !== db) return da < db ? 1 : -1;
     return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
   });
   return out;
@@ -4240,23 +4490,79 @@ function giftAll() {
 function giftSave(o) { localStorage.setItem(GIFT_PREFIX + o.id, JSON.stringify(o)); }
 function giftRemove(id) { localStorage.removeItem(GIFT_PREFIX + id); }
 
-function giftBuildCard(o) {
-  const card = document.createElement('div');
-  card.className = 'entry-card';
+function giftBuildEditInputs(o) {
+  const ty = giftYearOf(o);
+  const meta = document.createElement('div');
+  meta.className = 'gift-editmeta';
 
-  const head = document.createElement('div');
-  head.className = 'entry-head';
-  const time = document.createElement('span');
-  time.className = 'entry-time';
-  time.textContent = grTimeLabel(o.createdAt) + (o.updatedAt ? ' · 수정됨' : '');
-  head.appendChild(time);
+  const yLabel = document.createElement('label');
+  yLabel.className = 'gift-metafield year';
+  const yName = document.createElement('span');
+  yName.className = 'gift-metaname';
+  yName.textContent = '받을 해';
+  const yInput = document.createElement('input');
+  yInput.className = 'gift-yearinput';
+  yInput.type = 'number';
+  yInput.inputMode = 'numeric';
+  yInput.min = String(GIFT_YEAR_MIN);
+  yInput.max = String(GIFT_YEAR_MAX);
+  yInput.step = '1';
+  yInput.value = ty ? String(ty) : '';
+  yInput.placeholder = String(giftDefaultYear());
+  yInput.setAttribute('aria-label', '받을 연도 수정');
+  yInput.autocomplete = 'off';
+  const yUnit = document.createElement('span');
+  yUnit.className = 'gift-yearunit';
+  yUnit.textContent = '년';
+  yLabel.appendChild(yName);
+  yLabel.appendChild(yInput);
+  yLabel.appendChild(yUnit);
+
+  const dLabel = document.createElement('label');
+  dLabel.className = 'gift-metafield date';
+  const dName = document.createElement('span');
+  dName.className = 'gift-metaname';
+  dName.textContent = '쓴 날';
+  const dInput = document.createElement('input');
+  dInput.className = 'gift-dateinput';
+  dInput.type = 'date';
+  dInput.value = GIFT_DAY_RE.test(String(o.date || '')) ? o.date : todayKey();
+  dInput.setAttribute('aria-label', '쓴 날짜 수정');
+  dInput.autocomplete = 'off';
+  dLabel.appendChild(dName);
+  dLabel.appendChild(dInput);
+
+  meta.appendChild(yLabel);
+  meta.appendChild(dLabel);
+  return { meta: meta, yInput: yInput, dInput: dInput };
+}
+
+function giftBuildCard(o) {
+  const card = document.createElement('article');
+  card.className = 'gift-card';
+  card.setAttribute('role', 'listitem');
+
+  const ty = giftYearOf(o);
+
+  const top = document.createElement('div');
+  top.className = 'gift-card-top';
+  const badge = document.createElement('span');
+  badge.className = 'gift-card-badge' + (ty ? '' : ' plain');
+  badge.textContent = ty ? ('🎁 ' + ty + '년에게') : '🎁 선물';
+  const date = document.createElement('span');
+  date.className = 'gift-card-date';
+  const dText = giftDateText(o.date);
+  date.textContent = (dText || '') + (o.updatedAt ? ' · 수정됨' : '');
+  if (dText) date.title = grDateLabel(o.date, false);
+  top.appendChild(badge);
+  top.appendChild(date);
 
   const text = document.createElement('p');
-  text.className = 'entry-text';
+  text.className = 'gift-card-text';
   text.textContent = o.text;
 
   const actions = document.createElement('div');
-  actions.className = 'entry-actions';
+  actions.className = 'gift-card-actions';
 
   const editBtn = document.createElement('button');
   editBtn.type = 'button';
@@ -4271,7 +4577,7 @@ function giftBuildCard(o) {
   actions.appendChild(editBtn);
   actions.appendChild(delBtn);
 
-  card.appendChild(head);
+  card.appendChild(top);
   card.appendChild(text);
   card.appendChild(actions);
 
@@ -4280,15 +4586,16 @@ function giftBuildCard(o) {
     text.hidden = true;
     actions.hidden = true;
     const row = document.createElement('div');
-    row.className = 'entry-editrow';
+    row.className = 'entry-editrow gift-editrow';
     const ta = document.createElement('textarea');
     ta.className = 'entry-textarea';
-    ta.rows = 6;
+    ta.rows = 5;
     ta.maxLength = 1000;
     ta.value = o.text;
     ta.setAttribute('aria-label', '5년 뒤 선물 수정');
+    const fields = giftBuildEditInputs(o);
     const btns = document.createElement('div');
-    btns.className = 'fg-addactions';
+    btns.className = 'fg-addactions gift-editbtns';
     const ok = document.createElement('button');
     ok.type = 'button';
     ok.className = 'fg-save small';
@@ -4300,6 +4607,7 @@ function giftBuildCard(o) {
     btns.appendChild(ok);
     btns.appendChild(no);
     row.appendChild(ta);
+    row.appendChild(fields.meta);
     row.appendChild(btns);
     card.appendChild(row);
     ta.focus();
@@ -4307,7 +4615,15 @@ function giftBuildCard(o) {
     ok.addEventListener('click', () => {
       const v = ta.value.trim();
       if (!v) { ta.focus(); return; }
+      const year = giftReadYearInput(fields.yInput);
+      if (year === -1) {
+        fields.yInput.focus();
+        showToast('받을 연도를 ' + GIFT_YEAR_MIN + '~' + GIFT_YEAR_MAX + ' 사이 숫자로 적어 주세요');
+        return;
+      }
       o.text = v;
+      if (GIFT_DAY_RE.test(String(fields.dInput.value || ''))) o.date = fields.dInput.value;
+      if (year) o.targetYear = year; else delete o.targetYear;
       o.updatedAt = new Date().toISOString();
       giftSave(o);
       renderGifts();
@@ -4344,43 +4660,67 @@ function syncGiftSave() {
   if (ta && btn) btn.disabled = !ta.value.trim();
 }
 
+function updateGiftPreview() {
+  const yInp = document.getElementById('giftYear');
+  const prev = document.getElementById('giftPreview');
+  if (!yInp || !prev) return;
+  const raw = String(yInp.value || '').trim();
+  const y = giftReadYearInput(yInp);
+  if (y > 0) {
+    prev.textContent = '🎁 ' + y + '년에게';
+    prev.classList.remove('none');
+  } else if (!raw) {
+    prev.textContent = '🎁 연도 없이 저장';
+    prev.classList.add('none');
+  } else {
+    prev.textContent = '연도는 ' + GIFT_YEAR_MIN + '~' + GIFT_YEAR_MAX + ' 사이로';
+    prev.classList.add('none');
+  }
+}
+
 function renderGifts() {
   const list = document.getElementById('giftList');
   if (!list) return;
   const entries = giftAll();
   document.getElementById('giftCount').textContent = entries.length + '개';
   document.getElementById('giftEmpty').hidden = entries.length > 0;
-  const dl = document.getElementById('giftDateLabel');
-  if (dl) dl.textContent = grDateLabel(todayKey(), false);
+  list.hidden = entries.length === 0;
   list.innerHTML = '';
-  let curDate = null;
-  let dayBox = null;
-  entries.forEach((o) => {
-    if (o.date !== curDate) {
-      curDate = o.date;
-      dayBox = document.createElement('div');
-      dayBox.className = 'gratitude-day';
-      const h = document.createElement('p');
-      h.className = 'gratitude-day-title';
-      h.textContent = grDateLabel(o.date, true);
-      dayBox.appendChild(h);
-      list.appendChild(dayBox);
-    }
-    dayBox.appendChild(giftBuildCard(o));
-  });
+  entries.forEach((o) => list.appendChild(giftBuildCard(o)));
   syncGiftSave();
+  updateGiftPreview();
 }
 
+(function initGiftComposer() {
+  const yInp = document.getElementById('giftYear');
+  const dInp = document.getElementById('giftDate');
+  if (yInp) yInp.value = String(giftDefaultYear());
+  if (dInp) dInp.value = todayKey();
+  updateGiftPreview();
+})();
+
+document.getElementById('giftYear').addEventListener('input', updateGiftPreview);
 document.getElementById('giftInput').addEventListener('input', syncGiftSave);
 document.getElementById('giftForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const ta = document.getElementById('giftInput');
+  const yInp = document.getElementById('giftYear');
+  const dInp = document.getElementById('giftDate');
   const text = ta.value.trim();
   if (!text) { ta.focus(); return; }
-  giftSave({ id: giftNewId(), date: todayKey(), text, createdAt: new Date().toISOString() });
+  const year = giftReadYearInput(yInp);
+  if (year === -1) {
+    yInp.focus();
+    showToast('받을 연도를 ' + GIFT_YEAR_MIN + '~' + GIFT_YEAR_MAX + ' 사이 숫자로 적어 주세요');
+    return;
+  }
+  const date = GIFT_DAY_RE.test(String(dInp.value || '')) ? dInp.value : todayKey();
+  const o = { id: giftNewId(), date: date, text: text, createdAt: new Date().toISOString() };
+  if (year) o.targetYear = year;
+  giftSave(o);
   ta.value = '';
   renderGifts();
-  showToast('5년 뒤의 나에게 선물을 남겼어요 🎁');
+  showToast(year ? year + '년의 나에게 선물을 남겼어요 🎁' : '5년 뒤의 나에게 선물을 남겼어요 🎁');
 });
 
 /* =========================================================
@@ -4922,13 +5262,18 @@ function backupData() {
     updatedAt: o.updatedAt || ''
   }));
   data.notesTitle = noteTitle();
-  data.gifts = giftAll().map(o => ({
-    id: String(o.id),
-    date: String(o.date || ''),
-    text: String(o.text),
-    createdAt: o.createdAt || '',
-    updatedAt: o.updatedAt || ''
-  }));
+  data.gifts = giftAll().map(o => {
+    const item = {
+      id: String(o.id),
+      date: String(o.date || ''),
+      text: String(o.text),
+      createdAt: o.createdAt || '',
+      updatedAt: o.updatedAt || ''
+    };
+    const ty = giftYearOf(o);
+    if (ty) item.targetYear = ty;
+    return item;
+  });
   const enjoyDays = {};
   if (enjoyDirty) enjoyFlush();
   for (let i = 0; i < localStorage.length; i++) {
@@ -5095,13 +5440,19 @@ function backupSanitize(data) {
       if (!o || typeof o !== 'object') return;
       const text = typeof o.text === 'string' ? o.text.trim() : '';
       if (!text) return;
-      out.gifts.push({
+      const giftItem = {
         id: String(o.id || ('gfb' + Date.now() + i)),
         date: BACKUP_DAY_RE.test(String(o.date || '')) ? String(o.date) : todayKey(),
         text: text.slice(0, 1000),
         createdAt: String(o.createdAt || new Date().toISOString()),
         updatedAt: String(o.updatedAt || '')
-      });
+      };
+      const tyNum = Number(o.targetYear);
+      if (o.targetYear !== '' && o.targetYear !== null && o.targetYear !== undefined &&
+          Number.isInteger(tyNum) && tyNum >= GIFT_YEAR_MIN && tyNum <= GIFT_YEAR_MAX) {
+        giftItem.targetYear = tyNum;
+      }
+      out.gifts.push(giftItem);
     });
   }
   // 현재를 누리는 날 — 날짜별 다섯 가지 체크·기록 (예전 배열 형식과 새 객체 형식 모두 받습니다)
@@ -5947,7 +6298,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v21-20261231') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v22-20261231') caches.delete(k);
     });
   }).catch(function () {});
 }
