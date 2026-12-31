@@ -111,26 +111,28 @@
     flex-direction: column;
     gap: 10px;
   }
+  /* 탭 6개: 좁은 화면에서는 3개씩 두 줄로 가지런히, 넓은 화면에서는 한 줄로 */
   .tabs {
-    display: flex;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
     padding: 5px;
     background: var(--fill);
-    border-radius: 999px;
+    border-radius: 22px;
   }
   .tab {
     appearance: none;
-    flex: 1;
     min-width: 0;
     border: 0;
-    border-radius: 999px;
-    min-height: 46px;
-    padding: 0 6px;
+    border-radius: 16px;
+    min-height: 44px;
+    padding: 0 4px;
     background: transparent;
     color: var(--quiet);
     font: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
+    letter-spacing: -0.03em;
     cursor: pointer;
     white-space: nowrap;
     overflow: hidden;
@@ -1577,6 +1579,129 @@
     to { opacity: 1; transform: none; }
   }
 
+  /* ---------- 5년 뒤 선물 ---------- */
+  .gift-hero {
+    background: linear-gradient(135deg, var(--accent-soft) 0%, #FFFFFF 60%, var(--accent-soft) 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    padding: 20px 18px 18px;
+    text-align: center;
+  }
+  .gift-hero-label {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--key-deep);
+  }
+  .gift-prompt {
+    margin: 0;
+    font-size: clamp(19px, 5.2vw, 24px);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .gift-promise {
+    margin: 10px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--quiet);
+    text-wrap: pretty;
+  }
+
+  /* ---------- 현재를 누리는 날 ---------- */
+  .enjoy-title {
+    font-size: clamp(22px, 6vw, 27px);
+    letter-spacing: -0.01em;
+  }
+  .enjoy-sub {
+    margin: -2px 2px 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--key-deep);
+    text-wrap: pretty;
+  }
+  .enjoy-card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .enjoy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .enjoy-row {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    padding: 12px 8px;
+    font: inherit;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 120ms ease-out, transform 120ms ease-out;
+  }
+  .enjoy-row:active { transform: scale(0.99); background: var(--fill); }
+  .enjoy-row:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .enjoy-row .chk { width: 28px; height: 28px; border-radius: 10px; }
+  .enjoy-row .row-text { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
+  .enjoy-row.done .chk { background: var(--key); border-color: var(--key); }
+  .enjoy-row.done .row-text { color: var(--quiet); text-decoration: line-through; }
+  .enjoy-note {
+    margin: 10px 2px 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .letter-card {
+    background: linear-gradient(160deg, #FFF6EC 0%, #FFFFFF 52%, var(--accent-soft) 100%);
+    border: 2px solid var(--key);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    padding: 20px 18px;
+  }
+  .letter-label {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--key-deep);
+  }
+  .letter-body p {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.75;
+    color: var(--text);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .letter-body p:last-child { margin-bottom: 0; }
+  .letter-body .letter-quote {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-left: 4px solid var(--key);
+    border-radius: 0 14px 14px 0;
+    background: #FFFFFF;
+    font-weight: 800;
+    color: var(--key-deep);
+  }
+
   /* ---------- PC·태블릿 넓은 화면 ---------- */
   .views { min-width: 0; }
   @media (min-width: 900px) {
@@ -1595,7 +1720,20 @@
       flex-wrap: wrap;
       gap: 8px 20px;
     }
-    .tabs { flex: 1 1 480px; max-width: 520px; }
+    .tabs {
+      display: flex;
+      flex: 1 1 100%;
+      max-width: 780px;
+      border-radius: 999px;
+    }
+    .tab {
+      flex: 1;
+      border-radius: 999px;
+      min-height: 46px;
+      padding: 0 8px;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
 
     /* 히어로(오늘 탭)는 두 단 위에 전체 폭으로 */
     .hero {
@@ -1627,6 +1765,8 @@
       <button class="tab" type="button" id="tabGratitude" role="tab" aria-selected="false" aria-controls="viewGratitude">감사 일기</button>
       <button class="tab" type="button" id="tabNotes" role="tab" aria-selected="false" aria-controls="viewNotes">생각 조각</button>
       <button class="tab" type="button" id="tabFinal" role="tab" aria-selected="false" aria-controls="viewFinal">최종 목표</button>
+      <button class="tab" type="button" id="tabGift" role="tab" aria-selected="false" aria-controls="viewGift">5년 뒤 선물</button>
+      <button class="tab" type="button" id="tabEnjoy" role="tab" aria-selected="false" aria-controls="viewEnjoy">현재를 누리는 날</button>
     </div>
     <div class="palette-row">
       <span class="palette-label">색</span>
@@ -1886,6 +2026,60 @@
     </div>
 
     <button class="fg-addbtn" id="fgAddOpen" type="button">＋ 최종 목표 추가</button>
+  </section>
+
+  <!-- ===== 탭 5: 5년 뒤 선물 ===== -->
+  <section class="view" id="viewGift" role="tabpanel" aria-labelledby="tabGift" hidden>
+    <div class="final-head">
+      <h2 class="section-title">5년 뒤 선물</h2>
+      <span class="count-pill" id="giftCount">0개</span>
+    </div>
+
+    <div class="gift-hero">
+      <p class="gift-hero-label">🎁 5년 뒤의 나에게</p>
+      <h3 class="gift-prompt">오늘의 내가 5년 뒤의 나에게 어떤 선물을 남겼지?</h3>
+      <p class="gift-promise">오늘 남긴 습관·결정·행동 하나가 5년 뒤의 나에게 선물로 도착해요. 날짜별로 차곡차곡 적어 두세요.</p>
+    </div>
+
+    <div class="card">
+      <form class="entry-form" id="giftForm">
+        <label class="fg-label" for="giftInput">오늘 남기는 선물 · <span id="giftDateLabel">2026년 12월 31일</span></label>
+        <textarea class="entry-textarea" id="giftInput" rows="6" maxlength="1000" style="min-height:170px;font-size:16px;line-height:1.6;"
+                  placeholder="예: 매일 아침 30분 걷기, 미뤄 둔 일을 끝낸 결정, 오늘부터 시작한 공부" autocomplete="off"></textarea>
+        <div class="fg-addactions">
+          <button class="fg-save" id="giftSave" type="submit" disabled>저장</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="final-list" id="giftList"></div>
+    <div class="final-empty" id="giftEmpty" hidden>아직 남긴 선물이 없어요.<br>오늘의 내가 5년 뒤의 나에게 건넬 선물 하나를 적어 보세요.</div>
+  </section>
+
+  <!-- ===== 탭 6: 현재를 누리는 날 ===== -->
+  <section class="view" id="viewEnjoy" role="tabpanel" aria-labelledby="tabEnjoy" hidden>
+    <div class="final-head">
+      <h2 class="section-title enjoy-title">2026년 12월 31일</h2>
+      <span class="count-pill" id="enjoyCount">0 / 5</span>
+    </div>
+    <p class="enjoy-sub">오늘은 미래를 준비하면서도 현재를 누리는 날</p>
+
+    <div class="card">
+      <h3 class="enjoy-card-title">오늘 꼭 기억했으면 하는 다섯 가지.</h3>
+      <div class="enjoy-list" id="enjoyList" role="group" aria-label="오늘 꼭 기억했으면 하는 다섯 가지"></div>
+    </div>
+
+    <div class="letter-card" aria-label="5년 뒤의 나에게 보내는 편지">
+      <p class="letter-label">💌 5년 뒤의 나에게</p>
+      <div class="letter-body">
+        <p>마지막으로 한 가지 더 이야기할게.</p>
+        <p>나는 네가 5년 뒤에 돈 많은 사람이 되어 있기를 바라지만, 그것만큼이나 5년 뒤에 이런 말을 할 수 있었으면 좋겠어.</p>
+        <p class="letter-quote">"그때 돈을 벌겠다고 내 인생을 전부 미루지 않아서 다행이다. 열심히 살았고, 사랑도 했고, 좋은 곳도 많이 다녔고, 나 자신에게도 잘해줬다."</p>
+        <p>연봉 1억도 좋고, 자산 10억도 좋고, 경제적 자유도 좋아.</p>
+        <p>그런데 그곳에 도착했을 때 네 인생이 텅 비어 있지는 않았으면 좋겠어.</p>
+        <p>부자가 되는 과정 자체가 네 인생에서 가장 아름다운 시절 중 하나였으면 좋겠어. ❤️</p>
+      </div>
+    </div>
   </section>
   </div>
 
@@ -2186,12 +2380,14 @@ function showToast(msg) {
 const WIDE_QUERY = window.matchMedia('(min-width: 900px)');
 function isWide() { return WIDE_QUERY.matches; }
 
-const TAB_ORDER = ['today', 'gratitude', 'notes', 'final'];
+const TAB_ORDER = ['today', 'gratitude', 'notes', 'final', 'gift', 'enjoy'];
 const TAB_META = {
   today: { tab: 'tabToday', view: 'viewToday' },
   gratitude: { tab: 'tabGratitude', view: 'viewGratitude' },
   notes: { tab: 'tabNotes', view: 'viewNotes' },
-  final: { tab: 'tabFinal', view: 'viewFinal' }
+  final: { tab: 'tabFinal', view: 'viewFinal' },
+  gift: { tab: 'tabGift', view: 'viewGift' },
+  enjoy: { tab: 'tabEnjoy', view: 'viewEnjoy' }
 };
 let activeTab = 'today';
 
@@ -2216,6 +2412,8 @@ function showTab(name, opts) {
   if (name === 'final') renderFinal();
   if (name === 'gratitude') renderGratitude();
   if (name === 'notes') renderNotes();
+  if (name === 'gift') renderGifts();
+  if (name === 'enjoy') renderEnjoy();
   if (!opts || !opts.keepScroll) {
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -3617,6 +3815,250 @@ document.getElementById('notesTitleForm').addEventListener('submit', (e) => {
 });
 
 /* =========================================================
+   6-4. 5년 뒤 선물 — 날짜별 기록 · 수정 · 삭제
+   ========================================================= */
+const GIFT_PREFIX = 'gift_';
+
+function giftNewId() {
+  return 'gf' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function giftAll() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf(GIFT_PREFIX) === 0) {
+      try {
+        const o = JSON.parse(localStorage.getItem(k));
+        if (o && typeof o.text === 'string' && o.text.trim()) out.push(o);
+      } catch (e) {}
+    }
+  }
+  out.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  });
+  return out;
+}
+
+function giftSave(o) { localStorage.setItem(GIFT_PREFIX + o.id, JSON.stringify(o)); }
+function giftRemove(id) { localStorage.removeItem(GIFT_PREFIX + id); }
+
+function giftBuildCard(o) {
+  const card = document.createElement('div');
+  card.className = 'entry-card';
+
+  const head = document.createElement('div');
+  head.className = 'entry-head';
+  const time = document.createElement('span');
+  time.className = 'entry-time';
+  time.textContent = grTimeLabel(o.createdAt) + (o.updatedAt ? ' · 수정됨' : '');
+  head.appendChild(time);
+
+  const text = document.createElement('p');
+  text.className = 'entry-text';
+  text.textContent = o.text;
+
+  const actions = document.createElement('div');
+  actions.className = 'entry-actions';
+
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'fg-btn';
+  editBtn.textContent = '수정';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'fg-btn del';
+  delBtn.textContent = '삭제';
+
+  actions.appendChild(editBtn);
+  actions.appendChild(delBtn);
+
+  card.appendChild(head);
+  card.appendChild(text);
+  card.appendChild(actions);
+
+  editBtn.addEventListener('click', () => {
+    if (card.querySelector('.entry-editrow')) return;
+    text.hidden = true;
+    actions.hidden = true;
+    const row = document.createElement('div');
+    row.className = 'entry-editrow';
+    const ta = document.createElement('textarea');
+    ta.className = 'entry-textarea';
+    ta.rows = 6;
+    ta.maxLength = 1000;
+    ta.value = o.text;
+    ta.setAttribute('aria-label', '5년 뒤 선물 수정');
+    const btns = document.createElement('div');
+    btns.className = 'fg-addactions';
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'fg-save small';
+    ok.textContent = '저장';
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'fg-btn';
+    no.textContent = '취소';
+    btns.appendChild(ok);
+    btns.appendChild(no);
+    row.appendChild(ta);
+    row.appendChild(btns);
+    card.appendChild(row);
+    ta.focus();
+    no.addEventListener('click', () => { row.remove(); text.hidden = false; actions.hidden = false; });
+    ok.addEventListener('click', () => {
+      const v = ta.value.trim();
+      if (!v) { ta.focus(); return; }
+      o.text = v;
+      o.updatedAt = new Date().toISOString();
+      giftSave(o);
+      renderGifts();
+      showToast('5년 뒤 선물을 고쳤어요');
+    });
+  });
+
+  let armed = 0;
+  delBtn.addEventListener('click', () => {
+    if (delBtn.dataset.armed === '1') {
+      clearTimeout(armed);
+      giftRemove(o.id);
+      renderGifts();
+      showToast('5년 뒤 선물을 지웠어요');
+      return;
+    }
+    delBtn.dataset.armed = '1';
+    delBtn.classList.add('armed');
+    delBtn.textContent = '정말 삭제?';
+    armed = setTimeout(() => {
+      if (!delBtn.isConnected) return;
+      delBtn.dataset.armed = '0';
+      delBtn.classList.remove('armed');
+      delBtn.textContent = '삭제';
+    }, 6000);
+  });
+
+  return card;
+}
+
+function syncGiftSave() {
+  const ta = document.getElementById('giftInput');
+  const btn = document.getElementById('giftSave');
+  if (ta && btn) btn.disabled = !ta.value.trim();
+}
+
+function renderGifts() {
+  const list = document.getElementById('giftList');
+  if (!list) return;
+  const entries = giftAll();
+  document.getElementById('giftCount').textContent = entries.length + '개';
+  document.getElementById('giftEmpty').hidden = entries.length > 0;
+  const dl = document.getElementById('giftDateLabel');
+  if (dl) dl.textContent = grDateLabel(todayKey(), false);
+  list.innerHTML = '';
+  let curDate = null;
+  let dayBox = null;
+  entries.forEach((o) => {
+    if (o.date !== curDate) {
+      curDate = o.date;
+      dayBox = document.createElement('div');
+      dayBox.className = 'gratitude-day';
+      const h = document.createElement('p');
+      h.className = 'gratitude-day-title';
+      h.textContent = grDateLabel(o.date, true);
+      dayBox.appendChild(h);
+      list.appendChild(dayBox);
+    }
+    dayBox.appendChild(giftBuildCard(o));
+  });
+  syncGiftSave();
+}
+
+document.getElementById('giftInput').addEventListener('input', syncGiftSave);
+document.getElementById('giftForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ta = document.getElementById('giftInput');
+  const text = ta.value.trim();
+  if (!text) { ta.focus(); return; }
+  giftSave({ id: giftNewId(), date: todayKey(), text, createdAt: new Date().toISOString() });
+  ta.value = '';
+  renderGifts();
+  showToast('5년 뒤의 나에게 선물을 남겼어요 🎁');
+});
+
+/* =========================================================
+   6-5. 현재를 누리는 날 — 오늘의 다섯 가지 체크
+   ========================================================= */
+const ENJOY_PREFIX = 'enjoy_';
+const ENJOY_ITEMS = [
+  '돈을 벌기 위한 행동 하나 하기.',
+  '나를 기분 좋게 하는 일 하나 하기.',
+  '소중한 사람에게 안부 한 번 전하기.',
+  '남과 비교하지 않고 내 속도로 움직이기.',
+  '오늘 하루를 아깝게 보내지 않았다고 느끼기.'
+];
+
+function enjoyLoad(day) {
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(ENJOY_PREFIX + day);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p)) saved = p;
+    }
+  } catch (e) {}
+  const out = [];
+  for (let i = 0; i < ENJOY_ITEMS.length; i++) out.push(!!(saved && saved[i]));
+  return out;
+}
+
+function enjoyStore(day, arr) {
+  localStorage.setItem(ENJOY_PREFIX + day, JSON.stringify(arr));
+}
+
+function enjoyToggle(idx) {
+  const day = todayKey();
+  const arr = enjoyLoad(day);
+  arr[idx] = !arr[idx];
+  enjoyStore(day, arr);
+  renderEnjoy();
+  if (arr.every(Boolean)) showToast('오늘을 온전히 누렸어요 ❤️');
+}
+
+function renderEnjoy() {
+  const list = document.getElementById('enjoyList');
+  if (!list) return;
+  const day = todayKey();
+  const arr = enjoyLoad(day);
+  const n = arr.filter(Boolean).length;
+  const cnt = document.getElementById('enjoyCount');
+  if (cnt) cnt.textContent = n + ' / ' + ENJOY_ITEMS.length;
+  list.innerHTML = '';
+  ENJOY_ITEMS.forEach((text, i) => {
+    const on = !!arr[i];
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'enjoy-row' + (on ? ' done' : '');
+    row.setAttribute('role', 'checkbox');
+    row.setAttribute('aria-checked', String(on));
+
+    const chk = document.createElement('span');
+    chk.className = 'chk';
+    if (on) chk.innerHTML = '<svg class="glyph" viewBox="0 0 24 24" style="width:16px;height:16px"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    const txt = document.createElement('span');
+    txt.className = 'row-text';
+    txt.textContent = text;
+
+    row.appendChild(chk);
+    row.appendChild(txt);
+    row.addEventListener('click', () => enjoyToggle(i));
+    list.appendChild(row);
+  });
+}
+
+/* =========================================================
    7. 카톡·친구에게 공유
    ========================================================= */
 const SHARE_URL = 'https://dkalxkqnf.github.io/apps/todo/';
@@ -3756,6 +4198,23 @@ function backupData() {
     updatedAt: o.updatedAt || ''
   }));
   data.notesTitle = noteTitle();
+  data.gifts = giftAll().map(o => ({
+    id: String(o.id),
+    date: String(o.date || ''),
+    text: String(o.text),
+    createdAt: o.createdAt || '',
+    updatedAt: o.updatedAt || ''
+  }));
+  const enjoyDays = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k.indexOf(ENJOY_PREFIX) !== 0) continue;
+    const day = k.slice(ENJOY_PREFIX.length);
+    if (!BACKUP_DAY_RE.test(day)) continue;
+    const arr = enjoyLoad(day);
+    if (arr.some(Boolean)) enjoyDays[day] = arr;
+  }
+  data.enjoyDays = enjoyDays;
   data.theme = { accent: currentAccent().id, bg: currentBg().id };
   return data;
 }
@@ -3817,7 +4276,7 @@ function backupParse(code) {
 
 /** 백업 내용을 검증하고 쓸 수 있는 값만 골라 다듬습니다. */
 function backupSanitize(data) {
-  const out = { goalText: '', motto: '', dayScores: {}, restDays: [], finalGoals: [], todos: [], gratitude: [], notes: [], notesTitle: '', theme: null, defaultStates: null };
+  const out = { goalText: '', motto: '', dayScores: {}, restDays: [], finalGoals: [], todos: [], gratitude: [], notes: [], notesTitle: '', gifts: [], enjoyDays: {}, theme: null, defaultStates: null };
   out.goalText = typeof data.goalText === 'string' ? data.goalText.trim() : '';
   out.motto = typeof data.motto === 'string' ? data.motto.replace(/\r/g, '').trim().slice(0, 80) : '';
   out.notesTitle = typeof data.notesTitle === 'string' ? data.notesTitle.trim().slice(0, 40) : '';
@@ -3905,6 +4364,32 @@ function backupSanitize(data) {
       });
     });
   }
+  // 5년 뒤 선물
+  if (Array.isArray(data.gifts)) {
+    data.gifts.forEach((o, i) => {
+      if (!o || typeof o !== 'object') return;
+      const text = typeof o.text === 'string' ? o.text.trim() : '';
+      if (!text) return;
+      out.gifts.push({
+        id: String(o.id || ('gfb' + Date.now() + i)),
+        date: BACKUP_DAY_RE.test(String(o.date || '')) ? String(o.date) : todayKey(),
+        text: text.slice(0, 1000),
+        createdAt: String(o.createdAt || new Date().toISOString()),
+        updatedAt: String(o.updatedAt || '')
+      });
+    });
+  }
+  // 현재를 누리는 날 — 날짜별 다섯 가지 체크
+  if (data.enjoyDays && typeof data.enjoyDays === 'object' && !Array.isArray(data.enjoyDays)) {
+    Object.keys(data.enjoyDays).forEach(day => {
+      if (!BACKUP_DAY_RE.test(day)) return;
+      const v = data.enjoyDays[day];
+      if (!Array.isArray(v)) return;
+      const arr = [];
+      for (let i = 0; i < ENJOY_ITEMS.length; i++) arr.push(!!v[i]);
+      if (arr.some(Boolean)) out.enjoyDays[day] = arr;
+    });
+  }
   // 기본 예시 할 일 3개(d_1~d_3)의 체크·순위·삭제 상태 (자동 동기화에서만 씁니다)
   if (data.defaultStates && typeof data.defaultStates === 'object' && !Array.isArray(data.defaultStates)) {
     out.defaultStates = {};
@@ -3926,6 +4411,7 @@ function backupSanitize(data) {
 function backupSummary(s) {
   return '할 일 ' + s.todos.length + '개 · 최종 목표 ' + s.finalGoals.length + '개 · 날짜 점수 ' +
     Object.keys(s.dayScores).length + '일 · 감사 일기 ' + s.gratitude.length + '개 · 생각 조각 ' + s.notes.length + '개' +
+    ' · 5년 뒤 선물 ' + ((s.gifts && s.gifts.length) || 0) + '개' +
     ' · 나의 다짐 ' + (s.motto ? '있음' : '없음');
 }
 
@@ -3937,7 +4423,8 @@ function backupApply(s) {
     if (!k) continue;
     if (k.indexOf('u_') === 0 || k.indexOf('fg_') === 0 || k.indexOf('fgs_') === 0 ||
         k.indexOf('gr_') === 0 || k.indexOf('note_') === 0 || k.indexOf('score_') === 0 ||
-        k.indexOf('rest_') === 0 || k === 'goal_text' || k === 'jimoktu_motto' || k === 'fg_order' ||
+        k.indexOf('rest_') === 0 || k.indexOf('gift_') === 0 || k.indexOf('enjoy_') === 0 ||
+        k === 'goal_text' || k === 'jimoktu_motto' || k === 'fg_order' ||
         k === 'notes_title' || k === 'theme_id' || k === 'bg_id') {
       removeKeys.push(k);
     }
@@ -3963,6 +4450,8 @@ function backupApply(s) {
   s.gratitude.forEach(o => localStorage.setItem('gr_' + o.id, JSON.stringify(o)));
   s.notes.forEach(o => localStorage.setItem('note_' + o.id, JSON.stringify(o)));
   if (s.notesTitle) localStorage.setItem('notes_title', s.notesTitle);
+  (s.gifts || []).forEach(o => localStorage.setItem('gift_' + o.id, JSON.stringify(o)));
+  Object.keys(s.enjoyDays || {}).forEach(day => localStorage.setItem(ENJOY_PREFIX + day, JSON.stringify(s.enjoyDays[day])));
   if (s.theme) {
     localStorage.setItem('theme_id', accentById(s.theme.accent).id);
     localStorage.setItem('bg_id', bgById(s.theme.bg).id);
@@ -3978,6 +4467,8 @@ function backupApply(s) {
   renderGratitude();
   renderNoteTitle();
   renderNotes();
+  renderGifts();
+  renderEnjoy();
   renderFinal();
   showTab(activeTab, { keepScroll: true });
 }
@@ -4233,7 +4724,8 @@ function syncIsAppKey(k) {
   if (k === 'goal_text' || k === 'jimoktu_motto' || k === 'fg_order' || k === 'notes_title' || k === 'theme_id' || k === 'bg_id') return true;
   return k.indexOf('u_') === 0 || k.indexOf('fg_') === 0 || k.indexOf('fgs_') === 0 ||
          k.indexOf('gr_') === 0 || k.indexOf('note_') === 0 || k.indexOf('score_') === 0 ||
-         k.indexOf('rest_') === 0 || k.indexOf('t_') === 0;
+         k.indexOf('rest_') === 0 || k.indexOf('t_') === 0 ||
+         k.indexOf('gift_') === 0 || k.indexOf('enjoy_') === 0;
 }
 
 function syncOnLocalTouched(k) {
@@ -4278,6 +4770,7 @@ function syncHasContent(s) {
   return !!(s.goalText || s.motto || s.notesTitle ||
     (s.todos && s.todos.length) || (s.finalGoals && s.finalGoals.length) ||
     (s.gratitude && s.gratitude.length) || (s.notes && s.notes.length) ||
+    (s.gifts && s.gifts.length) || (s.enjoyDays && Object.keys(s.enjoyDays).length) ||
     (s.dayScores && Object.keys(s.dayScores).length) || (s.restDays && s.restDays.length));
 }
 
@@ -4676,6 +5169,8 @@ function initSync() {
       renderGratitude();
       renderNoteTitle();
       renderNotes();
+      renderGifts();
+      renderEnjoy();
       renderFinal();
       showTab(activeTab, { keepScroll: true });
     }, 250);
@@ -4701,6 +5196,8 @@ renderRest();
 renderGratitude();
 renderNoteTitle();
 renderNotes();
+renderGifts();
+renderEnjoy();
 syncLayout();
 initSync();
 
@@ -4723,7 +5220,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v18-20261220') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v19-20261231') caches.delete(k);
     });
   }).catch(function () {});
 }
