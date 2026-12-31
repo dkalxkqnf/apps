@@ -1276,6 +1276,7 @@
   }
 
   /* ---------- 기기 옮기기 · 백업 ---------- */
+  .backup-foot[hidden], .sync-foot[hidden] { display: none; }
   .backup-foot {
     margin-top: 14px;
     background: var(--card);
@@ -1829,44 +1830,154 @@
   }
   .enjoy-memo::placeholder { color: var(--faint); }
   .enjoy-memo:focus { border-color: var(--key); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .enjoy-history {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 0 2px;
+  /* 월간 달력 */
+  .enjoy-cal-card {
+    padding: 14px 12px 12px;
   }
-  .enjoy-history[hidden] { display: none; }
-  .enjoy-history-label {
-    margin: 0 2px;
-    font-size: 12.5px;
+  .enjoy-cal-inner {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .enjoy-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .enjoy-cal-nav {
+    appearance: none;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--key-deep);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .enjoy-cal-nav:active { transform: scale(0.94); background: var(--accent-soft); }
+  .enjoy-cal-nav:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .enjoy-cal-title {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .enjoy-cal-week,
+  .enjoy-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .enjoy-cal-week { margin-bottom: 4px; }
+  .enjoy-cal-week span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--quiet);
   }
-  .enjoy-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .enjoy-chip {
+  .enjoy-cal-week .sun { color: #E85D5D; }
+  .enjoy-cal-week .sat { color: #2563EB; }
+  .enjoy-cal-cell {
     appearance: none;
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
-    background: var(--card);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 38px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
     color: var(--text);
     font: inherit;
-    font-size: 12.5px;
+    font-size: 15px;
     font-weight: 700;
-    min-height: 34px;
-    padding: 0 12px;
     cursor: pointer;
-    transition: transform 120ms ease-out, border-color 120ms ease-out;
+    transition: transform 110ms ease-out, background 110ms ease-out;
+    -webkit-tap-highlight-color: transparent;
   }
-  .enjoy-chip:active { transform: scale(0.96); border-color: var(--key); }
-  .enjoy-chip:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .enjoy-cal-cell:active { transform: scale(0.93); }
+  .enjoy-cal-cell:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .enjoy-cal-cell.blank { visibility: hidden; pointer-events: none; }
+  .enjoy-cal-cell.has-data {
+    background: var(--key);
+    color: var(--on-key);
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+  }
+  .enjoy-cal-cell.today::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--key);
+  }
+  .enjoy-cal-cell.has-data.today::after { background: var(--on-key); }
+  .enjoy-cal-cell.selected {
+    box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--key);
+  }
+  .enjoy-cal-cell.has-data.selected {
+    box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--key-deep), 0 3px 8px rgba(0, 0, 0, 0.10);
+  }
+  .enjoy-cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .enjoy-cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .enjoy-cal-legend i { flex: none; display: inline-block; }
+  .enjoy-cal-legend .lg-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 5px;
+    background: var(--key);
+  }
+  .enjoy-cal-legend .lg-ring {
+    width: 14px;
+    height: 14px;
+    border-radius: 5px;
+    border: 2px solid var(--key);
+    background: var(--card);
+  }
+  .enjoy-cal-legend .lg-today {
+    width: 5px;
+    height: 5px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: var(--key-ink);
+  }
   .enjoy-card.slide-next { animation: enjoySlideNext 220ms ease-out; }
   .enjoy-card.slide-prev { animation: enjoySlidePrev 220ms ease-out; }
-  .enjoy-headrow.slide-next, .enjoy-datelabel.slide-next { animation: enjoySlideNext 220ms ease-out; }
-  .enjoy-headrow.slide-prev, .enjoy-datelabel.slide-prev { animation: enjoySlidePrev 220ms ease-out; }
+  .enjoy-headrow.slide-next, .enjoy-datelabel.slide-next, .enjoy-cal-title.slide-next { animation: enjoySlideNext 220ms ease-out; }
+  .enjoy-headrow.slide-prev, .enjoy-datelabel.slide-prev, .enjoy-cal-title.slide-prev { animation: enjoySlidePrev 220ms ease-out; }
   @keyframes enjoySlideNext {
     from { opacity: 0.25; transform: translateX(22px); }
     to { opacity: 1; transform: translateX(0); }
@@ -1878,7 +1989,8 @@
   @media (prefers-reduced-motion: reduce) {
     .enjoy-card.slide-next, .enjoy-card.slide-prev,
     .enjoy-headrow.slide-next, .enjoy-headrow.slide-prev,
-    .enjoy-datelabel.slide-next, .enjoy-datelabel.slide-prev { animation: none; }
+    .enjoy-datelabel.slide-next, .enjoy-datelabel.slide-prev,
+    .enjoy-cal-title.slide-next, .enjoy-cal-title.slide-prev { animation: none; }
   }
   .letter-card {
     background: linear-gradient(160deg, #FFF6EC 0%, #FFFFFF 52%, var(--accent-soft) 100%);
@@ -1913,6 +2025,35 @@
     font-weight: 800;
     color: var(--key-deep);
   }
+  .letter-toggle { display: block; }
+  .letter-toggle summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+    color: var(--key-deep);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .letter-toggle summary::-webkit-details-marker { display: none; }
+  .letter-toggle summary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .letter-toggle summary::after {
+    content: '▾';
+    font-size: 12px;
+    transition: transform 150ms ease-out;
+  }
+  .letter-toggle[open] summary::after { transform: rotate(180deg); }
+  .letter-toggle .letter-card { margin-top: 10px; }
 
   /* ---------- PC·태블릿 넓은 화면 ---------- */
   .views { min-width: 0; }
@@ -2297,22 +2438,39 @@
       <textarea class="enjoy-memo" id="enjoyMemo" rows="3" maxlength="1000" placeholder="그 밖에 오늘 하루를 자유롭게 남겨 보세요" autocomplete="off"></textarea>
     </div>
 
-    <div class="enjoy-history" id="enjoyHistory" hidden>
-      <p class="enjoy-history-label">기록된 날</p>
-      <div class="enjoy-chips" id="enjoyChips"></div>
-    </div>
-
-    <div class="letter-card" aria-label="5년 뒤의 나에게 보내는 편지">
-      <p class="letter-label">💌 5년 뒤의 나에게</p>
-      <div class="letter-body">
-        <p>마지막으로 한 가지 더 이야기할게.</p>
-        <p>나는 네가 5년 뒤에 돈 많은 사람이 되어 있기를 바라지만, 그것만큼이나 5년 뒤에 이런 말을 할 수 있었으면 좋겠어.</p>
-        <p class="letter-quote">"그때 돈을 벌겠다고 내 인생을 전부 미루지 않아서 다행이다. 열심히 살았고, 사랑도 했고, 좋은 곳도 많이 다녔고, 나 자신에게도 잘해줬다."</p>
-        <p>연봉 1억도 좋고, 자산 10억도 좋고, 경제적 자유도 좋아.</p>
-        <p>그런데 그곳에 도착했을 때 네 인생이 텅 비어 있지는 않았으면 좋겠어.</p>
-        <p>부자가 되는 과정 자체가 네 인생에서 가장 아름다운 시절 중 하나였으면 좋겠어. ❤️</p>
+    <div class="card enjoy-cal-card" id="enjoyCalCard" aria-label="월간 달력">
+      <div class="enjoy-cal-inner">
+        <div class="enjoy-cal-head">
+          <button class="enjoy-cal-nav" id="enjoyCalPrev" type="button" aria-label="이전 달">◀</button>
+          <h3 class="enjoy-cal-title" id="enjoyCalTitle">2026년 12월</h3>
+          <button class="enjoy-cal-nav" id="enjoyCalNext" type="button" aria-label="다음 달">▶</button>
+        </div>
+        <div class="enjoy-cal-week" aria-hidden="true">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="enjoy-cal-grid" id="enjoyCalGrid" role="group" aria-label="날짜별 기록 달력"></div>
+        <div class="enjoy-cal-legend" aria-hidden="true">
+          <span><i class="lg-dot"></i>기록한 날</span>
+          <span><i class="lg-ring"></i>보고 있는 날</span>
+          <span><i class="lg-today"></i>오늘</span>
+        </div>
       </div>
     </div>
+
+    <details class="letter-toggle" id="letterToggle">
+      <summary>💌 5년 뒤의 나에게 편지 다시 보기</summary>
+      <div class="letter-card" aria-label="5년 뒤의 나에게 보내는 편지">
+        <p class="letter-label">💌 5년 뒤의 나에게</p>
+        <div class="letter-body">
+          <p>마지막으로 한 가지 더 이야기할게.</p>
+          <p>나는 네가 5년 뒤에 돈 많은 사람이 되어 있기를 바라지만, 그것만큼이나 5년 뒤에 이런 말을 할 수 있었으면 좋겠어.</p>
+          <p class="letter-quote">"그때 돈을 벌겠다고 내 인생을 전부 미루지 않아서 다행이다. 열심히 살았고, 사랑도 했고, 좋은 곳도 많이 다녔고, 나 자신에게도 잘해줬다."</p>
+          <p>연봉 1억도 좋고, 자산 10억도 좋고, 경제적 자유도 좋아.</p>
+          <p>그런데 그곳에 도착했을 때 네 인생이 텅 비어 있지는 않았으면 좋겠어.</p>
+          <p>부자가 되는 과정 자체가 네 인생에서 가장 아름다운 시절 중 하나였으면 좋겠어. ❤️</p>
+        </div>
+      </div>
+    </details>
   </section>
   </div>
 
@@ -2642,6 +2800,11 @@ function showTab(name, opts) {
   if (heroCard) heroCard.hidden = name !== 'today';
   const mottoCard = document.getElementById('mottoCard');
   if (mottoCard) mottoCard.hidden = name !== 'today';
+  // 자동 동기화·기기 옮기기 카드는 첫 화면(오늘)에만 보이고, 다른 탭에서는 숨깁니다. (동기화는 계속 동작)
+  const syncFoot = document.getElementById('syncFoot');
+  if (syncFoot) syncFoot.hidden = name !== 'today';
+  const backupFoot = document.getElementById('backupFoot');
+  if (backupFoot) backupFoot.hidden = name !== 'today';
   if (name === 'final') renderFinal();
   if (name === 'gratitude') renderGratitude();
   if (name === 'notes') renderNotes();
@@ -4335,6 +4498,7 @@ function enjoyFlush() {
   if (enjoyDirty && enjoyCur && enjoyCurDay) {
     enjoyDirty = false;
     enjoyWrite(enjoyCurDay, enjoyCur);
+    renderEnjoyCalendar();
   }
 }
 
@@ -4369,6 +4533,7 @@ function enjoyToggle(idx, row, chk) {
   enjoySaveTimer = 0;
   enjoyDirty = false;
   enjoyWrite(enjoyDay, enjoyCur);
+  renderEnjoyCalendar();
   if (row) {
     row.classList.toggle('done', on);
     row.setAttribute('aria-checked', String(on));
@@ -4380,39 +4545,60 @@ function enjoyToggle(idx, row, chk) {
   }
 }
 
-/** 다른 날에 남긴 기록이 있으면 작은 칩으로 보여 주고, 누르면 그 날로 이동합니다. */
-function renderEnjoyHistory() {
-  const wrap = document.getElementById('enjoyHistory');
-  const box = document.getElementById('enjoyChips');
-  if (!wrap || !box) return;
-  const days = [];
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k || k.indexOf(ENJOY_PREFIX) !== 0) continue;
-      const day = k.slice(ENJOY_PREFIX.length);
-      if (!enjoyDayValid(day)) continue;
-      const o = enjoyRead(day);
-      if (enjoyHasContent(o)) days.push({ day: day, o: o });
-    }
-  } catch (e) {}
-  days.sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; });
-  const others = days.filter(function (x) { return x.day !== enjoyDay; }).slice(0, 12);
-  box.innerHTML = '';
-  if (!others.length) { wrap.hidden = true; return; }
-  wrap.hidden = false;
-  others.forEach(function (x) {
-    const p = x.day.split('-');
-    const n = x.o.checks.filter(Boolean).length;
-    const hasText = x.o.notes.some(function (s) { return s && s.trim(); }) || !!(x.o.memo && x.o.memo.trim());
+/** 월간 달력 — 기록이 있는 날은 진한 색으로 가득 채우고, 누르면 그 날을 바로 엽니다. */
+let enjoyCalY = 0;   // 달력에 보여 주는 해
+let enjoyCalM = 0;   // 달력에 보여 주는 달 (0~11)
+
+function enjoyCalSetFromDay() {
+  const d = enjoyParts(enjoyDay) || new Date();
+  enjoyCalY = d.getFullYear();
+  enjoyCalM = d.getMonth();
+}
+
+function enjoyCalStep(delta) {
+  if (!enjoyCalY) enjoyCalSetFromDay();
+  const d = new Date(enjoyCalY, enjoyCalM + delta, 1);
+  enjoyCalY = d.getFullYear();
+  enjoyCalM = d.getMonth();
+  renderEnjoyCalendar();
+  enjoyAnimate(document.getElementById('enjoyCalTitle'), delta > 0 ? 'next' : 'prev');
+}
+
+function renderEnjoyCalendar() {
+  const grid = document.getElementById('enjoyCalGrid');
+  const title = document.getElementById('enjoyCalTitle');
+  if (!grid) return;
+  if (!enjoyCalY) enjoyCalSetFromDay();
+  if (title) title.textContent = enjoyCalY + '년 ' + (enjoyCalM + 1) + '월';
+
+  const startDow = new Date(enjoyCalY, enjoyCalM, 1).getDay();
+  const daysInMonth = new Date(enjoyCalY, enjoyCalM + 1, 0).getDate();
+  const today = todayKey();
+  const ym = enjoyCalY + '-' + String(enjoyCalM + 1).padStart(2, '0');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < startDow; i++) {
+    const sp = document.createElement('span');
+    sp.className = 'enjoy-cal-cell blank';
+    sp.setAttribute('aria-hidden', 'true');
+    grid.appendChild(sp);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const day = ym + '-' + String(d).padStart(2, '0');
+    const has = enjoyHasContent(enjoyRead(day));
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'enjoy-chip';
-    b.textContent = Number(p[1]) + '.' + Number(p[2]) + ' · ' + n + '/5' + (hasText ? ' ✎' : '');
-    b.setAttribute('aria-label', enjoyDayLabel(x.day) + ' 기록 보기');
-    b.addEventListener('click', function () { enjoyGo(x.day); });
-    box.appendChild(b);
-  });
+    b.className = 'enjoy-cal-cell' + (has ? ' has-data' : '') +
+      (day === today ? ' today' : '') + (day === enjoyDay ? ' selected' : '');
+    b.textContent = String(d);
+    b.setAttribute('data-day', day);
+    b.setAttribute('aria-label', enjoyDayLabel(day) + (has ? ', 기록 있음' : '') + (day === today ? ', 오늘' : ''));
+    b.setAttribute('aria-pressed', String(day === enjoyDay));
+    if (day === today) b.setAttribute('aria-current', 'date');
+    b.addEventListener('click', function () { enjoyGo(day); });
+    grid.appendChild(b);
+  }
 }
 
 function enjoyGo(day, dir) {
@@ -4505,7 +4691,8 @@ function renderEnjoy(animateDir) {
   const memoEl = document.getElementById('enjoyMemo');
   if (memoEl && document.activeElement !== memoEl) memoEl.value = enjoyCur.memo || '';
 
-  renderEnjoyHistory();
+  enjoyCalSetFromDay();
+  renderEnjoyCalendar();
 
   if (animateDir === 'next' || animateDir === 'prev') {
     enjoyAnimate(document.getElementById('enjoyCard'), animateDir);
@@ -4521,6 +4708,10 @@ function renderEnjoy(animateDir) {
   if (next) next.addEventListener('click', function () { enjoyStep(1); });
   const todayBtn = document.getElementById('enjoyToday');
   if (todayBtn) todayBtn.addEventListener('click', function () { enjoyGo(todayKey()); });
+  const calPrev = document.getElementById('enjoyCalPrev');
+  if (calPrev) calPrev.addEventListener('click', function () { enjoyCalStep(-1); });
+  const calNext = document.getElementById('enjoyCalNext');
+  if (calNext) calNext.addEventListener('click', function () { enjoyCalStep(1); });
   const dateInput = document.getElementById('enjoyDateInput');
   if (dateInput) {
     dateInput.addEventListener('change', function () {
@@ -5756,7 +5947,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v20-20261231') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v21-20261231') caches.delete(k);
     });
   }).catch(function () {});
 }
