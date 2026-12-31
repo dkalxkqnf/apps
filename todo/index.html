@@ -1617,18 +1617,127 @@
   }
 
   /* ---------- 현재를 누리는 날 ---------- */
-  .enjoy-title {
-    font-size: clamp(22px, 6vw, 27px);
+  .enjoy-datebar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0 0;
+  }
+  .enjoy-nav {
+    appearance: none;
+    flex: none;
+    width: 44px;
+    height: 46px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--key-deep);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .enjoy-nav:active { transform: scale(0.94); background: var(--accent-soft); }
+  .enjoy-nav:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .enjoy-datewrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .enjoy-datewrap:focus-within { border-color: var(--key); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .enjoy-datelabel {
+    min-width: 0;
+    font-size: clamp(15px, 4.4vw, 18px);
+    font-weight: 800;
     letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap;
+    text-align: center;
+  }
+  .enjoy-dateico {
+    flex: none;
+    font-size: 14px;
+    line-height: 1;
+    opacity: 0.85;
+  }
+  .enjoy-dateinput {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .enjoy-dateinput:focus-visible { outline: none; }
+  .enjoy-headrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: -4px;
+    padding: 0 2px;
   }
   .enjoy-sub {
-    margin: -2px 2px 0;
+    margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15px;
     font-weight: 700;
     line-height: 1.5;
     color: var(--key-deep);
     text-wrap: pretty;
   }
+  .enjoy-headrow .count-pill { flex: none; }
+  .enjoy-todayrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -6px 2px 0;
+  }
+  .enjoy-todayrow[hidden] { display: none; }
+  .enjoy-todaymsg {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .enjoy-todaypill {
+    appearance: none;
+    flex: none;
+    border: 1.5px solid var(--key);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--key-deep);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 32px;
+    padding: 0 14px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .enjoy-todaypill:active { transform: scale(0.96); }
+  .enjoy-todaypill:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
   .enjoy-card-title {
     margin: 0;
     font-size: 16px;
@@ -1639,8 +1748,12 @@
   .enjoy-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
     margin-top: 4px;
+  }
+  .enjoy-item {
+    display: flex;
+    flex-direction: column;
   }
   .enjoy-row {
     appearance: none;
@@ -1664,12 +1777,108 @@
   .enjoy-row .row-text { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
   .enjoy-row.done .chk { background: var(--key); border-color: var(--key); }
   .enjoy-row.done .row-text { color: var(--quiet); text-decoration: line-through; }
-  .enjoy-note {
-    margin: 10px 2px 0;
+  .enjoy-notewrap {
+    padding: 0 6px 8px 48px;
+  }
+  .enjoy-notein {
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-height: 38px;
+    margin: 0;
+    padding: 8px 11px;
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .enjoy-notein::placeholder { color: var(--faint); font-weight: 500; }
+  .enjoy-notein:focus { border-color: var(--key); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .enjoy-memo-label {
+    display: block;
+    margin: 12px 4px 6px 4px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: var(--key-deep);
+  }
+  .enjoy-memo {
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-height: 78px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--card-border);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    outline: none;
+    resize: vertical;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .enjoy-memo::placeholder { color: var(--faint); }
+  .enjoy-memo:focus { border-color: var(--key); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .enjoy-history {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 2px;
+  }
+  .enjoy-history[hidden] { display: none; }
+  .enjoy-history-label {
+    margin: 0 2px;
     font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.5;
+    font-weight: 800;
     color: var(--quiet);
+  }
+  .enjoy-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .enjoy-chip {
+    appearance: none;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-height: 34px;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, border-color 120ms ease-out;
+  }
+  .enjoy-chip:active { transform: scale(0.96); border-color: var(--key); }
+  .enjoy-chip:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .enjoy-card.slide-next { animation: enjoySlideNext 220ms ease-out; }
+  .enjoy-card.slide-prev { animation: enjoySlidePrev 220ms ease-out; }
+  .enjoy-headrow.slide-next, .enjoy-datelabel.slide-next { animation: enjoySlideNext 220ms ease-out; }
+  .enjoy-headrow.slide-prev, .enjoy-datelabel.slide-prev { animation: enjoySlidePrev 220ms ease-out; }
+  @keyframes enjoySlideNext {
+    from { opacity: 0.25; transform: translateX(22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes enjoySlidePrev {
+    from { opacity: 0.25; transform: translateX(-22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enjoy-card.slide-next, .enjoy-card.slide-prev,
+    .enjoy-headrow.slide-next, .enjoy-headrow.slide-prev,
+    .enjoy-datelabel.slide-next, .enjoy-datelabel.slide-prev { animation: none; }
   }
   .letter-card {
     background: linear-gradient(160deg, #FFF6EC 0%, #FFFFFF 52%, var(--accent-soft) 100%);
@@ -2061,15 +2270,36 @@
 
   <!-- ===== 탭 6: 현재를 누리는 날 ===== -->
   <section class="view" id="viewEnjoy" role="tabpanel" aria-labelledby="tabEnjoy" hidden>
-    <div class="final-head">
-      <h2 class="section-title enjoy-title">2026년 12월 31일</h2>
+    <div class="enjoy-datebar" id="enjoyDateBar">
+      <button class="enjoy-nav" id="enjoyPrev" type="button" aria-label="이전 날">◀</button>
+      <div class="enjoy-datewrap">
+        <span class="enjoy-datelabel" id="enjoyDateLabel">2026년 12월 31일 (목)</span>
+        <span class="enjoy-dateico" aria-hidden="true">📅</span>
+        <input class="enjoy-dateinput" id="enjoyDateInput" type="date" aria-label="날짜 고르기" autocomplete="off">
+      </div>
+      <button class="enjoy-nav" id="enjoyNext" type="button" aria-label="다음 날">▶</button>
+    </div>
+
+    <div class="enjoy-headrow" id="enjoyHeadRow">
+      <p class="enjoy-sub">오늘은 미래를 준비하면서도 현재를 누리는 날</p>
       <span class="count-pill" id="enjoyCount">0 / 5</span>
     </div>
-    <p class="enjoy-sub">오늘은 미래를 준비하면서도 현재를 누리는 날</p>
 
-    <div class="card">
+    <div class="enjoy-todayrow" id="enjoyTodayRow" hidden>
+      <span class="enjoy-todaymsg">다른 날짜를 보고 있어요</span>
+      <button class="enjoy-todaypill" id="enjoyToday" type="button" aria-label="오늘로 돌아가기">오늘</button>
+    </div>
+
+    <div class="card enjoy-card" id="enjoyCard">
       <h3 class="enjoy-card-title">오늘 꼭 기억했으면 하는 다섯 가지.</h3>
       <div class="enjoy-list" id="enjoyList" role="group" aria-label="오늘 꼭 기억했으면 하는 다섯 가지"></div>
+      <label class="enjoy-memo-label" for="enjoyMemo">오늘의 자유 기록</label>
+      <textarea class="enjoy-memo" id="enjoyMemo" rows="3" maxlength="1000" placeholder="그 밖에 오늘 하루를 자유롭게 남겨 보세요" autocomplete="off"></textarea>
+    </div>
+
+    <div class="enjoy-history" id="enjoyHistory" hidden>
+      <p class="enjoy-history-label">기록된 날</p>
+      <div class="enjoy-chips" id="enjoyChips"></div>
     </div>
 
     <div class="letter-card" aria-label="5년 뒤의 나에게 보내는 편지">
@@ -3991,7 +4221,10 @@ document.getElementById('giftForm').addEventListener('submit', (e) => {
 });
 
 /* =========================================================
-   6-5. 현재를 누리는 날 — 오늘의 다섯 가지 체크
+   6-5. 현재를 누리는 날 — 날짜별 다섯 가지 체크 + 한 줄 기록
+   · 저장 키: enjoy_YYYY-MM-DD
+   · 새 형식: { checks:[b0..b4], notes:[s0..s4], memo:"" }
+   · 예전 형식(불리언 배열 [b0..b4])도 그대로 읽고 보존합니다.
    ========================================================= */
 const ENJOY_PREFIX = 'enjoy_';
 const ENJOY_ITEMS = [
@@ -4001,45 +4234,229 @@ const ENJOY_ITEMS = [
   '남과 비교하지 않고 내 속도로 움직이기.',
   '오늘 하루를 아깝게 보내지 않았다고 느끼기.'
 ];
+const ENJOY_NOTE_MAX = 200;
+const ENJOY_MEMO_MAX = 1000;
+const ENJOY_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ENJOY_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+const ENJOY_CHECK_SVG = '<svg class="glyph" viewBox="0 0 24 24" style="width:16px;height:16px"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
-function enjoyLoad(day) {
-  let saved = null;
-  try {
-    const raw = localStorage.getItem(ENJOY_PREFIX + day);
-    if (raw) {
-      const p = JSON.parse(raw);
-      if (Array.isArray(p)) saved = p;
+let enjoyDay = todayKey();   // 지금 보고 있는 날짜 (기본: 오늘)
+let enjoyCur = null;         // 화면에 띄운 날짜의 기록 { checks, notes, memo }
+let enjoyCurDay = '';        // enjoyCur 가 어느 날짜의 기록인지
+let enjoyDirty = false;      // 아직 저장하지 않은 입력이 있는지
+let enjoySaveTimer = 0;
+
+function enjoyEmpty() {
+  const o = { checks: [], notes: [], memo: '' };
+  for (let i = 0; i < ENJOY_ITEMS.length; i++) { o.checks.push(false); o.notes.push(''); }
+  return o;
+}
+
+/** 예전 배열 형식과 새 객체 형식을 모두 같은 모양({checks, notes, memo})으로 맞춥니다. */
+function enjoyNormalize(raw) {
+  const out = enjoyEmpty();
+  if (Array.isArray(raw)) {
+    for (let i = 0; i < ENJOY_ITEMS.length; i++) out.checks[i] = !!raw[i];
+    return out;
+  }
+  if (raw && typeof raw === 'object') {
+    if (Array.isArray(raw.checks)) {
+      for (let i = 0; i < ENJOY_ITEMS.length; i++) out.checks[i] = !!raw.checks[i];
     }
-  } catch (e) {}
-  const out = [];
-  for (let i = 0; i < ENJOY_ITEMS.length; i++) out.push(!!(saved && saved[i]));
+    if (Array.isArray(raw.notes)) {
+      for (let i = 0; i < ENJOY_ITEMS.length; i++) {
+        if (typeof raw.notes[i] === 'string') out.notes[i] = raw.notes[i].replace(/\r/g, '').slice(0, ENJOY_NOTE_MAX);
+      }
+    }
+    if (typeof raw.memo === 'string') out.memo = raw.memo.replace(/\r/g, '').slice(0, ENJOY_MEMO_MAX);
+  }
   return out;
 }
 
-function enjoyStore(day, arr) {
-  localStorage.setItem(ENJOY_PREFIX + day, JSON.stringify(arr));
+function enjoyHasContent(o) {
+  if (!o) return false;
+  for (let i = 0; i < ENJOY_ITEMS.length; i++) {
+    if (o.checks[i]) return true;
+    if (o.notes[i] && o.notes[i].trim()) return true;
+  }
+  return !!(o.memo && o.memo.trim());
 }
 
-function enjoyToggle(idx) {
-  const day = todayKey();
-  const arr = enjoyLoad(day);
-  arr[idx] = !arr[idx];
-  enjoyStore(day, arr);
-  renderEnjoy();
-  if (arr.every(Boolean)) showToast('오늘을 온전히 누렸어요 ❤️');
+function enjoyRead(day) {
+  let raw = null;
+  try {
+    const s = localStorage.getItem(ENJOY_PREFIX + day);
+    if (s) raw = JSON.parse(s);
+  } catch (e) {}
+  return enjoyNormalize(raw);
 }
 
-function renderEnjoy() {
+function enjoyWrite(day, obj) {
+  const o = enjoyNormalize(obj);
+  try {
+    if (!enjoyHasContent(o)) {
+      localStorage.removeItem(ENJOY_PREFIX + day);
+      return;
+    }
+    localStorage.setItem(ENJOY_PREFIX + day, JSON.stringify({ checks: o.checks, notes: o.notes, memo: o.memo }));
+  } catch (e) {}
+}
+
+function enjoyParts(day) {
+  const s = String(day || '');
+  if (!ENJOY_DAY_RE.test(s)) return null;
+  const p = s.split('-').map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return null;
+  return d;
+}
+
+function enjoyDayValid(day) { return !!enjoyParts(day); }
+
+function enjoyDayKey(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function enjoyDayLabel(day) {
+  const d = enjoyParts(day);
+  if (!d) return String(day || '');
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + ENJOY_WEEKDAYS[d.getDay()] + ')';
+}
+
+function enjoyShift(day, delta) {
+  const d = enjoyParts(day) || enjoyParts(todayKey()) || new Date();
+  d.setDate(d.getDate() + delta);
+  return enjoyDayKey(d);
+}
+
+function enjoyFlush() {
+  clearTimeout(enjoySaveTimer);
+  enjoySaveTimer = 0;
+  if (enjoyDirty && enjoyCur && enjoyCurDay) {
+    enjoyDirty = false;
+    enjoyWrite(enjoyCurDay, enjoyCur);
+  }
+}
+
+function enjoyMarkDirty() {
+  enjoyDirty = true;
+  clearTimeout(enjoySaveTimer);
+  enjoySaveTimer = setTimeout(enjoyFlush, 350);
+}
+
+function enjoyUpdateCount() {
+  const cnt = document.getElementById('enjoyCount');
+  const n = enjoyCur ? enjoyCur.checks.filter(Boolean).length : 0;
+  if (cnt) cnt.textContent = n + ' / ' + ENJOY_ITEMS.length;
+}
+
+function enjoyAnimate(el, dir) {
+  if (!el) return;
+  el.classList.remove('slide-next', 'slide-prev');
+  void el.offsetWidth;
+  el.classList.add(dir === 'next' ? 'slide-next' : 'slide-prev');
+}
+
+function enjoyToggle(idx, row, chk) {
+  if (!enjoyCur || enjoyCurDay !== enjoyDay) {
+    enjoyCur = enjoyRead(enjoyDay);
+    enjoyCurDay = enjoyDay;
+  }
+  enjoyCur.checks[idx] = !enjoyCur.checks[idx];
+  const on = !!enjoyCur.checks[idx];
+  // 체크는 입력 중이던 기록까지 함께 바로 저장합니다.
+  clearTimeout(enjoySaveTimer);
+  enjoySaveTimer = 0;
+  enjoyDirty = false;
+  enjoyWrite(enjoyDay, enjoyCur);
+  if (row) {
+    row.classList.toggle('done', on);
+    row.setAttribute('aria-checked', String(on));
+  }
+  if (chk) chk.innerHTML = on ? ENJOY_CHECK_SVG : '';
+  enjoyUpdateCount();
+  if (enjoyCur.checks.every(Boolean)) {
+    showToast(enjoyDay === todayKey() ? '오늘을 온전히 누렸어요 ❤️' : '그날을 온전히 누렸어요 ❤️');
+  }
+}
+
+/** 다른 날에 남긴 기록이 있으면 작은 칩으로 보여 주고, 누르면 그 날로 이동합니다. */
+function renderEnjoyHistory() {
+  const wrap = document.getElementById('enjoyHistory');
+  const box = document.getElementById('enjoyChips');
+  if (!wrap || !box) return;
+  const days = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf(ENJOY_PREFIX) !== 0) continue;
+      const day = k.slice(ENJOY_PREFIX.length);
+      if (!enjoyDayValid(day)) continue;
+      const o = enjoyRead(day);
+      if (enjoyHasContent(o)) days.push({ day: day, o: o });
+    }
+  } catch (e) {}
+  days.sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; });
+  const others = days.filter(function (x) { return x.day !== enjoyDay; }).slice(0, 12);
+  box.innerHTML = '';
+  if (!others.length) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  others.forEach(function (x) {
+    const p = x.day.split('-');
+    const n = x.o.checks.filter(Boolean).length;
+    const hasText = x.o.notes.some(function (s) { return s && s.trim(); }) || !!(x.o.memo && x.o.memo.trim());
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'enjoy-chip';
+    b.textContent = Number(p[1]) + '.' + Number(p[2]) + ' · ' + n + '/5' + (hasText ? ' ✎' : '');
+    b.setAttribute('aria-label', enjoyDayLabel(x.day) + ' 기록 보기');
+    b.addEventListener('click', function () { enjoyGo(x.day); });
+    box.appendChild(b);
+  });
+}
+
+function enjoyGo(day, dir) {
+  if (!enjoyDayValid(day)) return;
+  if (enjoyDirty) enjoyFlush();
+  let d = dir || '';
+  if (!d) {
+    if (day > enjoyDay) d = 'next';
+    else if (day < enjoyDay) d = 'prev';
+  }
+  enjoyDay = day;
+  renderEnjoy(d);
+}
+
+function enjoyStep(delta) {
+  enjoyGo(enjoyShift(enjoyDay, delta), delta > 0 ? 'next' : 'prev');
+}
+
+function renderEnjoy(animateDir) {
   const list = document.getElementById('enjoyList');
   if (!list) return;
-  const day = todayKey();
-  const arr = enjoyLoad(day);
-  const n = arr.filter(Boolean).length;
-  const cnt = document.getElementById('enjoyCount');
-  if (cnt) cnt.textContent = n + ' / ' + ENJOY_ITEMS.length;
+  if (enjoyDirty) enjoyFlush();
+  if (!enjoyDayValid(enjoyDay)) enjoyDay = todayKey();
+  enjoyCur = enjoyRead(enjoyDay);
+  enjoyCurDay = enjoyDay;
+  enjoyDirty = false;
+
+  const label = document.getElementById('enjoyDateLabel');
+  if (label) label.textContent = enjoyDayLabel(enjoyDay);
+  const dateInput = document.getElementById('enjoyDateInput');
+  if (dateInput) {
+    if (dateInput.value !== enjoyDay) dateInput.value = enjoyDay;
+    dateInput.setAttribute('aria-label', enjoyDayLabel(enjoyDay) + ' — 눌러서 날짜 고르기');
+  }
+  const todayRow = document.getElementById('enjoyTodayRow');
+  if (todayRow) todayRow.hidden = enjoyDay === todayKey();
+  enjoyUpdateCount();
+
   list.innerHTML = '';
-  ENJOY_ITEMS.forEach((text, i) => {
-    const on = !!arr[i];
+  ENJOY_ITEMS.forEach(function (text, i) {
+    const item = document.createElement('div');
+    item.className = 'enjoy-item';
+
+    const on = !!enjoyCur.checks[i];
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'enjoy-row' + (on ? ' done' : '');
@@ -4048,7 +4465,7 @@ function renderEnjoy() {
 
     const chk = document.createElement('span');
     chk.className = 'chk';
-    if (on) chk.innerHTML = '<svg class="glyph" viewBox="0 0 24 24" style="width:16px;height:16px"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    if (on) chk.innerHTML = ENJOY_CHECK_SVG;
 
     const txt = document.createElement('span');
     txt.className = 'row-text';
@@ -4056,10 +4473,123 @@ function renderEnjoy() {
 
     row.appendChild(chk);
     row.appendChild(txt);
-    row.addEventListener('click', () => enjoyToggle(i));
-    list.appendChild(row);
+    row.addEventListener('click', function () { enjoyToggle(i, row, chk); });
+    item.appendChild(row);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'enjoy-notewrap';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'enjoy-notein';
+    inp.maxLength = ENJOY_NOTE_MAX;
+    inp.value = enjoyCur.notes[i] || '';
+    inp.placeholder = '오늘 어떤 일을 했는지 짧게 남겨 보세요';
+    inp.autocomplete = 'off';
+    inp.setAttribute('enterkeyhint', 'done');
+    inp.setAttribute('aria-label', text + ' — 오늘 기록');
+    inp.addEventListener('input', function () {
+      if (!enjoyCur) return;
+      enjoyCur.notes[i] = inp.value.slice(0, ENJOY_NOTE_MAX);
+      enjoyMarkDirty();
+    });
+    inp.addEventListener('blur', enjoyFlush);
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
+    });
+    wrap.appendChild(inp);
+    item.appendChild(wrap);
+
+    list.appendChild(item);
   });
+
+  const memoEl = document.getElementById('enjoyMemo');
+  if (memoEl && document.activeElement !== memoEl) memoEl.value = enjoyCur.memo || '';
+
+  renderEnjoyHistory();
+
+  if (animateDir === 'next' || animateDir === 'prev') {
+    enjoyAnimate(document.getElementById('enjoyCard'), animateDir);
+    enjoyAnimate(document.getElementById('enjoyHeadRow'), animateDir);
+    enjoyAnimate(label, animateDir);
+  }
 }
+
+(function setupEnjoyControls() {
+  const prev = document.getElementById('enjoyPrev');
+  if (prev) prev.addEventListener('click', function () { enjoyStep(-1); });
+  const next = document.getElementById('enjoyNext');
+  if (next) next.addEventListener('click', function () { enjoyStep(1); });
+  const todayBtn = document.getElementById('enjoyToday');
+  if (todayBtn) todayBtn.addEventListener('click', function () { enjoyGo(todayKey()); });
+  const dateInput = document.getElementById('enjoyDateInput');
+  if (dateInput) {
+    dateInput.addEventListener('change', function () {
+      if (dateInput.value && enjoyDayValid(dateInput.value)) enjoyGo(dateInput.value);
+      else dateInput.value = enjoyDay;
+    });
+  }
+  const memoEl = document.getElementById('enjoyMemo');
+  if (memoEl) {
+    memoEl.addEventListener('input', function () {
+      if (!enjoyCur) return;
+      enjoyCur.memo = memoEl.value.slice(0, ENJOY_MEMO_MAX);
+      enjoyMarkDirty();
+    });
+    memoEl.addEventListener('blur', enjoyFlush);
+  }
+  // 날짜 바에 초점이 있을 때 좌우 화살표로도 날짜를 넘길 수 있게 (바깥 탭 넘김과 겹치지 않게)
+  const bar = document.getElementById('enjoyDateBar');
+  if (bar) bar.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    e.preventDefault();
+    e.stopPropagation();
+    enjoyStep(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  // 체크리스트 카드 안에서 좌우로 밀면 그 카드만 날짜를 넘기고, 바깥 탭 넘김으로는 번지지 않습니다.
+  const card = document.getElementById('enjoyCard');
+  if (card) {
+    let sx = 0, sy = 0, tracking = false;
+    card.addEventListener('touchstart', function (e) {
+      e.stopPropagation();
+      if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') { tracking = false; return; }
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    card.addEventListener('touchmove', function (e) {
+      e.stopPropagation();
+      if (!tracking || !e.touches || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - sx;
+      const dy = e.touches[0].clientY - sy;
+      if (Math.abs(dy) > Math.abs(dx) + 10) tracking = false;
+    }, { passive: true });
+    card.addEventListener('touchend', function (e) {
+      e.stopPropagation();
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      enjoyStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    card.addEventListener('touchcancel', function (e) {
+      e.stopPropagation();
+      tracking = false;
+    }, { passive: true });
+  }
+
+  window.addEventListener('pagehide', enjoyFlush);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) enjoyFlush();
+  });
+})();
 
 /* =========================================================
    7. 카톡·친구에게 공유
@@ -4209,13 +4739,14 @@ function backupData() {
     updatedAt: o.updatedAt || ''
   }));
   const enjoyDays = {};
+  if (enjoyDirty) enjoyFlush();
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (!k || k.indexOf(ENJOY_PREFIX) !== 0) continue;
     const day = k.slice(ENJOY_PREFIX.length);
     if (!BACKUP_DAY_RE.test(day)) continue;
-    const arr = enjoyLoad(day);
-    if (arr.some(Boolean)) enjoyDays[day] = arr;
+    const o = enjoyRead(day);
+    if (enjoyHasContent(o)) enjoyDays[day] = { checks: o.checks, notes: o.notes, memo: o.memo };
   }
   data.enjoyDays = enjoyDays;
   data.theme = { accent: currentAccent().id, bg: currentBg().id };
@@ -4382,15 +4913,14 @@ function backupSanitize(data) {
       });
     });
   }
-  // 현재를 누리는 날 — 날짜별 다섯 가지 체크
+  // 현재를 누리는 날 — 날짜별 다섯 가지 체크·기록 (예전 배열 형식과 새 객체 형식 모두 받습니다)
   if (data.enjoyDays && typeof data.enjoyDays === 'object' && !Array.isArray(data.enjoyDays)) {
     Object.keys(data.enjoyDays).forEach(day => {
       if (!BACKUP_DAY_RE.test(day)) return;
       const v = data.enjoyDays[day];
-      if (!Array.isArray(v)) return;
-      const arr = [];
-      for (let i = 0; i < ENJOY_ITEMS.length; i++) arr.push(!!v[i]);
-      if (arr.some(Boolean)) out.enjoyDays[day] = arr;
+      if (!Array.isArray(v) && (!v || typeof v !== 'object')) return;
+      const o = enjoyNormalize(v);
+      if (enjoyHasContent(o)) out.enjoyDays[day] = { checks: o.checks, notes: o.notes, memo: o.memo };
     });
   }
   // 기본 예시 할 일 3개(d_1~d_3)의 체크·순위·삭제 상태 (자동 동기화에서만 씁니다)
@@ -4454,7 +4984,10 @@ function backupApply(s) {
   s.notes.forEach(o => localStorage.setItem('note_' + o.id, JSON.stringify(o)));
   if (s.notesTitle) localStorage.setItem('notes_title', s.notesTitle);
   (s.gifts || []).forEach(o => localStorage.setItem('gift_' + o.id, JSON.stringify(o)));
-  Object.keys(s.enjoyDays || {}).forEach(day => localStorage.setItem(ENJOY_PREFIX + day, JSON.stringify(s.enjoyDays[day])));
+  Object.keys(s.enjoyDays || {}).forEach(day => {
+    const o = enjoyNormalize(s.enjoyDays[day]);
+    if (enjoyHasContent(o)) localStorage.setItem(ENJOY_PREFIX + day, JSON.stringify({ checks: o.checks, notes: o.notes, memo: o.memo }));
+  });
   if (s.theme) {
     localStorage.setItem('theme_id', accentById(s.theme.accent).id);
     localStorage.setItem('bg_id', bgById(s.theme.bg).id);
@@ -5223,7 +5756,7 @@ if ('serviceWorker' in navigator) {
 if ('caches' in window) {
   caches.keys().then(function (keys) {
     keys.forEach(function (k) {
-      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v19-20261231') caches.delete(k);
+      if (k.indexOf('priority-todo-v') === 0 && k !== 'priority-todo-v20-20261231') caches.delete(k);
     });
   }).catch(function () {});
 }
